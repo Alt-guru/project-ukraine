@@ -1,0 +1,63 @@
+/* Shared by index.html and verify.html: tokens, navigation, buttons, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#000000);
+--ink:light-dark(#1d1d1f,#f5f5f7);
+--mute:light-dark(#6e6e73,#a1a1a6);
+--tile:light-dark(#f5f5f7,#161617);
+--tile2:light-dark(#e8e8ed,#232325);
+--line:light-dark(#d2d2d7,#3a3a3c);
+--red:#e0103a;
+--redink:light-dark(#c40d32,#ff4f6d);
+--d2:#2f8cff;--d4:#17b897;--d8:#f2a516;--d12:#e0103a;
+--ok:light-dark(#0a8a3f,#34c759);--warn:light-dark(#b25e00,#ff9f0a);--bad:light-dark(#c40d32,#ff453a);
+--r:28px;--rs:18px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(22px,4vw)}
+.c{text-align:center}
+.eyebrowless{margin-top:10px}
+button,input,select,textarea{font:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--redink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.hcp{font-size:12px;color:var(--mute);background:var(--tile);text-align:center;padding:9px 16px;line-height:1.4}
+.gnav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.gnav .wrap{display:flex;align-items:center;gap:22px;height:54px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.brand svg{width:28px;height:20px}
+.links{display:flex;gap:26px;margin-left:auto;font-size:13px}
+.links a{text-decoration:none;color:color-mix(in srgb,var(--ink) 80%,transparent);padding:6px 0}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+.navr{display:flex;align-items:center;gap:12px;margin-left:22px}
+.lang{display:flex;background:var(--tile);border-radius:999px;padding:3px}
+.lang button{font-size:12px;font-weight:600;border:0;background:none;color:var(--mute);min-width:40px;height:28px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font-size:17px;font-weight:500;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.pill.p{background:var(--red);color:#fff}
+.pill.p:hover{background:#c40d32}
+.pill.o{border-color:var(--redink);color:var(--redink);background:transparent}
+.pill.o:hover{background:var(--redink);color:var(--bg)}
+.pill.s{min-height:32px;padding:0 14px;font-size:13px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.more{color:var(--redink);text-decoration:none;font-size:17px}
+.more:hover{text-decoration:underline}
+
+.notes{background:var(--tile);color:var(--mute);font-size:12px;line-height:1.5;padding-block:36px 16px}
+.notes ol{margin:0;padding-left:1.4em;display:grid;gap:8px;max-width:78em}
+.notes p{max-width:78em;margin-bottom:10px}
+.foot{background:var(--tile);color:var(--mute);font-size:12px;padding-block:0 28px}
+.foot .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:20px}
+.foot strong{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.foot .base{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){.links{display:none}.navr{margin-left:auto}}
+@media (max-width:700px){.foot .grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.navr .pill{display:none}}
