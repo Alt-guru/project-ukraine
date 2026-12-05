@@ -1,70 +1,79 @@
-# Paveikslėlių promptai (Grok Imagine), v2: Aevamere tipo pieštukas
+# Paveikslėlių promptai (Grok Imagine), v3: tikrasis pieštukas
 
-Pieštuko forma imama iš Aevamere: **daugkartinės dozės 3 ml pieštukas su dozės ratuku**
-(kaip parkeris). Jo dalys:
-- dangtelis su prispaudžiamu „klipu“;
-- plona juosta tarp dangtelio ir korpuso;
-- ilgas lygus korpusas su vieta etiketei;
-- netoli galo stačiakampis dozės langelis su skaičių būgneliu;
-- rifliuotas dozės ratukas ir apvalus mygtukas gale.
+Pagrindas: gamintojo pieštuko nuotrauka ir specifikacija. Tai **vienkartinis daugkartinės dozės
+automatinis pieštukas**:
+- 3 ml užtaisas;
+- dozė nustatoma ratuku nuo 0 iki 0,80 ml (80 IU, 80 klikų);
+- adatos 31G/32G;
+- pieštuko spalva **mėlyna**.
 
-Iš Aevamere imame **tik formą**. Jų ženklo, šešiakampio monogramos ir užrašo
-„research purposes only“ nenaudojame: registruotas vaistas neturi atrodyti kaip tyrimų peptidų prekė.
+**Pakuotė:** pagal Mounjaro daugkartinės dozės pakuotės **logiką**:
+- baltas kartonas;
+- didelis baltas etiketės laukas ant spalvoto skydelio;
+- ryški juosta su dozių informacija;
+- Rx, LOT/EXP/SN ir 2D kodas ant šono.
 
-Mūsų skiriamieji ženklai:
-- matinė balta spalva;
-- **spalvota juosta tarp dangtelio ir korpuso**: 2 mg mėlyna, 4 mg mėtinė, 8 mg gintarinė, 12 mg raudona;
-- ta pati spalva ant pakuotės krašto.
-
-## Kaip naudoti
-
-1. Kiekvieno prompto pradžioje naudok **PIEŠTUKO** ir (jei reikia) **PAKUOTĖS** aprašymą.
-   Pabaigoje pridėk **STILIAUS BLOKĄ**. Tada pieštukas visuose paveikslėliuose bus tas pats.
-2. Įrašyk `crimson red (#E0103A)` arba kitos dozės spalvą ten, kur parašyta `[DOSE COLOUR]`.
-3. Išsaugok failą nurodytu vardu (`assets/…`) ir atsiųsk man.
-
-## Bendros taisyklės
-
-- **Jokio teksto ant pieštuko ir pakuotės.** AI raides sugadina. Etiketę (pavadinimą, dozę,
-  LOT, EXP, QR) uždėsiu pats ant švarios vietos arba Photoshop'e.
-- **Jokių „prieš / po“ ir lieknėjimo kūnų.** Ukrainoje receptinių vaistų reklama ribojama.
-- **Žmonės neturi būti panašūs į realius asmenis.** Veidai iš šono, nefokuse arba visai nerodomi.
-- **Pakuotės nuotraukoms fonas grynai baltas** (#FFFFFF), nes toks svetainės fonas.
-  Generuok didžiausia raiška ir išsirink geriausią iš 4–8 variantų.
-- **Spalvų variantai:** sugeneruok vieną gerą 12 mg nuotrauką, o kitas spalvas perdažyk
-  Photoshop'e (juostą ir pakuotės kraštą). Taip visos keturios dozės bus identiškos.
+Lilly spalvų (levandų / purpurinės), jų logotipo ir išdėstymo „vienas prie vieno“ **nekopijuojame**.
+Pas mus spalvos kitos: mėlyna (pieštukas ir skydelis) ir raudona juosta (#E0103A).
 
 ---
 
-## PIEŠTUKO aprašymas (kopijuok į promptą)
+## Kaip generuoti
+
+**Geriausias būdas: su pavyzdžiu.** Jei Grok leidžia įkelti paveikslėlį (redagavimas arba
+„image to image“), įkelk gamintojo pieštuko nuotrauką ir naudok **A variantą** (žr. 1 punktą).
+Tada forma bus tiksliai jūsų.
+
+**Be pavyzdžio:** naudok **B variantą**. Prompto pradžioje įklijuok PIEŠTUKO aprašymą,
+pabaigoje STILIAUS BLOKĄ.
+
+## Taisyklės
+
+- **Jokio teksto ant pieštuko ir pakuotės.** AI raides sugadina, todėl pavadinimą, dozę,
+  LOT/EXP ir QR uždėsiu pats ant tuščių laukų.
+- **Jokių „prieš / po“ ir lieknėjimo kūnų.** Ukrainoje receptinių vaistų reklama ribojama.
+- **Žmonės neturi būti panašūs į realius asmenis.** Veidai iš šono arba nefokuse.
+- **Produkto nuotraukoms grynai baltas fonas.** Generuok didžiausia raiška ir rinkis iš 4–8 variantų.
+- **Spalva:** jei mėlyna išeis per ryški ar per tamsi, pakeisk HEX kodą
+  (pvz. `#2F6FD0` ryškesnė, `#3A5FA8` tamsesnė, `#6FA3E8` šviesesnė).
+
+---
+
+## PIEŠTUKO aprašymas
 
 ```
-A premium multi-dose injection pen for a 3 mL cartridge, shaped like an elegant fountain pen,
-about 16 cm long and 1.7 cm in diameter. Matte satin white polymer with a soft-touch finish and
-precise injection-moulded seams. On the left: a domed cap with a slim integrated pocket clip running
-along its length. Where the cap meets the barrel: a thin glossy band ring in [DOSE COLOUR]. The long
-smooth cylindrical barrel has a large clean blank label area. Near the right end: a small
-rounded-rectangle dose window with a raised frame, showing a single black "0" on a white number drum.
-At the right end: a finely ribbed white dose-selector dial and a small round push button.
+A disposable multi-dose injection pen for a 3 mL glass cartridge, about 16 cm long and 1.8 cm in
+diameter, perfectly cylindrical and minimal. From the back end to the tip:
+(1) a wide cylindrical dose-selector knob in light grey with deep, fine vertical knurling around its
+circumference and a flat end face;
+(2) a long smooth main body in satin matte medical blue (#2F6FD0), with a small raised rounded-rectangle
+window frame near the knob end and, right beside it, a small square dose window showing the number drum;
+(3) a thin light-grey collar with a tiny arrow-shaped alignment tab;
+(4) a light-grey cartridge holder, slightly narrower than the body, with a long rounded-rectangle viewing
+window through which the clear glass cartridge, a pale clear liquid and the grey rubber plunger are visible;
+(5) a short threaded needle hub at the tip, no needle attached.
+Precise injection-moulded seams, clean modern medical-device design.
 ```
 
-## PAKUOTĖS aprašymas (kopijuok į promptą)
+## PAKUOTĖS aprašymas
 
 ```
-A slim, long rectangular carton sized for one pen (about 19 × 5 × 3 cm), made of matte uncoated
-white board with a very fine embossed hairline pattern of interlocking lines. A die-cut window on the
-front shows the pen's dose window and dial inside. A thin band in [DOSE COLOUR] runs along the bottom
-edge of the front. Large clean blank areas for the label. Crisp folded edges.
+A long rectangular pharmaceutical tuck-end carton sized for one pen, about 19 × 4.5 × 4.5 cm, made of
+bright white smooth board with crisp folded edges. Front panel: a soft pale-blue background panel
+(#E8EFFB) holding a large white rounded-rectangle label area left blank for the product name and
+strength; below it a solid crimson red (#E0103A) rounded band left blank for dose information; a few
+thin grey printed hairlines. Side panel: a blank white rectangle for lot, expiry and serial number and
+a small blank square for a 2D code. Clean, clinical, premium print finish.
 ```
 
-## STILIAUS BLOKAS (prie kiekvieno prompto pabaigos)
+## STILIAUS BLOKAS
 
 ```
 Premium pharmaceutical product photography in the style of a flagship consumer-tech launch.
 Clean, calm, precise. Soft diffused key light from the upper left, gentle cool fill, soft contact
 shadows, high dynamic range, crisp focus, photorealistic, medium-format camera look.
-Colour palette: pure white, warm light grey, graphite, with one accent colour only: [DOSE COLOUR].
-No text, no letters, no logos, no brand names, no watermarks.
+Colour palette: pure white, light grey, medical blue (#2F6FD0) and one crimson red accent (#E0103A).
+No text, no letters, no numbers, no logos, no brand names, no watermarks.
 ```
 
 ---
@@ -72,126 +81,156 @@ No text, no letters, no logos, no brand names, no watermarks.
 ## 1. Hero: pieštukas ir pakuotė (svarbiausias)
 **Kur:** pagrindinis puslapis po antrašte. **Failas:** `assets/hero.png`. **Santykis:** 2:1 (2400×1200).
 
+**A variantas (su įkelta pieštuko nuotrauka):**
+```
+Use the uploaded injection pen as the exact reference: keep its shape, proportions, knurled knob,
+dose window, cartridge viewing window and threaded tip exactly the same. Change the main body colour to
+satin matte medical blue (#2F6FD0); keep the knob, collar and cartridge holder light grey. Remove all
+printed or embossed text. Place the pen lying horizontally in front of an upright long white carton
+[PAKUOTĖS aprašymas]. Glossy pure white surface with a faint mirror reflection, soft contact shadows,
+wide composition, generous empty white space. Aspect ratio 2:1.
+[STILIAUS BLOKAS]
+```
+
+**B variantas (be nuotraukos):**
 ```
 [PIEŠTUKO aprašymas] [PAKUOTĖS aprašymas]
-Composition: the pen lies diagonally across the upper half of the frame, its dial end pointing to the
-upper right; the closed slim carton lies flat and horizontal below it, slightly overlapping in depth,
-with the pen's dial visible through the die-cut window. Both on a glossy pure white surface with a
-faint mirror reflection and soft contact shadows. Wide composition, objects centred, generous empty
-white space around them. Aspect ratio 2:1.
-[STILIAUS BLOKAS]   (DOSE COLOUR = crimson red #E0103A)
-```
-
-**1b–1d. Kitos dozės** (`hero-2.png`, `hero-4.png`, `hero-8.png`). Geriausia perdažyti 12 mg
-nuotrauką. Jei generuosi iš naujo, `[DOSE COLOUR]` pakeisk į:
-`sky blue #2F8CFF` (2 mg), `mint green #17B897` (4 mg), `warm amber #F2A516` (8 mg).
-
-## 2. Pieštukas vienas, „produkto portretas“
-**Kur:** hero telefone ir kortelė „Keturios dozės, keturios spalvos“. **Failas:** `assets/pen.png`. **Santykis:** 3:2.
-
-```
-[PIEŠTUKO aprašymas]
-The pen alone, floating at a gentle 20° diagonal, cap on, viewed slightly from above so the clip, the
-colour band and the dose window are all visible. Pure white seamless background, soft shadow beneath.
-Aspect ratio 3:2.
+Composition: the pen lies horizontally in the foreground, knob to the left, tip to the right; the
+carton stands upright behind it, angled slightly towards the camera so the front and one side panel
+are visible. Glossy pure white surface with a faint mirror reflection and soft contact shadows. Wide
+composition, objects centred, generous empty white space. Aspect ratio 2:1.
 [STILIAUS BLOKAS]
 ```
 
-## 3. Dozės ratukas: stambus planas
-**Kur:** dozavimo skiltis „Kaip naudoti pieštuką“. **Failas:** `assets/dial-macro.png`. **Santykis:** 16:9.
+## 2. Pieštukas vienas
+**Kur:** hero telefone ir skiltis „Vienas pieštukas, dozė ratuku“. **Failas:** `assets/pen.png`. **Santykis:** 3:2.
 
 ```
 [PIEŠTUKO aprašymas]
-Extreme close-up macro of the right end of the pen: the rounded-rectangle dose window with its raised
-frame and white number drum, the finely ribbed dose-selector dial and the round push button.
-Shallow depth of field, the dose window in sharp focus, a thin specular highlight along the matte
-barrel. Light warm-grey seamless background. Aspect ratio 16:9.
+The pen alone, floating at a gentle 15° diagonal, viewed slightly from above so the knurled knob, the
+dose window and the cartridge viewing window are all visible. Pure white seamless background, soft
+shadow beneath. Aspect ratio 3:2.
 [STILIAUS BLOKAS]
 ```
 
-## 4. Pieštukas išardytas į dalis (Apple stiliaus animacijai)
+## 3. Dozės ratukas ir langelis: stambus planas
+**Kur:** dozavimo skiltis, žingsnis „Nustatykite dozę“. **Failas:** `assets/dial-macro.png`. **Santykis:** 16:9.
+
+```
+[PIEŠTUKO aprašymas]
+Extreme close-up macro of the back end of the pen: the light-grey knurled dose-selector knob in
+sharp focus, the blue body and the small square dose window beside it. Shallow depth of field, a thin
+specular highlight along the satin blue body, light-grey seamless background. Aspect ratio 16:9.
+[STILIAUS BLOKAS]
+```
+
+## 4. Užtaiso langelis: stambus planas
+**Kur:** skiltis „Matote, kiek liko“ arba kokybės skiltis. **Failas:** `assets/cartridge-macro.png`. **Santykis:** 16:9.
+
+```
+[PIEŠTUKO aprašymas]
+Macro close-up of the light-grey cartridge holder: through its long rounded viewing window the clear
+glass 3 mL cartridge, the pale clear liquid with a tiny air bubble and the grey rubber plunger are
+visible in crisp detail; the threaded needle hub at the right. Light passes through the glass with a
+subtle refraction. Shallow depth of field, light-grey background. Aspect ratio 16:9.
+[STILIAUS BLOKAS]
+```
+
+## 5. Išardytas pieštukas (Apple stiliaus animacijai)
 **Kur:** scroll'o animacija „Kaip veikia pieštukas“. **Failas:** `assets/pen-exploded.png`. **Santykis:** 21:9.
 
 ```
 [PIEŠTUKO aprašymas]
 Technical exploded view of the pen laid out horizontally and perfectly aligned along one axis, parts
-separated by even gaps: the cap with its clip, a small disposable pen needle with its outer shield,
-the clear glass 3 mL cartridge with a grey rubber plunger and a pale clear liquid, the cartridge
-holder, the barrel with the colour band, the dose window mechanism, the ribbed dial and the push
-button. Pure white background, soft even light, subtle shadows, every part crisp. Aspect ratio 21:9.
+separated by even gaps: the knurled dose-selector knob, the internal dose mechanism with its number
+drum and spring, the blue main body, the collar, the clear glass 3 mL cartridge with grey rubber
+plunger and pale liquid, the light-grey cartridge holder with its viewing window, and a small
+disposable pen needle with its outer shield. Pure white background, soft even light, every part crisp.
+Aspect ratio 21:9.
 [STILIAUS BLOKAS]
 ```
 
-## 5. Dozės nustatymas rankomis
-**Kur:** kortelė „Viena injekcija per savaitę“ arba žingsniai. **Failas:** `assets/dialing.png`. **Santykis:** 4:5.
+## 6. Dozės nustatymas rankomis
+**Kur:** žingsniai „Kaip naudoti“. **Failas:** `assets/dialing.png`. **Santykis:** 4:5.
 
 ```
 [PIEŠTUKO aprašymas]
-Close-up of two hands holding the pen horizontally, a thumb and index finger turning the ribbed
-dose-selector dial, the dose window facing the camera. Bright soft morning light in a calm modern
-home, light linen sleeve, natural skin texture, face not visible, no needle visible. Shallow depth of
-field, reassuring and precise. Aspect ratio 4:5.
+Close-up of two hands holding the pen horizontally, a thumb and index finger turning the knurled grey
+dose-selector knob, the dose window facing the camera. Bright soft morning light in a calm modern
+home, light linen sleeve, natural skin texture, face not visible, no needle attached. Shallow depth of
+field, precise and reassuring. Aspect ratio 4:5.
 [STILIAUS BLOKAS]
 ```
 
-## 6. Atidaryta pakuotė (išpakavimas)
-**Kur:** skiltis „Pakuotėje“ (pieštukas, adatos, lapelis). **Failas:** `assets/unboxing.png`. **Santykis:** 3:2.
+## 7. Pakuotė viena (pack shot)
+**Kur:** patikrinimo puslapis ir skiltis „Pakuotė“. **Failas:** `assets/carton.png`. **Santykis:** 4:3.
+
+```
+[PAKUOTĖS aprašymas]
+The carton alone, standing upright at a three-quarter angle so the front panel and the side panel
+with the blank lot/expiry box and the blank 2D-code square are both visible. Pure white seamless
+background, soft contact shadow. Aspect ratio 4:3.
+[STILIAUS BLOKAS]
+```
+
+## 8. Atidaryta pakuotė (išpakavimas)
+**Kur:** skiltis „Pakuotėje“. **Failas:** `assets/unboxing.png`. **Santykis:** 3:2.
 
 ```
 [PAKUOTĖS aprašymas] [PIEŠTUKO aprašymas]
-Top-down view of the slim carton open, its lid folded back, the pen resting in a moulded white pulp
-insert; beside it a small stack of sealed disposable pen needles and a neatly folded blank paper
-leaflet. Pure white surface, soft shadows, orderly flat-lay composition. Aspect ratio 3:2.
+Top-down flat lay: the carton lying open with its tuck flap lifted, the blue pen resting beside it on
+a white moulded pulp insert, a small row of sealed disposable pen needles and a neatly folded blank
+paper leaflet. Pure white surface, soft shadows, orderly composition. Aspect ratio 3:2.
 [STILIAUS BLOKAS]
 ```
 
-## 7. QR kodo skenavimas telefonu
+## 9. QR kodo skenavimas telefonu
 **Kur:** patikrinimo puslapio viršus. **Failas:** `assets/scan.png`. **Santykis:** 4:3.
 
 ```
 [PAKUOTĖS aprašymas]
-A hand holding a modern smartphone, scanning a small square code printed on the end panel of the slim
-carton. The phone screen shows only a soft green circle with a white check mark, nothing else. A bright
-modern pharmacy counter softly blurred in the background. Aspect ratio 4:3.
+A hand holding a modern smartphone, scanning the small square 2D code on the side panel of the carton.
+The phone screen shows only a soft green circle with a white check mark, nothing else. A bright modern
+pharmacy counter softly blurred in the background. Aspect ratio 4:3.
 [STILIAUS BLOKAS]
 ```
-> Ekrane ar kode gali atsirasti „šiukšlių“. Tada ekraną uždengsiu tikru mūsų patikrinimo puslapio vaizdu.
+> Ekrane ar kode gali atsirasti „šiukšlių“. Tada ekraną uždengsiu tikru patikrinimo puslapio vaizdu.
 
-## 8. Kokybės kontrolės laboratorija
+## 10. Kokybės kontrolės laboratorija
 **Kur:** patikrinimo puslapis ir skiltis „Kiekviena partija ištirta“. **Failas:** `assets/lab-qc.png`. **Santykis:** 3:2.
 
 ```
 Pharmaceutical quality-control laboratory: gloved hands of a scientist placing a clear glass 3 mL
 cartridge into the autosampler tray of an HPLC instrument. White laboratory, brushed stainless steel,
-light-blue nitrile gloves, a rack of cartridges with one crimson cap in the foreground. Clean, bright,
-precise, shallow depth of field. Aspect ratio 3:2.
-[STILIAUS BLOKAS]   (DOSE COLOUR = crimson red)
-```
-
-## 9. Sterili gamybos linija
-**Kur:** skiltis „Pagaminta pagal ES GMP“. **Failas:** `assets/fill-line.png`. **Santykis:** 16:9.
-
-```
-Aseptic cartridge filling line inside a pharmaceutical cleanroom: rows of clear glass 3 mL
-cartridges moving on a stainless-steel conveyor behind clear isolator glass, cool white even light,
-an operator in a full white cleanroom suit softly blurred in the background. Orderly, precise,
-high-end industrial photography. Aspect ratio 16:9.
-[STILIAUS BLOKAS]   (DOSE COLOUR = crimson red, used very sparingly)
-```
-
-## 10. Gydytojo konsultacija
-**Kur:** blokas „Klausimai medikams“ ir kontaktų skiltis. **Failas:** `assets/consult.png`. **Santykis:** 16:9.
-
-```
-A physician in a white coat showing a white fountain-pen-shaped injection pen to a middle-aged
-patient across a light oak desk in a modern, bright clinic with large windows and soft daylight.
-Candid documentary style, seen from slightly behind the patient's shoulder, the physician in soft
-focus, natural expressions, calm and trustworthy atmosphere. Aspect ratio 16:9.
+light-blue nitrile gloves, a rack of cartridges in the foreground. Clean, bright, precise, shallow
+depth of field. Aspect ratio 3:2.
 [STILIAUS BLOKAS]
 ```
 
-## 11. Mechanizmo vizualas (tamsus)
-**Kur:** juodas mechanizmo blokas, fonas už žiedų. **Failas:** `assets/molecule.png`. **Santykis:** 16:9.
+## 11. Sterili gamybos linija
+**Kur:** skiltis „Pagaminta pagal ES GMP“. **Failas:** `assets/fill-line.png`. **Santykis:** 16:9.
+
+```
+Aseptic cartridge filling line inside a pharmaceutical cleanroom: rows of clear glass 3 mL cartridges
+in a nest tray moving on a stainless-steel conveyor behind clear isolator glass, cool white even light,
+an operator in a full white cleanroom suit softly blurred in the background. Orderly, precise,
+high-end industrial photography. Aspect ratio 16:9.
+[STILIAUS BLOKAS]
+```
+
+## 12. Gydytojo konsultacija
+**Kur:** blokas „Klausimai medikams“. **Failas:** `assets/consult.png`. **Santykis:** 16:9.
+
+```
+A physician in a white coat showing a slim blue injection pen to a middle-aged patient across a light
+oak desk in a modern, bright clinic with large windows and soft daylight. Candid documentary style,
+seen from slightly behind the patient's shoulder, the physician in soft focus, natural expressions,
+calm and trustworthy atmosphere. Aspect ratio 16:9.
+[STILIAUS BLOKAS]
+```
+
+## 13. Mechanizmo vizualas (tamsus)
+**Kur:** juodas mechanizmo blokas. **Failas:** `assets/molecule.png`. **Santykis:** 16:9.
 
 ```
 Abstract scientific macro visual on a pure black background: three translucent glowing spheres in
@@ -200,35 +239,35 @@ chain structure floats. Fine particle bokeh, soft volumetric light, elegant and 
 negative space at the top for a headline. Aspect ratio 16:9. No text.
 ```
 
-## 12. Savaitės ritualas (natiurmortas)
+## 14. Savaitės ritualas (natiurmortas)
 **Kur:** kortelė „Viena injekcija per savaitę“. **Failas:** `assets/week.png`. **Santykis:** 4:5.
 
 ```
 [PIEŠTUKO aprašymas]
-Minimal still life: the pen lying diagonally on a light linen surface next to a small blank paper desk
-calendar with one square circled in red marker, a clear glass of water, soft morning sunlight with
-gentle window-frame shadows. Calm, clean, airy. No readable text. Aspect ratio 4:5.
+Minimal still life: the blue pen lying diagonally on a light linen surface next to a small blank paper
+desk calendar with one square circled in red marker and a clear glass of water, soft morning sunlight
+with gentle window-frame shadows. Calm, clean, airy. No readable text. Aspect ratio 4:5.
 [STILIAUS BLOKAS]
 ```
 
-## 13. Vaistinė
+## 15. Vaistinė
 **Kur:** skiltis „Kur įsigyti“ (po registracijos). **Failas:** `assets/pharmacy.png`. **Santykis:** 16:9.
 
 ```
 [PAKUOTĖS aprašymas]
-A pharmacist in a modern, bright pharmacy handing the slim white carton across the counter to a
+A pharmacist in a modern, bright pharmacy handing the long white carton across the counter to a
 customer seen from behind. Shelves softly blurred, natural light, friendly and professional.
 Aspect ratio 16:9.
 [STILIAUS BLOKAS]
 ```
 
-## 14. Dalinimosi paveikslėlis (Telegram / Viber / Facebook peržiūra)
+## 16. Dalinimosi paveikslėlis (Telegram / Viber / Facebook peržiūra)
 **Failas:** `assets/og.png`. **Santykis:** 1200×630.
 
 ```
 [PIEŠTUKO aprašymas] [PAKUOTĖS aprašymas]
-The pen and the slim carton placed in the right third of the frame on a pure white background, the
-left half completely empty for a title. Soft shadow, premium studio light. Aspect ratio 1.91:1.
+The pen and the carton placed in the right third of the frame on a pure white background, the left
+half completely empty for a title. Soft shadow, premium studio light. Aspect ratio 1.91:1.
 [STILIAUS BLOKAS]
 ```
 
@@ -236,8 +275,8 @@ left half completely empty for a title. Soft shadow, premium studio light. Aspec
 
 ## Ko negeneruoti
 
-- Pieštuko su nuimta adatos apsauga, kraujo ar injekcijos į odą stambiu planu.
+- Adatos be apsaugos, kraujo ar injekcijos į odą stambiu planu.
 - Svarstyklių, centimetrų juostų, „lieknėjimo“ kūnų.
-- Gydytojų „stock“ pozomis, žiūrinčių tiesiai į kamerą.
+- Lilly / Mounjaro logotipo, levandų ir purpurinių spalvų, jų išdėstymo „vienas prie vieno“.
+- Gydytojų „stock“ pozomis, žiūrinčių į kamerą.
 - Neoninių ir violetinių „AI“ gradientų.
-- Aevamere ženklo, šešiakampio monogramos ir užrašų „research use“.
