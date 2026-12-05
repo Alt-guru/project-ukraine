@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Verify a Pack</title>
+<title>Verify a Yezret Pack</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <style>
@@ -15,7 +15,7 @@
    IDEA   the side panel of the carton (QR, serial, lot, expiry) and the batch certificate of analysis behind it
    PICTURE the carton side with its QR and code, then the result laid out like a certificate
    COLOUR shared tokens; green, amber and red only for the verdict; dose colour marks the pen
-   TYPE   Inter 600 headlines, wide-tracked code entry
+   TYPE   Manrope 800 headlines, wide-tracked code entry
    LAYOUT centred title; form beside the carton drawing; result card full width under it; phone: title, form, drawing, result */
 .vh{text-align:center;padding-block:clamp(44px,6vw,80px) 28px}
 .vh h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.045em}
@@ -28,9 +28,9 @@
 .err{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 .acts .pill{flex:1 1 180px}
-.up{display:inline-flex;align-items:center;gap:10px;position:relative;margin-top:16px;color:var(--redink);font-size:15px;cursor:pointer;min-height:44px}
+.up{display:inline-flex;align-items:center;gap:10px;position:relative;margin-top:16px;color:var(--blue-ink);font-size:15px;cursor:pointer;min-height:44px}
 .up input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.up:focus-within{outline:2px solid var(--redink);outline-offset:3px;border-radius:8px}
+.up:focus-within{outline:2px solid var(--blue-ink);outline-offset:3px;border-radius:8px}
 .samples{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
 .samples p{font-size:13px;color:var(--mute);margin-bottom:10px}
 .samples div{display:flex;flex-wrap:wrap;gap:8px}
@@ -106,16 +106,14 @@ table{font-size:13px}
 </head>
 <body>
 <div class="hcp" data-t="hcp">Information about a medicine under state registration in Ukraine. Intended for healthcare professionals.</div>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="gnav">
  <div class="wrap">
-  <a class="brand" href="index.html" aria-label="Retatrutide">
-   <svg viewBox="0 0 28 20" aria-hidden="true"><circle cx="9.5" cy="7.5" r="6" fill="none" stroke="#2f8cff" stroke-width="1.6"/><circle cx="18.5" cy="7.5" r="6" fill="none" stroke="#17b897" stroke-width="1.6"/><circle cx="14" cy="13.5" r="6" fill="none" stroke="#e0103a" stroke-width="1.6"/></svg>
-   <span data-t="brand">retatrutide</span>
-  </a>
+  <a class="brand" href="index.html"><img data-logo src="brand/logo.svg" alt="Yezret" width="150" height="30"></a>
   <nav class="links" aria-label="Sections">
    <a href="index.html#mechanism" data-t="n1">Mechanism</a>
    <a href="index.html#clinical" data-t="n2">Clinical data</a>
-   <a href="index.html#dosing" data-t="n3">Dosing</a>
+   <a href="index.html#pen" data-t="n3">The pen</a>
    <a href="index.html#safety" data-t="n4">Safety</a>
    <a href="verify.html" aria-current="page" data-t="nv2">Verify a pack</a>
   </nav>
@@ -124,11 +122,19 @@ table{font-size:13px}
     <button type="button" data-lang="en" aria-pressed="true">EN</button>
     <button type="button" data-lang="uk" aria-pressed="false">UA</button>
    </div>
+   <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu" data-ta="menu"><span></span></button>
   </div>
  </div>
 </header>
+<nav class="sheet" id="sheet" aria-label="Menu">
+ <a href="index.html#mechanism" data-t="n1b">Mechanism</a>
+ <a href="index.html#clinical" data-t="n2b">Clinical data</a>
+ <a href="index.html#pen" data-t="n3b">The pen</a>
+ <a href="index.html#safety" data-t="n4b">Safety</a>
+ <a href="verify.html" data-t="nvb">Verify a pack</a>
+</nav>
 
-<main class="wrap">
+<main class="wrap" id="main">
  <div class="vh">
   <h1 data-t="h1">Verify your pack.</h1>
   <p data-t="lead">Scan the QR code on the side of the carton, or type the 12-character code printed next to it.</p>
@@ -150,8 +156,8 @@ table{font-size:13px}
    </div>
   </form>
   <figure class="side" style="margin:0">
-   <svg viewBox="0 0 460 300" id="carton" role="img" aria-label="Side of the carton with the QR code, serial code, batch and expiry date" data-ta="cart"></svg>
-   <figcaption data-t="cap">The code is on the side panel, next to the batch number and expiry date.</figcaption>
+   <img src="assets/img/carton-side-codes.webp" alt="Side panel of the carton with the 2D code, GTIN, lot, expiry and serial number" data-ta="cart" width="384" height="960" style="max-height:420px;width:auto;margin:0 auto;border-radius:14px;box-shadow:0 18px 40px rgba(20,24,33,.12)">
+   <figcaption data-t="cap">The code is on the side panel of the carton, with the lot, expiry date and serial number.</figcaption>
   </figure>
  </div>
 
@@ -176,7 +182,8 @@ table{font-size:13px}
 <footer class="foot">
  <div class="wrap">
   <div class="grid">
-   <div><strong data-t="ft1">retatrutide</strong><span data-t="ft1p">Trade name and marketing authorisation holder will be published after state registration in Ukraine.</span></div>
+   <img data-logo src="brand/logo.svg" alt="Yezret" width="130" height="26">
+   <div><strong data-t="ft1">Yezret (retatrutide)</strong><span data-t="ft1p">Marketing authorisation holder will be published after state registration in Ukraine.</span></div>
    <div><strong data-t="ft2">Medical information</strong><span data-t="ft2p">Contact details open after registration.</span></div>
    <div><strong data-t="ft3">This website</strong><span data-t="ft3p">Intended for healthcare professionals in Ukraine. It does not replace the advice of a physician.</span></div>
   </div>
@@ -190,17 +197,17 @@ table{font-size:13px}
 {
 const UK={
 hcp:"Інформація про лікарський засіб, що проходить державну реєстрацію в Україні. Призначено для медичних і фармацевтичних працівників.",
-brand:"ретатрутид",n1:"Механізм",n2:"Клінічні дані",n3:"Дозування",n4:"Безпека",nv2:"Перевірити упаковку",
+skip:"Перейти до змісту",menu:"Меню",n1:"Механізм",n2:"Клінічні дані",n3:"Шприц-ручка",n4:"Безпека",nv2:"Перевірити упаковку",n1b:"Механізм",n2b:"Клінічні дані",n3b:"Шприц-ручка",n4b:"Безпека",nvb:"Перевірити упаковку",
 h1:"Перевірте свою упаковку.",lead:"Відскануйте QR-код на бічній стороні коробки або введіть 12-значний код, надрукований поруч.",
 lbl:"Код з коробки",check:"Перевірити код",scan:"Сканувати QR-код",upl:"Або завантажте фото QR-коду",smp:"Зразки кодів для попереднього перегляду:",
 cart:"Бічна сторона коробки з QR-кодом, серійним кодом, серією та терміном придатності",
-cap:"Код розміщено на бічній панелі поруч із номером серії та терміном придатності.",
+cap:"Код розміщено на бічній стороні коробки разом із серією, терміном придатності та серійним номером.",
 q1:"Що перевіряється",q1p:"Кожна упаковка має унікальний серійний код. Ми підтверджуємо, що його видав виробник, показуємо серію та результати контролю якості, з якими її було випущено.",
 q2:"Коли варто бути обережними",q2p:"Якщо код не знайдено, його вже багато разів перевіряли, або серія прострочена чи відкликана, не використовуйте упаковку та повідомте про це.",
 q3:"Повідомити про можливу підробку",q3p:"Зверніться до Державної служби України з лікарських засобів та контролю за наркотиками і до власника реєстраційного посвідчення.",
 aim:"Наведіть камеру на QR-код на бічній стороні коробки.",close:"Скасувати",
 disc:"Це попередній перегляд зі зразковими даними. Робочий сервіс перевірятиме кожен код у базі серіалізації виробника та показуватиме затверджений сертифікат аналізу серії.",
-ft1:"ретатрутид",ft1p:"Торгову назву та власника реєстраційного посвідчення буде оприлюднено після державної реєстрації в Україні.",
+ft1:"Єзрет (ретатрутид)",ft1p:"Власника реєстраційного посвідчення буде оприлюднено після державної реєстрації в Україні.",
 ft2:"Медична інформація",ft2p:"Контакти будуть доступні після реєстрації.",ft3:"Про сайт",ft3p:"Призначено для медичних працівників в Україні. Не замінює консультації лікаря.",
 ft4:"Авторське право © 2026. Усі права захищено.",ft5:"Повернутися на сторінку препарату"};
 
@@ -212,7 +219,7 @@ en:{mg:"mg",loc:"en-GB",
  s_rec:"Batch recalled",s_recp:(d,r)=>`This batch was recalled on ${d}. ${r} Do not use it; return it to the pharmacy where it was dispensed.`,
  s_nf:"Code not found",s_nfp:"Check the code and try again. If it is still not found, the pack may not be genuine: do not use it and report it.",
  e_len:"The code has 12 letters and numbers, for example RT7K-4M2Q-9XPL.",
- prod:d=>`retatrutide ${d} mg`,pack:"Solution for injection, 4 pre-filled pens",
+ prod:d=>"Yezret (retatrutide) 30 mg/3 mL",pack:"Solution for injection, 1 multi-dose pre-filled pen",
  m_ser:"Serial code",m_lot:"Batch",m_mfg:"Manufactured",m_exp:"Expiry",m_rel:"Released by qualified person",m_site:"Manufacturing site",m_cnt:"Checks of this code",
  site:"EU GMP-certified sterile fill-finish facility",first:"first check",
  qc:"Quality control results",qcn:lot=>`Release testing for batch ${lot}. All results within specification.`,
@@ -232,7 +239,7 @@ uk:{mg:"мг",loc:"uk-UA",
  s_rec:"Серію відкликано",s_recp:(d,r)=>`Цю серію відкликано ${d}. ${r} Не використовуйте; поверніть в аптеку, де її було відпущено.`,
  s_nf:"Код не знайдено",s_nfp:"Перевірте код і спробуйте ще раз. Якщо його так і не знайдено, упаковка може бути не оригінальною: не використовуйте її та повідомте про це.",
  e_len:"Код складається з 12 літер і цифр, наприклад RT7K-4M2Q-9XPL.",
- prod:d=>`ретатрутид ${d} мг`,pack:"Розчин для ін’єкцій, 4 шприц-ручки",
+ prod:d=>"Єзрет (ретатрутид) 30 мг/3 мл",pack:"Розчин для ін’єкцій, 1 шприц-ручка для багаторазового дозування",
  m_ser:"Серійний код",m_lot:"Серія",m_mfg:"Дата виробництва",m_exp:"Придатний до",m_rel:"Випуск уповноваженою особою",m_site:"Місце виробництва",m_cnt:"Перевірок цього коду",
  site:"Дільниця асептичного наповнення, сертифікат GMP ЄС",first:"перша перевірка",
  qc:"Результати контролю якості",qcn:lot=>`Випускний контроль серії ${lot}. Усі результати відповідають специфікації.`,
@@ -284,40 +291,12 @@ function qrPath(text,size,x0,y0){
  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))p+=`M${(x0+(k+2)*c).toFixed(2)} ${(y0+(r+2)*c).toFixed(2)}h${c.toFixed(2)}v${c.toFixed(2)}h-${c.toFixed(2)}z`;
  return p;
 }
-function drawCarton(){
- const url=new URL("verify.html?code=RT7K4M2Q9XPL",location.href.startsWith("http")?location.href:"https://example.org/").href;
- let p="";try{p=qrPath(url,150,48,70)}catch(e){}
- const lot=Site.lang==="uk"?"Серія":"LOT",exp=Site.lang==="uk"?"Придатний до":"EXP",sn="SN";
- $("carton").innerHTML=`
- <defs><linearGradient id="cs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ececf1"/></linearGradient>
- <linearGradient id="ct" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e4e4ea"/><stop offset="1" stop-color="#f7f7fa"/></linearGradient>
- <radialGradient id="csh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
- <ellipse cx="236" cy="282" rx="220" ry="12" fill="url(#csh)"/>
- <polygon points="24,50 400,50 436,22 60,22" fill="url(#ct)"/>
- <polygon points="400,50 436,22 436,248 400,276" fill="#c9cad1"/>
- <rect x="24" y="50" width="376" height="226" fill="url(#cs)"/>
- <rect x="24" y="250" width="376" height="26" fill="#e0103a"/>
- <rect x="48" y="70" width="150" height="150" rx="6" fill="#fff" stroke="#e5e5ea"/>
- <path d="${p}" fill="#111"/>
- <rect x="212" y="78" width="178" height="64" rx="12" fill="none" stroke="#e0103a" stroke-width="2" stroke-dasharray="5 4"/>
- <text x="226" y="100" font-family="Inter,sans-serif" font-size="12" fill="#6e6e73">${sn}</text>
- <text x="226" y="126" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" letter-spacing=".4">RT7K-4M2Q-9XPL</text>
- <text x="226" y="168" font-family="Inter,sans-serif" font-size="13" fill="#6e6e73">${lot}</text>
- <text x="300" y="168" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#1d1d1f">RT24A031</text>
- <text x="226" y="190" font-family="Inter,sans-serif" font-size="13" fill="#6e6e73">${exp}</text>
- <text x="300" y="190" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#1d1d1f">09/2028</text>
- <g fill="#1d1d1f">${Array.from({length:34},(_,i)=>`<rect x="${226+i*4.6}" y="204" width="${[1,2,1,3,1,2][i%6]}" height="30"/>`).join("")}</g>`;
-}
-
 function samples(){
  $("samples").innerHTML=SAMPLE_ORDER.map(([c,k])=>`<button type="button" data-c="${c}">${fmt(c)} · ${esc(T().lbl[k])}</button>`).join("");
 }
 $("samples").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;$("code").value=fmt(b.dataset.c);run(b.dataset.c,true)});
 
-function penSvg(color){
- return `<svg viewBox="0 0 300 60" aria-hidden="true"><defs><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e6e7eb"/><stop offset="1" stop-color="#c9ccd3"/></linearGradient><linearGradient id="pd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f68"/><stop offset="1" stop-color="#1b1d21"/></linearGradient></defs>
- <rect x="4" y="14" width="86" height="32" rx="16" fill="#d3d7dd"/><rect x="84" y="15" width="160" height="30" fill="url(#pb)"/><rect x="200" y="15" width="10" height="30" fill="${color}"/><rect x="236" y="11" width="52" height="38" rx="9" fill="url(#pd)"/><rect x="12" y="18" width="220" height="4" rx="2" fill="#fff" opacity=".8"/></svg>`;
-}
+function penSvg(){return `<img src="assets/img/pen-en.webp" alt="" width="900" height="106" style="width:220px;height:auto;flex:none">`}
 
 function render(code){
  const t=T(),rec=CODES[code],res=$("res");
@@ -337,7 +316,7 @@ function render(code){
  const rows=t.tests.map((x,i)=>`<tr><td data-l="${esc(t.th[0])}">${esc(x[0])}</td><td data-l="${esc(t.th[1])}">${esc(x[1])}</td><td data-l="${esc(t.th[2])}">${esc(x[2])}</td><td class="r" data-l="${esc(t.th[3])}">${esc(res7[i])}</td><td class="pass" data-l="">✓ ${esc(t.pass)}</td></tr>`).join("");
  res.innerHTML=`<div class="card ${k}">
   <div class="verdict"><div class="ic">${icon(k==="ok"?"ok":k==="warn"?"warn":"x")}</div><div><h2>${esc(head)}</h2><p>${esc(body)}</p></div></div>
-  <div class="prod">${penSvg(DOSEC[b.dose])}<div><b>${esc(t.prod(b.dose))}</b><span>${esc(t.pack)}</span></div></div>
+  <div class="prod">${penSvg()}<div><b>${esc(t.prod(b.dose))}</b><span>${esc(t.pack)}</span></div></div>
   <dl class="meta">
    <div><dt>${esc(t.m_ser)}</dt><dd>${esc(fmt(code))}</dd></div>
    <div><dt>${esc(t.m_lot)}</dt><dd>${esc(rec.lot)}</dd></div>
@@ -410,8 +389,8 @@ $("photo").addEventListener("change",async e=>{
  im.onerror=()=>{$("err").textContent=T().noqr;e.target.value=""};im.src=url;
 });
 
-Site.on(l=>{if(!D[l])return;samples();drawCarton();if(current)render(current);if($("err").textContent)$("err").textContent=""});
-Site.init({uk:UK,title:{en:"Verify a Pack",uk:"Перевірка упаковки"}});
+Site.on(l=>{if(!D[l])return;samples();if(current)render(current);if($("err").textContent)$("err").textContent=""});
+Site.init({uk:UK,title:{en:"Verify a Yezret Pack",uk:"Перевірка упаковки Єзрет"}});
 
 /* a code arriving from a scanned QR: verify.html?code=… or verify.html#RT7K4M2Q9XPL */
 const q=new URLSearchParams(location.search).get("code")||location.hash.slice(1);

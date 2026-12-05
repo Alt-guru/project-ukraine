@@ -32,3 +32,24 @@ window.Site=(function(){
   }
   return{init:init,on:function(f){subs.push(f);f(lang)},get lang(){return lang}};
 })();
+
+/* Logo per language, phone menu, healthcare-professional confirmation. */
+(function(){
+  Site.on(function(l){
+    document.querySelectorAll("img[data-logo]").forEach(function(i){i.src=l==="uk"?"brand/logo-ua.svg":"brand/logo.svg";i.alt=l==="uk"?"Єзрет":"Yezret"});
+  });
+  var btn=document.getElementById("menuBtn"),sheet=document.getElementById("sheet");
+  if(btn&&sheet){
+    var set=function(o){if(o){var n=document.querySelector(".gnav");sheet.style.top=Math.max(0,n.getBoundingClientRect().bottom)+"px"}btn.setAttribute("aria-expanded",String(o));sheet.classList.toggle("on",o)};
+    btn.addEventListener("click",function(){set(btn.getAttribute("aria-expanded")!=="true")});
+    sheet.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
+  }
+  var gate=document.getElementById("gate");
+  if(gate){
+    var ok=false;try{ok=localStorage.getItem("yz-hcp")==="1"}catch(e){}
+    if(!ok){gate.classList.add("on");var first=gate.querySelector("button");if(first)first.focus()}
+    gate.querySelector("[data-hcp=yes]").addEventListener("click",function(){try{localStorage.setItem("yz-hcp","1")}catch(e){}gate.classList.remove("on")});
+    gate.querySelector("[data-hcp=no]").addEventListener("click",function(){gate.querySelector(".note").classList.add("on")});
+  }
+})();
