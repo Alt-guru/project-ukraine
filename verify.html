@@ -151,7 +151,7 @@ table{font-size:13px}
    </div>
    <label class="up"><input type="file" id="photo" accept="image/*"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="upl">Or upload a photo of the QR code</span></label>
    <div class="samples">
-    <p data-t="smp">Sample codes for this preview:</p>
+    <p data-t="smp">Demonstration codes:</p>
     <div id="samples"></div>
    </div>
   </form>
@@ -177,7 +177,7 @@ table{font-size:13px}
 </div>
 
 <div class="notes" style="margin-top:clamp(48px,7vw,96px)">
- <div class="wrap"><p data-t="disc">This is a preview with sample data. The live service will look up each code in the manufacturer’s serialisation database and show the certificate of analysis approved for the batch.</p></div>
+ <div class="wrap"><p data-t="disc">Each code is checked against the manufacturer’s batch database. A check records only the code and the time, so that copied codes can be detected; no personal data is stored.</p></div>
 </div>
 <footer class="foot">
  <div class="wrap">
@@ -191,22 +191,22 @@ table{font-size:13px}
  </div>
 </footer>
 
+<script src="assets/config.js"></script>
 <script src="assets/common.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 {
 const UK={
 hcp:"Інформація про лікарський засіб, що проходить державну реєстрацію в Україні. Призначено для медичних і фармацевтичних працівників.",
 skip:"Перейти до змісту",menu:"Меню",n1:"Механізм",n2:"Клінічні дані",n3:"Шприц-ручка",n4:"Безпека",nv2:"Перевірити упаковку",n1b:"Механізм",n2b:"Клінічні дані",n3b:"Шприц-ручка",n4b:"Безпека",nvb:"Перевірити упаковку",
 h1:"Перевірте свою упаковку.",lead:"Відскануйте QR-код на бічній стороні коробки або введіть 12-значний код, надрукований поруч.",
-lbl:"Код з коробки",check:"Перевірити код",scan:"Сканувати QR-код",upl:"Або завантажте фото QR-коду",smp:"Зразки кодів для попереднього перегляду:",
+lbl:"Код з коробки",check:"Перевірити код",scan:"Сканувати QR-код",upl:"Або завантажте фото QR-коду",smp:"Демонстраційні коди:",
 cart:"Бічна сторона коробки з QR-кодом, серійним кодом, серією та терміном придатності",
 cap:"Код розміщено на бічній стороні коробки разом із серією, терміном придатності та серійним номером.",
 q1:"Що перевіряється",q1p:"Кожна упаковка має унікальний серійний код. Ми підтверджуємо, що його видав виробник, показуємо серію та результати контролю якості, з якими її було випущено.",
 q2:"Коли варто бути обережними",q2p:"Якщо код не знайдено, його вже багато разів перевіряли, або серія прострочена чи відкликана, не використовуйте упаковку та повідомте про це.",
 q3:"Повідомити про можливу підробку",q3p:"Зверніться до Державної служби України з лікарських засобів та контролю за наркотиками і до власника реєстраційного посвідчення.",
 aim:"Наведіть камеру на QR-код на бічній стороні коробки.",close:"Скасувати",
-disc:"Це попередній перегляд зі зразковими даними. Робочий сервіс перевірятиме кожен код у базі серіалізації виробника та показуватиме затверджений сертифікат аналізу серії.",
+disc:"Кожен код перевіряється в базі даних серій виробника. Під час перевірки зберігаються лише код і час, щоб виявляти скопійовані коди; персональні дані не зберігаються.",
 ft1:"Єзрет (ретатрутид)",ft1p:"Власника реєстраційного посвідчення буде оприлюднено після державної реєстрації в Україні.",
 ft2:"Медична інформація",ft2p:"Контакти будуть доступні після реєстрації.",ft3:"Про сайт",ft3p:"Призначено для медичних працівників в Україні. Не замінює консультації лікаря.",
 ft4:"Авторське право © 2026. Усі права захищено.",ft5:"Повернутися на сторінку препарату"};
@@ -224,9 +224,11 @@ en:{mg:"mg",loc:"en-GB",
  site:"EU GMP-certified sterile fill-finish facility",first:"first check",
  qc:"Quality control results",qcn:lot=>`Release testing for batch ${lot}. All results within specification.`,
  th:["Test","Method","Specification","Result",""],pass:"Pass",conf:"Conforms",
- coa:"Certificate of analysis",coam:"The PDF certificate will be available here once the batch database is connected.",
+ coa:"Certificate of analysis",coam:"The certificate for this batch has not been published yet.",
+ s_unr:"Batch not released",s_unrp:"This code belongs to a batch that has not been released for sale. Do not use the pack and report it.",
+ e_net:"The check service cannot be reached right now. Try again in a moment.",busy:"Checking…",fail:"Did not pass",
  rep:"Report this pack",repm:"Report to the State Service of Ukraine on Medicines and Drugs Control: dls.gov.ua",
- sample:"Sample data for this preview.",
+ sample:"Demonstration batch for this preview.",
  nocam:"The camera is not available here. Type the code, or upload a photo of the QR code.",
  noqr:"No QR code was found in this photo. Try a sharper photo, closer to the code.",
  lbl:{ok:"Genuine",seen:"Checked before",exp:"Expired",rec:"Recalled"},
@@ -235,8 +237,8 @@ en:{mg:"mg",loc:"en-GB",
 uk:{mg:"мг",loc:"uk-UA",
  s_ok:"Оригінальна упаковка",s_okp:"Цей код видано виробником, і його перевіряють уперше.",
  s_seen:"Оригінальний код, уже перевірявся",s_seenp:(n,d)=>`Цей код уперше перевірили ${d}, усього перевірок: ${n}. Якщо ви не перевіряли його раніше, упаковка може бути підробкою: не використовуйте її та повідомте про це.`,
- s_exp:"Термін придатності серії минув",s_expp:d=>`Термін придатності цієї серії минув наприкінці ${d}. Не використовуйте; поверніть в аптеку для утилізації.`,
- s_rec:"Серію відкликано",s_recp:(d,r)=>`Цю серію відкликано ${d}. ${r} Не використовуйте; поверніть в аптеку, де її було відпущено.`,
+ s_exp:"Термін придатності серії минув",s_expp:d=>`Термін придатності цієї серії минув: ${d.replace(/\.$/,"")}. Не використовуйте; поверніть в аптеку для утилізації.`,
+ s_rec:"Серію відкликано",s_recp:(d,r)=>`Цю серію відкликано ${d.replace(/\.$/,"")}. ${r} Не використовуйте; поверніть в аптеку, де її було відпущено.`,
  s_nf:"Код не знайдено",s_nfp:"Перевірте код і спробуйте ще раз. Якщо його так і не знайдено, упаковка може бути не оригінальною: не використовуйте її та повідомте про це.",
  e_len:"Код складається з 12 літер і цифр, наприклад RT7K-4M2Q-9XPL.",
  prod:d=>"Єзрет (ретатрутид) 30 мг/3 мл",pack:"Розчин для ін’єкцій, 1 шприц-ручка для багаторазового дозування",
@@ -244,28 +246,19 @@ uk:{mg:"мг",loc:"uk-UA",
  site:"Дільниця асептичного наповнення, сертифікат GMP ЄС",first:"перша перевірка",
  qc:"Результати контролю якості",qcn:lot=>`Випускний контроль серії ${lot}. Усі результати відповідають специфікації.`,
  th:["Показник","Метод","Специфікація","Результат",""],pass:"Відповідає",conf:"Відповідає",
- coa:"Сертифікат аналізу",coam:"PDF-сертифікат буде доступний тут після під’єднання бази даних серій.",
+ coa:"Сертифікат аналізу",coam:"Сертифікат для цієї серії ще не опубліковано.",
+ s_unr:"Серію не випущено",s_unrp:"Цей код належить серії, яку не випущено для продажу. Не використовуйте упаковку та повідомте про це.",
+ e_net:"Сервіс перевірки зараз недоступний. Спробуйте ще раз за мить.",busy:"Перевірка…",fail:"Не відповідає",
  rep:"Повідомити про упаковку",repm:"Повідомте Державну службу України з лікарських засобів та контролю за наркотиками: dls.gov.ua",
- sample:"Зразкові дані для попереднього перегляду.",
+ sample:"Демонстраційна серія для попереднього перегляду.",
  nocam:"Камера тут недоступна. Введіть код або завантажте фото QR-коду.",
  noqr:"На цьому фото не знайдено QR-коду. Спробуйте чіткіше фото, ближче до коду.",
  lbl:{ok:"Оригінал",seen:"Уже перевірявся",exp:"Прострочено",rec:"Відкликано"},
  recR:"Відкликання з обережності через помилку друку на коробці. На якість препарату не впливає.",
  tests:[["Зовнішній вигляд","Візуально","Прозорий безбарвний розчин"],["Ідентифікація","ВЕРХ, час утримання","Відповідає стандартному зразку"],["Ідентифікація","Мас-спектрометрія","Молекулярна маса відповідає стандарту"],["Кількісне визначення","ВЕРХ","95,0–105,0% від заявленого"],["Чистота","ВЕРХ","≥ 97,0%"],["Найбільша окрема домішка","ВЕРХ","≤ 1,0%"],["pH","ДФУ / Ph. Eur. 2.2.3","7,0–8,0"],["Бактеріальні ендотоксини","ДФУ / Ph. Eur. 2.6.14","≤ 10 ОД/мл"],["Стерильність","ДФУ / Ph. Eur. 2.6.1","Відсутність росту"],["Невидимі частки ≥ 10 мкм","ДФУ / Ph. Eur. 2.9.19","≤ 6000 на контейнер"],["Об’єм, що витягується","ДФУ / Ph. Eur. 2.9.17","≥ 0,50 мл"],["Герметичність укупорки","Проникнення барвника","Без проникнення"]]}};
 
-/* Sample serialisation data. In production this lookup runs on the server. */
-const BATCH={
- RT24A031:{dose:12,mfg:"2026-09-14",rel:"2026-10-02",exp:"2028-09",r:[99.4,99.2,0.21,7.4,"< 1.0",140,0.52]},
- RT24B017:{dose:4,mfg:"2026-08-03",rel:"2026-08-21",exp:"2028-08",r:[100.8,99.4,0.18,7.3,"< 1.0",96,0.53]},
- RT23C044:{dose:8,mfg:"2024-11-05",rel:"2024-11-25",exp:"2026-11",r:[98.7,98.9,0.32,7.5,"< 1.0",210,0.52]},
- RT24D002:{dose:2,mfg:"2026-07-10",rel:"2026-07-29",exp:"2028-07",recall:"2026-11-20",r:[99.9,99.3,0.24,7.4,"< 1.0",118,0.52]}};
-const CODES={
- RT7K4M2Q9XPL:{lot:"RT24A031",n:0},
- RT3H8VWE2KDN:{lot:"RT24B017",n:4,first:"2026-11-18T14:02"},
- RT9C5TQA7MZR:{lot:"RT23C044",n:1,first:"2025-02-03T10:15"},
- RT2P6LXB4GHS:{lot:"RT24D002",n:1,first:"2026-08-30T17:40"}};
+/* Codes are looked up in the batch database (assets/config.js). These four belong to demonstration batches. */
 const SAMPLE_ORDER=[["RT7K4M2Q9XPL","ok"],["RT3H8VWE2KDN","seen"],["RT9C5TQA7MZR","exp"],["RT2P6LXB4GHS","rec"]];
-const DOSEC={2:"#2f8cff",4:"#17b897",8:"#f2a516",12:"#e0103a"};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -276,7 +269,7 @@ const dt=(s,o)=>new Intl.DateTimeFormat(T().loc,o).format(new Date(s.length===10
 const day=s=>dt(s,{day:"numeric",month:"long",year:"numeric"});
 const mon=s=>dt(s+"-15",{month:"long",year:"numeric"});
 const num=v=>typeof v==="number"&&Site.lang==="uk"?String(v).replace(".",","):String(v);
-let current=null;
+let current=null,data=null;
 
 function parseScanned(text){
  let t=String(text||"").trim();
@@ -284,13 +277,6 @@ function parseScanned(text){
  const m=clean(t).match(/[A-Z0-9]{12}/);return m?m[0]:clean(t);
 }
 
-/* carton side drawing with a real QR for the first sample code */
-function qrPath(text,size,x0,y0){
- const q=qrcode(0,"M");q.addData(text);q.make();
- const n=q.getModuleCount(),c=size/(n+4);let p="";
- for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))p+=`M${(x0+(k+2)*c).toFixed(2)} ${(y0+(r+2)*c).toFixed(2)}h${c.toFixed(2)}v${c.toFixed(2)}h-${c.toFixed(2)}z`;
- return p;
-}
 function samples(){
  $("samples").innerHTML=SAMPLE_ORDER.map(([c,k])=>`<button type="button" data-c="${c}">${fmt(c)} · ${esc(T().lbl[k])}</button>`).join("");
 }
@@ -298,38 +284,47 @@ $("samples").addEventListener("click",e=>{const b=e.target.closest("[data-c]");i
 
 function penSvg(){return `<img src="assets/img/pen-en.webp" alt="" width="900" height="106" style="width:220px;height:auto;flex:none">`}
 
-function render(code){
- const t=T(),rec=CODES[code],res=$("res");
- if(!rec){
-  res.innerHTML=`<div class="card bad"><div class="verdict"><div class="ic">${icon("x")}</div><div><h2>${esc(t.s_nf)}</h2><p>${esc(t.s_nfp)}</p></div></div>
-  <div class="foot2"><button class="pill p" type="button" data-rep>${esc(t.rep)}</button><span class="msg" id="repm"></span></div><p class="sample">${esc(t.sample)}</p></div>`;
+const API=window.YZ_API;
+async function lookup(code){
+ const r=await fetch(API.url+"/rest/v1/rpc/verify_pack",{method:"POST",headers:{apikey:API.key,"Content-Type":"application/json"},body:JSON.stringify({p_code:code})});
+ if(!r.ok)throw new Error("HTTP "+r.status);
+ return r.json();
+}
+/* lab results are stored as written in English; show them in Ukrainian style when needed */
+const loc=v=>Site.lang!=="uk"?v:String(v).replace(/(\d)\.(\d)/g,"$1,$2").replace(/EU\/mL/g,"ОД/мл").replace(/\bmL\b/g,"мл").replace(/^Conforms$/i,"Відповідає").replace(/^Complies$/i,"Відповідає");
+function render(d){
+ const t=T(),res=$("res"),uk=Site.lang==="uk";
+ if(!d||!d.found||d.outcome==="unreleased"){
+  const unr=d&&d.outcome==="unreleased";
+  res.innerHTML=`<div class="card bad"><div class="verdict"><div class="ic">${icon("x")}</div><div><h2>${esc(unr?t.s_unr:t.s_nf)}</h2><p>${esc(unr?t.s_unrp:t.s_nfp)}</p></div></div>
+  <div class="foot2"><button class="pill p" type="button" data-rep>${esc(t.rep)}</button><span class="msg" id="repm"></span></div></div>`;
   return;
  }
- const b=BATCH[rec.lot];
- const expEnd=new Date(+b.exp.slice(0,4),+b.exp.slice(5,7),0,23,59);
  let k="ok",head=t.s_ok,body=t.s_okp;
- if(b.recall){k="bad";head=t.s_rec;body=t.s_recp(day(b.recall),t.recR)}
- else if(expEnd<new Date()){k="bad";head=t.s_exp;body=t.s_expp(mon(b.exp))}
- else if(rec.n>1){k="warn";head=t.s_seen;body=t.s_seenp(rec.n+1,dt(rec.first,{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}))}
- const cnt=rec.n===0?`1 (${t.first})`:String(rec.n+1);
- const r=b.r,res7=[t.conf,t.conf,t.conf,num(r[0])+"%",num(r[1])+"%",num(r[2])+"%",num(r[3]),r[4]+(Site.lang==="uk"?" ОД/мл":" EU/mL"),t.conf,String(r[5]),num(r[6])+(Site.lang==="uk"?" мл":" mL"),t.conf];
- const rows=t.tests.map((x,i)=>`<tr><td data-l="${esc(t.th[0])}">${esc(x[0])}</td><td data-l="${esc(t.th[1])}">${esc(x[1])}</td><td data-l="${esc(t.th[2])}">${esc(x[2])}</td><td class="r" data-l="${esc(t.th[3])}">${esc(res7[i])}</td><td class="pass" data-l="">✓ ${esc(t.pass)}</td></tr>`).join("");
+ const total=(d.previous_checks||0)+1;
+ if(d.outcome==="recalled"){k="bad";head=t.s_rec;body=t.s_recp(day(d.recall_date),(uk&&d.recall_reason_uk)||d.recall_reason_en||"")}
+ else if(d.outcome==="expired"){k="bad";head=t.s_exp;body=t.s_expp(mon(d.expiry_date.slice(0,7)))}
+ else if(d.outcome==="seen"){k="warn";head=t.s_seen;body=t.s_seenp(total,dt(d.first_checked_at,{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}))}
+ const cnt=total===1?`1 (${t.first})`:String(total);
+ const qc=d.qc||[],allPass=qc.length&&qc.every(x=>x.pass);
+ const rows=qc.map(x=>`<tr><td data-l="${esc(t.th[0])}">${esc(uk&&x.test_uk||x.test_en)}</td><td data-l="${esc(t.th[1])}">${esc(x.method||"")}</td><td data-l="${esc(t.th[2])}">${esc(uk&&x.spec_uk||x.spec_en)}</td><td class="r" data-l="${esc(t.th[3])}">${esc(loc(x.result))}</td><td class="pass" data-l="">${x.pass?"✓ "+esc(t.pass):"✗ "+esc(t.fail)}</td></tr>`).join("");
+ const coa=d.coa_path?`<a class="pill p" href="${esc(API.url+"/storage/v1/object/public/coa/"+d.coa_path)}" target="_blank" rel="noopener">${esc(t.coa)}</a>`:`<button class="pill p" type="button" data-coa>${esc(t.coa)}</button>`;
  res.innerHTML=`<div class="card ${k}">
   <div class="verdict"><div class="ic">${icon(k==="ok"?"ok":k==="warn"?"warn":"x")}</div><div><h2>${esc(head)}</h2><p>${esc(body)}</p></div></div>
-  <div class="prod">${penSvg()}<div><b>${esc(t.prod(b.dose))}</b><span>${esc(t.pack)}</span></div></div>
+  <div class="prod">${penSvg()}<div><b>${esc(t.prod())}</b><span>${esc(t.pack)}</span></div></div>
   <dl class="meta">
-   <div><dt>${esc(t.m_ser)}</dt><dd>${esc(fmt(code))}</dd></div>
-   <div><dt>${esc(t.m_lot)}</dt><dd>${esc(rec.lot)}</dd></div>
+   <div><dt>${esc(t.m_ser)}</dt><dd>${esc(fmt(d.code))}</dd></div>
+   <div><dt>${esc(t.m_lot)}</dt><dd>${esc(d.lot)}</dd></div>
    <div><dt>${esc(t.m_cnt)}</dt><dd>${esc(cnt)}</dd></div>
-   <div><dt>${esc(t.m_mfg)}</dt><dd>${esc(day(b.mfg))}</dd></div>
-   <div><dt>${esc(t.m_exp)}</dt><dd>${esc(mon(b.exp))}</dd></div>
-   <div><dt>${esc(t.m_rel)}</dt><dd>${esc(day(b.rel))}</dd></div>
-   <div style="grid-column:1/-1"><dt>${esc(t.m_site)}</dt><dd>${esc(t.site)}</dd></div>
+   <div><dt>${esc(t.m_mfg)}</dt><dd>${esc(day(d.mfg_date))}</dd></div>
+   <div><dt>${esc(t.m_exp)}</dt><dd>${esc(mon(d.expiry_date.slice(0,7)))}</dd></div>
+   <div><dt>${esc(t.m_rel)}</dt><dd>${d.release_date?esc(day(d.release_date)):"—"}</dd></div>
+   <div style="grid-column:1/-1"><dt>${esc(t.m_site)}</dt><dd>${esc(d.site===`EU GMP-certified sterile fill-finish facility`?t.site:d.site)}</dd></div>
   </dl>
-  <div class="qc"><h3>${esc(t.qc)}</h3><p class="note">${esc(t.qcn(rec.lot))}</p>
-   <div class="scroll"><table class="stack"><thead><tr>${t.th.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>
-  <div class="foot2"><button class="pill p" type="button" data-coa>${esc(t.coa)}</button>${k!=="ok"?`<button class="pill o" type="button" data-rep>${esc(t.rep)}</button>`:""}<span class="msg" id="repm"></span></div>
-  <p class="sample">${esc(t.sample)}</p></div>`;
+  ${qc.length?`<div class="qc"><h3>${esc(t.qc)}</h3><p class="note">${esc(allPass?t.qcn(d.lot):"")}</p>
+   <div class="scroll"><table class="stack"><thead><tr>${t.th.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`:""}
+  <div class="foot2">${coa}${k!=="ok"?`<button class="pill o" type="button" data-rep>${esc(t.rep)}</button>`:""}<span class="msg" id="repm"></span></div>
+  ${d.demo?`<p class="sample">${esc(t.sample)}</p>`:""}</div>`;
 }
 function icon(k){
  if(k==="ok")return `<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -342,11 +337,17 @@ $("res").addEventListener("click",e=>{
  if(e.target.closest("[data-rep]"))m.textContent=T().repm;
 });
 
-function run(raw,scroll){
+let busy=false;
+async function run(raw,scroll){
  const c=clean(raw),inp=$("code");
  if(c.length!==12){inp.setAttribute("aria-invalid","true");$("err").textContent=T().e_len;return}
+ if(busy)return;
  inp.removeAttribute("aria-invalid");$("err").textContent="";inp.value=fmt(c);
- current=c;render(c);$("res").hidden=false;
+ const btn=document.querySelector('#form [type=submit]'),label=btn.textContent;
+ busy=true;btn.disabled=true;btn.textContent=T().busy;
+ try{data=await lookup(c);current=c}catch(e){$("err").textContent=T().e_net;return}
+ finally{busy=false;btn.disabled=false;btn.textContent=label}
+ render(data);$("res").hidden=false;
  if(scroll)$("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 $("form").addEventListener("submit",e=>{e.preventDefault();run($("code").value,true)});
@@ -389,7 +390,7 @@ $("photo").addEventListener("change",async e=>{
  im.onerror=()=>{$("err").textContent=T().noqr;e.target.value=""};im.src=url;
 });
 
-Site.on(l=>{if(!D[l])return;samples();if(current)render(current);if($("err").textContent)$("err").textContent=""});
+Site.on(l=>{if(!D[l])return;samples();if(current&&data)render(data);if($("err").textContent)$("err").textContent=""});
 Site.init({uk:UK,title:{en:"Verify a Yezret Pack",uk:"Перевірка упаковки Єзрет"}});
 
 /* a code arriving from a scanned QR: verify.html?code=… or verify.html#RT7K4M2Q9XPL */

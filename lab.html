@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Yezret · Batch portal</title>
+<link rel="icon" href="brand/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body{background:var(--tile);min-height:100vh}
+.top{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.top .brand img{height:26px}
+.top .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-left:1px solid var(--line);padding-left:14px}
+.tabs{display:flex;gap:4px;margin-left:8px}
+.tabs a{text-decoration:none;font-size:14px;font-weight:700;color:var(--mute);padding:8px 12px;border-radius:10px}
+.tabs a[aria-current]{background:var(--tile);color:var(--ink)}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.who b{color:var(--ink)}
+.linkbtn{background:none;border:0;color:var(--blue-ink);font-weight:700;cursor:pointer;font-size:13px;padding:6px}
+main.wrap{padding-block:28px 60px}
+h1.pg{font-size:30px;margin-bottom:6px}
+.sub{color:var(--mute);font-size:15px;margin-bottom:22px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.bar .grow{flex:1}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:18px}
+.card h2{font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
+.card .hint{color:var(--mute);font-size:14px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}
+input,select,textarea{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;min-height:44px;padding:0 12px;font-size:15px;width:100%}
+textarea{padding:10px 12px;min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+input:disabled,select:disabled,textarea:disabled{background:var(--tile);color:var(--mute)}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--ok)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:700;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.go{cursor:pointer}.tbl tr.go:hover td{background:var(--tile)}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl.edit td{padding:6px 4px}.tbl.edit input{min-height:38px;font-size:14px;padding:0 8px}
+.scroll{overflow-x:auto}
+.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.draft{background:var(--tile2);color:var(--mute)}
+.st.quarantine{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.st.released{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.st.recalled{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.demo{font-size:11px;font-weight:800;color:var(--blue-ink);border:1px solid currentColor;border-radius:6px;padding:1px 6px;margin-left:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.pill:disabled{opacity:.45;cursor:not-allowed}
+.pill.d{background:var(--bad);color:#fff}
+.pill.g{background:var(--ok);color:#fff}
+.check{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:8px;font-size:15px}
+.check li::before{display:inline-block;width:22px;font-weight:800}
+.check li.y::before{content:"✓";color:var(--ok)}.check li.n::before{content:"✗";color:var(--bad)}.check li.w::before{content:"!";color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:6px}
+.stats div{background:var(--tile);border-radius:14px;padding:14px}
+.stats b{display:block;font-size:26px;letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--mute)}
+.log{font-size:13px;color:var(--mute);display:grid;gap:6px;max-height:320px;overflow:auto}
+.log b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;max-width:min(560px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.toast.bad{background:var(--bad);color:#fff}
+.login{max-width:420px;margin:9vh auto 0;padding:0 20px}
+.login .card{padding:32px}
+.login img{height:32px;margin-bottom:22px}
+.login form{display:grid;gap:14px;margin-top:18px}
+.err{color:var(--bad);font-size:14px;min-height:1.2em}
+.empty{color:var(--mute);padding:20px 0;text-align:center}
+.secret{background:var(--tile);border-radius:12px;padding:14px;margin-top:12px;font-size:14px}
+.secret code{font-size:16px;font-weight:700;user-select:all}
+.back{display:inline-block;margin-bottom:10px;font-size:14px;font-weight:700;text-decoration:none;color:var(--blue-ink)}
+.ttl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ttl h1{font-size:30px}
+@media (max-width:760px){.top .tag,.who span{display:none}.tabs a{padding:8px}}
+</style>
+</head>
+<body>
+<header class="top" id="top" hidden>
+ <div class="wrap">
+  <a class="brand" href="#batches"><img data-logo src="brand/logo.svg" alt="Yezret" width="130" height="26"></a>
+  <span class="tag" data-k="portal"></span>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="who"><span id="who"></span>
+   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button></div>
+   <button class="linkbtn" type="button" id="pwBtn" data-k="chpw"></button>
+   <button class="linkbtn" type="button" id="outBtn" data-k="signout"></button>
+  </div>
+ </div>
+</header>
+<main class="wrap" id="main"><p class="empty">…</p></main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="assets/config.js"></script>
+<script>
+{
+const API=window.YZ_API;
+const sb=supabase.createClient(API.url,API.key);
+
+/* ---------- copy ---------- */
+const L={en:{
+ portal:"Batch portal",signin:"Sign in",signinH:"Batch portal",signinP:"For laboratory staff and qualified persons. Accounts are created by an administrator.",
+ email:"E-mail",password:"Password",badLogin:"The e-mail or password is not correct.",
+ noAccess:"This account has no access to the batch portal. Ask an administrator.",
+ chpw:"Change password",signout:"Sign out",newPwH:"Choose a new password",newPwP:"Your account was set up with a temporary password. Choose your own before you continue.",
+ newPw:"New password",newPw2:"Repeat the new password",pwShort:"Use at least 10 characters.",pwDiff:"The two passwords are not the same.",save:"Save",cancel:"Cancel",pwOk:"Password changed.",
+ tBatches:"Batches",tAlerts:"Alerts",tStaff:"Staff",
+ role_lab:"Laboratory",role_qp:"Qualified person",role_admin:"Administrator",
+ s_draft:"Draft",s_quarantine:"QP review",s_released:"Released",s_recalled:"Recalled",demo:"DEMO",
+ bH:"Batches",bP:"Every batch, its quality control results and the serial codes printed on its cartons.",
+ newBatch:"New batch",search:"Search by batch number",
+ c_lot:"Batch",c_status:"Status",c_mfg:"Manufactured",c_exp:"Expiry",c_qc:"QC tests",c_codes:"Codes",c_checks:"Checks",c_flag:"Flagged",
+ noBatches:"No batches yet.",back:"← All batches",
+ dH:"Batch details",dP:"Batch number as printed on the carton. Expiry is the last day of the month shown.",
+ f_lot:"Batch number",f_mfg:"Manufacturing date",f_exp:"Expiry (month)",f_site:"Manufacturing site",f_notes:"Internal notes (not shown to the public)",
+ create:"Create batch",saved:"Saved.",locked:"This batch is released. Its data can no longer be changed; if something is wrong, recall it.",
+ qcH:"Quality control results",qcP:"Release tests and their results, as on the certificate of analysis. Visitors see this table when they check a code.",
+ q_test:"Test",q_testuk:"Test (UA)",q_method:"Method",q_spec:"Specification",q_specuk:"Specification (UA)",q_res:"Result",q_pass:"Pass",
+ addTest:"Add test",stdTests:"Load standard tests",impCsv:"Import CSV",tplCsv:"CSV template",saveQc:"Save results",remove:"Remove",
+ qcSaved:"Results saved.",csvBad:"The file has no rows that could be read.",csvLoaded:n=>`${n} rows loaded. Check them, then save.`,
+ coaH:"Certificate of analysis",coaP:"PDF, up to 10 MB. Visitors can open it from the check result.",coaNone:"No certificate uploaded.",coaOpen:"Open current certificate",coaUp:"Upload PDF",coaDone:"Certificate uploaded.",
+ relH:"Release",relP:"A batch is visible to the public only after a qualified person releases it.",
+ ck_qc:(a,b)=>`Quality control: ${a} of ${b} tests passed`,ck_noqc:"Quality control results entered",ck_coa:"Certificate of analysis uploaded",ck_codes:n=>`${n} serial codes`,
+ toQp:"Send to QP review",toDraft:"Back to draft",release:"Release batch",recall:"Recall batch",
+ relConfirm:lot=>`Release batch ${lot}? As qualified person you confirm that it was made and tested in line with its marketing authorisation. After release the data cannot be changed.`,
+ onlyQp:"Only a qualified person can release or recall.",
+ recH:"Recall",recEn:"Reason (English)",recUk:"Reason (Ukrainian)",recDate:"Recall date",recGo:"Confirm recall",recNeed:"Give the reason in English.",
+ recConfirm:lot=>`Recall batch ${lot}? Everyone who checks a code from it will be told not to use the pack.`,
+ releasedBy:(n,d)=>`Released by ${n} on ${d}.`,recalledOn:(d,r)=>`Recalled on ${d}: ${r}`,
+ codesH:"Serial codes",codesP:"Each carton carries one unique code and its QR. Generate codes here, or import those made by the packaging line, then send the CSV to the printer.",
+ st_codes:"Codes",st_checked:"Codes checked",st_checks:"Checks in total",st_flag:"Checked 3+ times",
+ genN:"How many codes",gen:"Generate",genDone:n=>`${n} codes generated.`,
+ impH:"Import codes from the packaging line",impP:"One code per line, or a CSV with the code in the first column.",impGo:"Import codes",
+ impDone:r=>`${r.added} added · ${r.invalid} not valid · ${r.already_in_batch} already in this batch · ${r.in_other_batch} belong to another batch`,
+ dlCsv:"Download CSV for printing",printQr:"Print QR labels",from:"From code no.",count:"Count",
+ findCode:"Find a code",find:"Find",notFoundCode:"This code is not in this batch.",
+ voidIt:"Void code",restore:"Restore code",voided:"VOID",
+ logH:"History",noLog:"Nothing recorded yet.",delBatch:"Delete draft",delConfirm:lot=>`Delete draft batch ${lot}?`,
+ aH:"Alerts",aP:"Signs of copied or invented codes. A genuine code is normally checked once or twice.",
+ a_hot:"Codes checked 3 or more times",a_nf:"Codes that were not found (last 200 checks)",a_7:"Checks in the last 7 days",a_nf7:"Not found in the last 7 days",
+ a_code:"Code",a_n:"Checks",a_first:"First check",a_last:"Last check",a_times:"Times",a_none:"Nothing to show.",
+ sH:"Staff",sP:"Who can sign in to this portal. Laboratory staff enter batches and results; a qualified person releases and recalls; an administrator also manages accounts.",
+ s_email:"E-mail",s_name:"Name",s_role:"Role",s_active:"Active",s_add:"Add or reset account",s_pw:"Temporary password",s_genpw:"Generate",s_create:"Save account",
+ s_done:"Account ready. Give these details to the person; they will choose their own password at first sign-in:",
+ netErr:"Something went wrong. Check the connection and try again."
+},uk:{
+ portal:"Портал серій",signin:"Увійти",signinH:"Портал серій",signinP:"Для працівників лабораторії та уповноважених осіб. Облікові записи створює адміністратор.",
+ email:"Електронна пошта",password:"Пароль",badLogin:"Неправильна електронна пошта або пароль.",
+ noAccess:"Цей обліковий запис не має доступу до порталу. Зверніться до адміністратора.",
+ chpw:"Змінити пароль",signout:"Вийти",newPwH:"Оберіть новий пароль",newPwP:"Обліковий запис створено з тимчасовим паролем. Оберіть власний, щоб продовжити.",
+ newPw:"Новий пароль",newPw2:"Повторіть новий пароль",pwShort:"Щонайменше 10 символів.",pwDiff:"Паролі не збігаються.",save:"Зберегти",cancel:"Скасувати",pwOk:"Пароль змінено.",
+ tBatches:"Серії",tAlerts:"Сигнали",tStaff:"Персонал",
+ role_lab:"Лабораторія",role_qp:"Уповноважена особа",role_admin:"Адміністратор",
+ s_draft:"Чернетка",s_quarantine:"На перевірці УО",s_released:"Випущено",s_recalled:"Відкликано",demo:"ДЕМО",
+ bH:"Серії",bP:"Усі серії, їхні результати контролю якості та серійні коди, надруковані на коробках.",
+ newBatch:"Нова серія",search:"Пошук за номером серії",
+ c_lot:"Серія",c_status:"Статус",c_mfg:"Виготовлено",c_exp:"Придатний до",c_qc:"Тести КЯ",c_codes:"Коди",c_checks:"Перевірки",c_flag:"Під підозрою",
+ noBatches:"Серій ще немає.",back:"← Усі серії",
+ dH:"Дані серії",dP:"Номер серії, як на коробці. Термін придатності — останній день зазначеного місяця.",
+ f_lot:"Номер серії",f_mfg:"Дата виробництва",f_exp:"Придатний до (місяць)",f_site:"Місце виробництва",f_notes:"Внутрішні примітки (не показуються публічно)",
+ create:"Створити серію",saved:"Збережено.",locked:"Серію випущено. Її дані більше не можна змінити; якщо є помилка, відкличте серію.",
+ qcH:"Результати контролю якості",qcP:"Випускні тести та результати, як у сертифікаті аналізу. Цю таблицю бачать відвідувачі під час перевірки коду.",
+ q_test:"Показник (EN)",q_testuk:"Показник",q_method:"Метод",q_spec:"Специфікація (EN)",q_specuk:"Специфікація",q_res:"Результат",q_pass:"Відп.",
+ addTest:"Додати тест",stdTests:"Завантажити стандартні тести",impCsv:"Імпорт CSV",tplCsv:"Шаблон CSV",saveQc:"Зберегти результати",remove:"Видалити",
+ qcSaved:"Результати збережено.",csvBad:"У файлі немає рядків, які можна прочитати.",csvLoaded:n=>`Завантажено рядків: ${n}. Перевірте їх і збережіть.`,
+ coaH:"Сертифікат аналізу",coaP:"PDF, до 10 МБ. Відвідувачі можуть відкрити його з результату перевірки.",coaNone:"Сертифікат не завантажено.",coaOpen:"Відкрити поточний сертифікат",coaUp:"Завантажити PDF",coaDone:"Сертифікат завантажено.",
+ relH:"Випуск",relP:"Серію видно публічно лише після того, як її випустить уповноважена особа.",
+ ck_qc:(a,b)=>`Контроль якості: пройдено ${a} з ${b} тестів`,ck_noqc:"Результати контролю якості внесено",ck_coa:"Сертифікат аналізу завантажено",ck_codes:n=>`Серійних кодів: ${n}`,
+ toQp:"Передати на перевірку УО",toDraft:"Повернути в чернетку",release:"Випустити серію",recall:"Відкликати серію",
+ relConfirm:lot=>`Випустити серію ${lot}? Як уповноважена особа ви підтверджуєте, що її виготовлено й випробувано відповідно до реєстраційного досьє. Після випуску дані не можна змінити.`,
+ onlyQp:"Випускати й відкликати може лише уповноважена особа.",
+ recH:"Відкликання",recEn:"Причина (англійською)",recUk:"Причина (українською)",recDate:"Дата відкликання",recGo:"Підтвердити відкликання",recNeed:"Вкажіть причину англійською.",
+ recConfirm:lot=>`Відкликати серію ${lot}? Кожен, хто перевірить код із неї, побачить попередження не використовувати упаковку.`,
+ releasedBy:(n,d)=>`Випустив(-ла): ${n}, ${d}.`,recalledOn:(d,r)=>`Відкликано ${d}: ${r}`,
+ codesH:"Серійні коди",codesP:"Кожна коробка має унікальний код і QR-код. Згенеруйте коди тут або імпортуйте створені пакувальною лінією, потім надішліть CSV у друк.",
+ st_codes:"Коди",st_checked:"Перевірені коди",st_checks:"Усього перевірок",st_flag:"Перевірено 3+ рази",
+ genN:"Кількість кодів",gen:"Згенерувати",genDone:n=>`Згенеровано кодів: ${n}.`,
+ impH:"Імпорт кодів із пакувальної лінії",impP:"Один код на рядок або CSV з кодом у першій колонці.",impGo:"Імпортувати коди",
+ impDone:r=>`Додано ${r.added} · недійсних ${r.invalid} · уже в цій серії ${r.already_in_batch} · належать іншій серії ${r.in_other_batch}`,
+ dlCsv:"Завантажити CSV для друку",printQr:"Друк QR-етикеток",from:"Від коду №",count:"Кількість",
+ findCode:"Знайти код",find:"Знайти",notFoundCode:"Цього коду немає в серії.",
+ voidIt:"Анулювати код",restore:"Відновити код",voided:"АНУЛЬОВАНО",
+ logH:"Історія",noLog:"Записів ще немає.",delBatch:"Видалити чернетку",delConfirm:lot=>`Видалити чернетку серії ${lot}?`,
+ aH:"Сигнали",aP:"Ознаки скопійованих або вигаданих кодів. Оригінальний код зазвичай перевіряють один-два рази.",
+ a_hot:"Коди, перевірені 3 і більше разів",a_nf:"Коди, яких не знайдено (останні 200 перевірок)",a_7:"Перевірок за 7 днів",a_nf7:"Не знайдено за 7 днів",
+ a_code:"Код",a_n:"Перевірок",a_first:"Перша перевірка",a_last:"Остання перевірка",a_times:"Разів",a_none:"Нічого немає.",
+ sH:"Персонал",sP:"Хто може входити в портал. Лабораторія вносить серії та результати; уповноважена особа випускає й відкликає; адміністратор також керує обліковими записами.",
+ s_email:"Електронна пошта",s_name:"Ім’я",s_role:"Роль",s_active:"Активний",s_add:"Додати або скинути обліковий запис",s_pw:"Тимчасовий пароль",s_genpw:"Згенерувати",s_create:"Зберегти обліковий запис",
+ s_done:"Обліковий запис готовий. Передайте ці дані працівнику; під час першого входу він обере власний пароль:",
+ netErr:"Щось пішло не так. Перевірте з’єднання і спробуйте ще раз."
+}};
+let lang="en";try{lang=localStorage.getItem("rt-lang")||((navigator.language||"").startsWith("uk")?"uk":"en")}catch(e){}
+const t=(k,...a)=>{const v=L[lang][k]??L.en[k]??k;return typeof v==="function"?v(...a):v};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),main=$("#main");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtCode=c=>c.replace(/(.{4})(?=.)/g,"$1-");
+const loc=()=>lang==="uk"?"uk-UA":"en-GB";
+const day=s=>s?new Intl.DateTimeFormat(loc(),{day:"numeric",month:"short",year:"numeric"}).format(new Date(s.length===10?s+"T12:00":s)):"—";
+const when=s=>s?new Intl.DateTimeFormat(loc(),{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(s)):"—";
+const month=s=>s?new Intl.DateTimeFormat(loc(),{month:"2-digit",year:"numeric"}).format(new Date(s+"T12:00")):"—";
+const lastDay=m=>{const[y,mo]=m.split("-").map(Number);const d=new Date(Date.UTC(y,mo,0));return d.toISOString().slice(0,10)};
+const ROLES=["lab","qp","admin"];
+let me=null,toastT=0;
+const can=r=>me&&ROLES.indexOf(me.role)>=ROLES.indexOf(r);
+function toast(msg,bad){const e=$("#toast");e.textContent=msg;e.className="toast"+(bad?" bad":"");e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,bad?7000:3500)}
+const errMsg=e=>(e&&e.message)||t("netErr");
+async function q(p){const r=await p;if(r.error)throw r.error;return r.data}
+function status(s){return `<span class="st ${s}">${esc(t("s_"+s))}</span>`}
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function csvCell(v){v=String(v??"");return /[",\n;]/.test(v)?`"${v.replace(/"/g,'""')}"`:v}
+function parseCSV(text){
+ const rows=[];let row=[],cell="",q=false;text=text.replace(/^﻿/,"");
+ const sep=(text.split("\n")[0].match(/;/g)||[]).length>(text.split("\n")[0].match(/,/g)||[]).length?";":",";
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+  else if(c==='"')q=true;else if(c===sep){row.push(cell);cell=""}else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell=""}else if(c!=="\r")cell+=c}
+ if(cell||row.length){row.push(cell);rows.push(row)}
+ return rows.filter(r=>r.some(x=>x.trim()));
+}
+function logos(){document.querySelectorAll("img[data-logo]").forEach(i=>{i.src=lang==="uk"?"brand/logo-ua.svg":"brand/logo.svg";i.alt=lang==="uk"?"Єзрет":"Yezret"})}
+function bindLang(){document.querySelectorAll("[data-lang]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.lang===lang));b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("rt-lang",lang)}catch(e){}document.documentElement.lang=lang;shell();route()}})}
+
+const STD=[["Appearance","Зовнішній вигляд","Visual","Clear, colourless solution","Прозорий безбарвний розчин"],["Identity","Ідентифікація","HPLC, retention time","Matches reference standard","Відповідає стандартному зразку"],["Identity","Ідентифікація","Mass spectrometry","Molecular mass matches reference","Молекулярна маса відповідає стандарту"],["Assay","Кількісне визначення","HPLC","95.0–105.0% of label claim","95,0–105,0% від заявленого"],["Purity","Чистота","HPLC","≥ 97.0%","≥ 97,0%"],["Largest single impurity","Найбільша окрема домішка","HPLC","≤ 1.0%","≤ 1,0%"],["pH","pH","Ph. Eur. 2.2.3","7.0–8.0","7,0–8,0"],["Bacterial endotoxins","Бактеріальні ендотоксини","Ph. Eur. 2.6.14","≤ 10 EU/mL","≤ 10 ОД/мл"],["Sterility","Стерильність","Ph. Eur. 2.6.1","No growth","Відсутність росту"],["Sub-visible particles ≥ 10 µm","Невидимі частки ≥ 10 мкм","Ph. Eur. 2.9.19","≤ 6000 per container","≤ 6000 на контейнер"],["Extractable volume","Об’єм, що витягується","Ph. Eur. 2.9.17","≥ 0.50 mL","≥ 0,50 мл"],["Container closure integrity","Герметичність укупорки","Dye ingress","No ingress","Без проникнення"]];
+const QC_COLS=["test_en","test_uk","method","spec_en","spec_uk","result","pass"];
+
+/* ---------- sign-in ---------- */
+function showLogin(msg){
+ $("#top").hidden=true;
+ main.innerHTML=`<div class="login"><div class="card"><img data-logo src="brand/logo.svg" alt="Yezret" width="160" height="32">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h1 class="pg">${esc(t("signinH"))}</h1><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button></div></div>
+  <p class="sub" style="margin:0">${esc(t("signinP"))}</p>
+  <form id="lf"><label class="f">${esc(t("email"))}<input type="email" id="le" autocomplete="username" required></label>
+  <label class="f">${esc(t("password"))}<input type="password" id="lp" autocomplete="current-password" required></label>
+  <p class="err" id="lerr">${esc(msg||"")}</p><button class="pill p" type="submit">${esc(t("signin"))}</button></form></div></div>`;
+ logos();
+ document.querySelectorAll("[data-lang]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.lang===lang));b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("rt-lang",lang)}catch(e){}showLogin()}});
+ $("#lf").onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;$("#lerr").textContent="";
+  const{error}=await sb.auth.signInWithPassword({email:$("#le").value.trim(),password:$("#lp").value});
+  btn.disabled=false;if(error){$("#lerr").textContent=t("badLogin");return}
+  start();};
+ $("#le").focus();
+}
+function showPw(forced){
+ main.innerHTML=`<div class="login"><div class="card"><h1 class="pg">${esc(t("newPwH"))}</h1>${forced?`<p class="sub">${esc(t("newPwP"))}</p>`:""}
+  <form id="pf"><label class="f">${esc(t("newPw"))}<input type="password" id="p1" autocomplete="new-password" required></label>
+  <label class="f">${esc(t("newPw2"))}<input type="password" id="p2" autocomplete="new-password" required></label>
+  <p class="err" id="perr"></p><div class="btns" style="margin:0"><button class="pill p" type="submit">${esc(t("save"))}</button>${forced?"":`<a class="pill o" href="#batches">${esc(t("cancel"))}</a>`}</div></form></div></div>`;
+ $("#pf").onsubmit=async e=>{e.preventDefault();const a=$("#p1").value,b=$("#p2").value;
+  if(a.length<10)return $("#perr").textContent=t("pwShort");if(a!==b)return $("#perr").textContent=t("pwDiff");
+  const{error}=await sb.auth.updateUser({password:a});if(error)return $("#perr").textContent=errMsg(error);
+  await sb.rpc("password_changed");me.must_change_password=false;toast(t("pwOk"));location.hash="#batches";route()};
+ $("#p1").focus();
+}
+
+/* ---------- shell and routing ---------- */
+function shell(){
+ $("#top").hidden=false;document.documentElement.lang=lang;logos();
+ document.querySelectorAll("[data-k]").forEach(e=>e.textContent=t(e.dataset.k));
+ $("#who").innerHTML=`<b>${esc(me.full_name||me.email)}</b> · ${esc(t("role_"+me.role))}`;
+ const h=location.hash.split("/")[0]||"#batches";
+ const tabs=[["#batches","tBatches"],["#alerts","tAlerts"]].concat(can("admin")?[["#staff","tStaff"]]:[]);
+ $("#tabs").innerHTML=tabs.map(([href,k])=>`<a href="${href}"${(h===href||(href==="#batches"&&(h==="#batch"||h==="#new")))?' aria-current="page"':""}>${esc(t(k))}</a>`).join("");
+ bindLang();
+}
+async function start(){
+ const{data:{session}}=await sb.auth.getSession();
+ if(!session)return showLogin();
+ try{me=await q(sb.from("staff").select("*").eq("user_id",session.user.id).maybeSingle())}catch(e){me=null}
+ if(!me||!me.active){await sb.auth.signOut();return showLogin(t("noAccess"))}
+ shell();route();
+}
+function route(){
+ if(!me)return;
+ if(me.must_change_password){$("#top").hidden=true;return showPw(true)}
+ shell();
+ const[h,id]=location.hash.slice(1).split("/");
+ window.scrollTo(0,0);
+ if(h==="batch"&&id)return viewBatch(id);
+ if(h==="new")return viewNew();
+ if(h==="alerts")return viewAlerts();
+ if(h==="staff"&&can("admin"))return viewStaff();
+ if(h==="password")return showPw(false);
+ return viewList();
+}
+window.addEventListener("hashchange",route);
+$("#outBtn").onclick=async()=>{await sb.auth.signOut();me=null;location.hash="";showLogin()};
+$("#pwBtn").onclick=()=>{location.hash="#password"};
+
+/* ---------- batch list ---------- */
+async function viewList(){
+ main.innerHTML=`<h1 class="pg">${esc(t("bH"))}</h1><p class="sub">${esc(t("bP"))}</p>
+ <div class="bar"><input class="grow" id="bs" type="search" placeholder="${esc(t("search"))}" style="max-width:320px"><span class="grow"></span><a class="pill p" href="#new">${esc(t("newBatch"))}</a></div>
+ <div class="card" style="padding:8px 16px"><div class="scroll" id="bl"><p class="empty">…</p></div></div>`;
+ let rows=[];
+ try{rows=await q(sb.from("batch_overview").select("id,lot,status,mfg_date,expiry_date,packs,checks,flagged,tests,tests_passed,is_demo").order("created_at",{ascending:false}))}catch(e){return toast(errMsg(e),true)}
+ const draw=f=>{const r=rows.filter(x=>!f||x.lot.includes(f.toUpperCase()));
+  $("#bl").innerHTML=r.length?`<table class="tbl"><thead><tr><th>${esc(t("c_lot"))}</th><th>${esc(t("c_status"))}</th><th>${esc(t("c_mfg"))}</th><th>${esc(t("c_exp"))}</th><th class="n">${esc(t("c_qc"))}</th><th class="n">${esc(t("c_codes"))}</th><th class="n">${esc(t("c_checks"))}</th><th class="n">${esc(t("c_flag"))}</th></tr></thead><tbody>${
+  r.map(x=>`<tr class="go" data-id="${x.id}" tabindex="0"><td class="mono"><b>${esc(x.lot)}</b>${x.is_demo?`<span class="demo">${esc(t("demo"))}</span>`:""}</td><td>${status(x.status)}</td><td>${esc(day(x.mfg_date))}</td><td>${esc(month(x.expiry_date))}</td><td class="n">${x.tests_passed}/${x.tests}</td><td class="n">${x.packs.toLocaleString(loc())}</td><td class="n">${x.checks.toLocaleString(loc())}</td><td class="n" style="${x.flagged?"color:var(--bad);font-weight:800":""}">${x.flagged}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">${esc(t("noBatches"))}</p>`};
+ draw("");$("#bs").oninput=e=>draw(e.target.value.trim());
+ $("#bl").onclick=e=>{const tr=e.target.closest("tr[data-id]");if(tr)location.hash="#batch/"+tr.dataset.id};
+ $("#bl").onkeydown=e=>{const tr=e.target.closest("tr[data-id]");if(tr&&e.key==="Enter")location.hash="#batch/"+tr.dataset.id};
+}
+
+/* ---------- new batch ---------- */
+function detailsForm(b,dis){
+ return `<div class="cols">
+  <label class="f">${esc(t("f_lot"))}<input id="f_lot" class="mono" value="${esc(b.lot||"")}" maxlength="20" required ${dis}></label>
+  <label class="f">${esc(t("f_mfg"))}<input id="f_mfg" type="date" value="${esc(b.mfg_date||"")}" required ${dis}></label>
+  <label class="f">${esc(t("f_exp"))}<input id="f_exp" type="month" value="${esc((b.expiry_date||"").slice(0,7))}" required ${dis}></label>
+ </div><div class="cols" style="margin-top:14px">
+  <label class="f">${esc(t("f_site"))}<input id="f_site" value="${esc(b.site||"EU GMP-certified sterile fill-finish facility")}" ${dis}></label>
+  <label class="f">${esc(t("f_notes"))}<input id="f_notes" value="${esc(b.notes||"")}" ${dis}></label></div>`;
+}
+function readDetails(){
+ const lot=$("#f_lot").value.trim().toUpperCase().replace(/\s+/g,"");
+ if(!/^[A-Z0-9-]{3,20}$/.test(lot))throw new Error(lang==="uk"?"Номер серії: 3–20 латинських літер, цифр або дефісів.":"Batch number: 3–20 letters, digits or hyphens.");
+ if(!$("#f_mfg").value||!$("#f_exp").value)throw new Error(lang==="uk"?"Вкажіть дату виробництва і термін придатності.":"Enter the manufacturing date and expiry.");
+ const exp=lastDay($("#f_exp").value);
+ if(exp<=$("#f_mfg").value)throw new Error(lang==="uk"?"Термін придатності має бути пізніше дати виробництва.":"Expiry must be after the manufacturing date.");
+ return{lot,mfg_date:$("#f_mfg").value,expiry_date:exp,site:$("#f_site").value.trim()||"EU GMP-certified sterile fill-finish facility",notes:$("#f_notes").value.trim()||null};
+}
+function viewNew(){
+ main.innerHTML=`<a class="back" href="#batches">${esc(t("back"))}</a><h1 class="pg">${esc(t("newBatch"))}</h1><p class="sub">${esc(t("dP"))}</p>
+ <div class="card"><form id="nf">${detailsForm({},"")}<div class="btns"><button class="pill p" type="submit">${esc(t("create"))}</button></div></form></div>`;
+ $("#nf").onsubmit=async e=>{e.preventDefault();
+  try{const d=readDetails();const b=await q(sb.from("batches").insert(d).select("id").single());
+   await q(sb.from("qc_results").insert(STD.map((s,i)=>({batch_id:b.id,pos:i+1,test_en:s[0],test_uk:s[1],method:s[2],spec_en:s[3],spec_uk:s[4],result:"",pass:false}))));
+   location.hash="#batch/"+b.id}catch(err){toast(errMsg(err),true)}};
+ $("#f_lot").focus();
+}
+
+/* ---------- batch detail ---------- */
+async function viewBatch(id){
+ main.innerHTML=`<p class="empty">…</p>`;
+ let b,qc,log;
+ try{[b,qc,log]=await Promise.all([q(sb.from("batch_overview").select("*").eq("id",id).single()),q(sb.from("qc_results").select("*").eq("batch_id",id).order("pos")),q(sb.from("audit_log").select("*").eq("entity_id",id).order("at",{ascending:false}).limit(60))])}
+ catch(e){main.innerHTML=`<a class="back" href="#batches">${esc(t("back"))}</a><p class="empty">${esc(errMsg(e))}</p>`;return}
+ const locked=b.status==="released"||b.status==="recalled",dis=locked?"disabled":"";
+ const coaUrl=b.coa_path?API.url+"/storage/v1/object/public/coa/"+b.coa_path:null;
+ const passed=qc.filter(x=>x.pass&&x.result.trim()).length;
+ const flagged=b.flagged;
+ const checkedN=(await sb.from("packs").select("code",{count:"exact",head:true}).eq("batch_id",id).gt("check_count",0)).count||0;
+
+ main.innerHTML=`<a class="back" href="#batches">${esc(t("back"))}</a>
+ <div class="ttl"><h1 class="mono">${esc(b.lot)}</h1>${status(b.status)}${b.is_demo?`<span class="demo">${esc(t("demo"))}</span>`:""}</div>
+ ${locked?`<p class="sub">${esc(t("locked"))}</p>`:""}
+
+ <section class="card"><h2>${esc(t("relH"))}</h2><p class="hint">${esc(t("relP"))}</p>
+  <ul class="check">
+   <li class="${qc.length&&passed===qc.length?"y":"n"}">${esc(qc.length?t("ck_qc",passed,qc.length):t("ck_noqc"))}</li>
+   <li class="${b.coa_path?"y":"w"}">${esc(t("ck_coa"))}</li>
+   <li class="${b.packs?"y":"w"}">${esc(t("ck_codes",b.packs.toLocaleString(loc())))}</li>
+  </ul>
+  ${b.release_date?`<p class="hint" style="margin:8px 0 0">${esc(t("releasedBy",b.released_by_name||"—",day(b.release_date)))}</p>`:""}
+  ${b.status==="recalled"?`<p class="hint" style="margin:8px 0 0;color:var(--bad)">${esc(t("recalledOn",day(b.recall_date),b.recall_reason_en||""))}</p>`:""}
+  <div class="btns" id="flow">
+   ${b.status==="draft"?`<button class="pill p" data-st="quarantine">${esc(t("toQp"))}</button>`:""}
+   ${b.status==="quarantine"?`<button class="pill g" data-st="released" ${can("qp")?"":"disabled"}>${esc(t("release"))}</button><button class="pill o" data-st="draft">${esc(t("toDraft"))}</button>`:""}
+   ${b.status==="released"&&can("qp")?`<button class="pill d" id="recBtn">${esc(t("recall"))}</button>`:""}
+   ${b.status==="draft"&&can("admin")&&!b.packs?`<button class="pill o" id="delBtn">${esc(t("delBatch"))}</button>`:""}
+   ${(b.status==="quarantine"||b.status==="released")&&!can("qp")?`<span class="hint" style="margin:0">${esc(t("onlyQp"))}</span>`:""}
+  </div>
+  <div id="recForm" hidden style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px"><h2>${esc(t("recH"))}</h2>
+   <div class="cols" style="margin-top:12px"><label class="f">${esc(t("recEn"))}<input id="r_en"></label><label class="f">${esc(t("recUk"))}<input id="r_uk"></label><label class="f">${esc(t("recDate"))}<input id="r_d" type="date" value="${new Date().toISOString().slice(0,10)}"></label></div>
+   <div class="btns"><button class="pill d" id="recGo">${esc(t("recGo"))}</button></div></div>
+ </section>
+
+ <section class="card"><h2>${esc(t("dH"))}</h2><p class="hint">${esc(t("dP"))}</p>
+  <form id="df">${detailsForm(b,dis)}${locked?"":`<div class="btns"><button class="pill p" type="submit">${esc(t("save"))}</button></div>`}</form></section>
+
+ <section class="card"><h2>${esc(t("qcH"))}</h2><p class="hint">${esc(t("qcP"))}</p>
+  <div class="scroll"><table class="tbl edit" id="qt"><thead><tr><th>${esc(t("q_test"))}</th><th>${esc(t("q_testuk"))}</th><th>${esc(t("q_method"))}</th><th>${esc(t("q_spec"))}</th><th>${esc(t("q_specuk"))}</th><th>${esc(t("q_res"))}</th><th>${esc(t("q_pass"))}</th><th></th></tr></thead><tbody></tbody></table></div>
+  ${locked?"":`<div class="btns"><button class="pill p" id="qSave">${esc(t("saveQc"))}</button><button class="pill o s" id="qAdd">${esc(t("addTest"))}</button><button class="pill o s" id="qStd">${esc(t("stdTests"))}</button><label class="pill o s" style="cursor:pointer">${esc(t("impCsv"))}<input type="file" id="qCsv" accept=".csv,text/csv" hidden></label><button class="pill o s" id="qTpl">${esc(t("tplCsv"))}</button></div>`}
+ </section>
+
+ <section class="card"><h2>${esc(t("coaH"))}</h2><p class="hint">${esc(t("coaP"))}</p>
+  <div class="btns" style="margin:0">${coaUrl?`<a class="pill o" href="${esc(coaUrl)}" target="_blank" rel="noopener">${esc(t("coaOpen"))}</a>`:`<span class="hint" style="margin:0">${esc(t("coaNone"))}</span>`}
+  ${locked?"":`<label class="pill p" style="cursor:pointer">${esc(t("coaUp"))}<input type="file" id="coaFile" accept="application/pdf" hidden></label>`}</div></section>
+
+ <section class="card"><h2>${esc(t("codesH"))}</h2><p class="hint">${esc(t("codesP"))}</p>
+  <div class="stats"><div><b>${b.packs.toLocaleString(loc())}</b><span>${esc(t("st_codes"))}</span></div><div><b>${checkedN.toLocaleString(loc())}</b><span>${esc(t("st_checked"))}</span></div><div><b>${b.checks.toLocaleString(loc())}</b><span>${esc(t("st_checks"))}</span></div><div><b style="${flagged?"color:var(--bad)":""}">${flagged}</b><span>${esc(t("st_flag"))}</span></div></div>
+  ${b.status==="recalled"?"":`<div class="cols" style="margin-top:16px;align-items:end"><label class="f">${esc(t("genN"))}<input id="genN" type="number" min="1" max="50000" value="1000"></label><div><button class="pill p" id="genGo">${esc(t("gen"))}</button></div></div>
+  <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">${esc(t("impH"))}</summary><p class="hint" style="margin-top:8px">${esc(t("impP"))}</p>
+   <textarea id="impTxt" placeholder="RT7K4M2Q9XPL"></textarea><div class="btns"><button class="pill p s" id="impGo">${esc(t("impGo"))}</button><label class="pill o s" style="cursor:pointer">CSV / TXT<input type="file" id="impFile" accept=".csv,.txt,text/csv,text/plain" hidden></label></div></details>`}
+  <div class="btns" style="border-top:1px solid var(--line);padding-top:16px;margin-top:18px">
+   <button class="pill o" id="dlCsv" ${b.packs?"":"disabled"}>${esc(t("dlCsv"))}</button>
+   <label class="f" style="width:120px">${esc(t("from"))}<input id="prFrom" type="number" min="1" value="1"></label>
+   <label class="f" style="width:110px">${esc(t("count"))}<input id="prN" type="number" min="1" max="500" value="${Math.min(100,b.packs||100)}"></label>
+   <button class="pill o" id="prGo" ${b.packs?"":"disabled"} style="align-self:end">${esc(t("printQr"))}</button></div>
+  <form class="btns" id="fc" style="border-top:1px solid var(--line);padding-top:16px;margin-top:18px"><input id="fcIn" class="mono" placeholder="${esc(t("findCode"))}" style="max-width:240px"><button class="pill o s" type="submit">${esc(t("find"))}</button></form>
+  <div id="fcOut"></div>
+ </section>
+
+ <section class="card"><h2>${esc(t("logH"))}</h2><div class="log">${log.length?log.map(l=>`<div><b>${esc(when(l.at))}</b> · ${esc(l.actor_email||"system")} · ${esc(l.action)}${l.detail?` · <span class="mono">${esc(JSON.stringify(l.detail).slice(0,160))}</span>`:""}</div>`).join(""):esc(t("noLog"))}</div></section>`;
+
+ /* QC editor */
+ let rows=qc.map(x=>({...x}));const orig=new Map(qc.map(x=>[x.id,JSON.stringify(QC_COLS.map(k=>x[k]))]));
+ const tb=$("#qt tbody");
+ const drawQc=()=>{tb.innerHTML=rows.map((r,i)=>`<tr data-i="${i}">${["test_en","test_uk","method","spec_en","spec_uk","result"].map(k=>`<td><input data-k="${k}" value="${esc(r[k]||"")}" ${dis} style="${k==="result"?"min-width:120px;font-weight:700":k.startsWith("spec")?"min-width:220px":k==="method"?"min-width:150px":"min-width:190px"}"></td>`).join("")}<td style="text-align:center"><input type="checkbox" data-k="pass" ${r.pass?"checked":""} ${dis} aria-label="${esc(t("q_pass"))}"></td><td>${locked?"":`<button class="linkbtn" data-del="${i}" type="button">${esc(t("remove"))}</button>`}</td></tr>`).join("")};
+ drawQc();
+ tb.addEventListener("input",e=>{const tr=e.target.closest("tr");if(!tr)return;const k=e.target.dataset.k;rows[tr.dataset.i][k]=k==="pass"?e.target.checked:e.target.value});
+ tb.addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){rows.splice(+d.dataset.del,1);drawQc()}});
+ if(!locked){
+  $("#qAdd").onclick=()=>{rows.push({test_en:"",test_uk:"",method:"",spec_en:"",spec_uk:"",result:"",pass:false});drawQc()};
+  $("#qStd").onclick=()=>{const have=new Set(rows.map(r=>r.test_en+"|"+r.method));STD.forEach(s=>{if(!have.has(s[0]+"|"+s[2]))rows.push({test_en:s[0],test_uk:s[1],method:s[2],spec_en:s[3],spec_uk:s[4],result:"",pass:false})});drawQc()};
+  $("#qTpl").onclick=()=>download(`qc-template-${b.lot}.csv`,"﻿"+[QC_COLS.join(",")].concat(STD.map(s=>[...s,"",""].map(csvCell).join(","))).join("\n"),"text/csv");
+  $("#qCsv").onchange=async e=>{const f=e.target.files[0];if(!f)return;const data=parseCSV(await f.text());e.target.value="";
+   const head=data[0].map(h=>h.trim().toLowerCase());const idx=QC_COLS.map(c=>head.indexOf(c));
+   const body=(idx[0]>=0?data.slice(1):data).filter(r=>r.length>=2);
+   const m=(r,i)=>(idx[0]>=0?r[idx[i]]:r[i])??"";
+   const next=body.map(r=>({test_en:m(r,0).trim(),test_uk:m(r,1).trim(),method:m(r,2).trim(),spec_en:m(r,3).trim(),spec_uk:m(r,4).trim(),result:m(r,5).trim(),pass:/^(1|y|yes|true|pass|passed|ok|✓|так|відповідає|conforms)$/i.test(m(r,6).trim())})).filter(r=>r.test_en&&r.spec_en);
+   if(!next.length)return toast(t("csvBad"),true);
+   const byKey=new Map(rows.map(r=>[r.test_en+"|"+r.method,r]));
+   next.forEach(n=>{const o=byKey.get(n.test_en+"|"+n.method);if(o)Object.assign(o,n);else rows.push(n)});
+   drawQc();toast(t("csvLoaded",next.length))};
+  $("#qSave").onclick=async()=>{
+   try{
+    const keep=new Set(rows.filter(r=>r.id).map(r=>r.id));
+    const gone=[...orig.keys()].filter(i=>!keep.has(i));
+    if(gone.length)await q(sb.from("qc_results").delete().in("id",gone));
+    const changed=rows.map((r,i)=>({r,i})).filter(({r,i})=>!r.id||orig.get(r.id)!==JSON.stringify(QC_COLS.map(k=>r[k]))||r.pos!==i+1);
+    for(const{r,i}of changed){
+     const rec={batch_id:id,pos:i+1,test_en:r.test_en.trim(),test_uk:(r.test_uk||"").trim()||null,method:(r.method||"").trim()||null,spec_en:r.spec_en.trim(),spec_uk:(r.spec_uk||"").trim()||null,result:(r.result||"").trim(),pass:!!r.pass};
+     if(!rec.test_en||!rec.spec_en)throw new Error(lang==="uk"?"У кожного тесту має бути назва і специфікація англійською.":"Every test needs a name and a specification in English.");
+     if(r.id)await q(sb.from("qc_results").update(rec).eq("id",r.id));else await q(sb.from("qc_results").insert(rec));
+    }
+    toast(t("qcSaved"));viewBatch(id)}catch(e){toast(errMsg(e),true)}};
+  $("#df").onsubmit=async e=>{e.preventDefault();try{await q(sb.from("batches").update(readDetails()).eq("id",id));toast(t("saved"));viewBatch(id)}catch(err){toast(errMsg(err),true)}};
+  $("#coaFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+   try{if(f.type!=="application/pdf")throw new Error("PDF");const path=`${id}/${b.lot}-${crypto.randomUUID().slice(0,8)}.pdf`;
+    await q(sb.storage.from("coa").upload(path,f,{contentType:"application/pdf",upsert:false}));
+    await q(sb.from("batches").update({coa_path:path}).eq("id",id));toast(t("coaDone"));viewBatch(id)}catch(err){toast(errMsg(err),true)}};
+ }
+
+ /* status flow */
+ $("#flow").addEventListener("click",async e=>{const btn=e.target.closest("[data-st]");if(!btn)return;const st=btn.dataset.st;
+  if(st==="released"&&!confirm(t("relConfirm",b.lot)))return;
+  try{await q(sb.from("batches").update({status:st}).eq("id",id));viewBatch(id)}catch(err){toast(errMsg(err),true)}});
+ if($("#recBtn"))$("#recBtn").onclick=()=>{$("#recForm").hidden=false;$("#r_en").focus()};
+ if($("#recGo"))$("#recGo").onclick=async()=>{const en=$("#r_en").value.trim();if(!en)return toast(t("recNeed"),true);if(!confirm(t("recConfirm",b.lot)))return;
+  try{await q(sb.from("batches").update({status:"recalled",recall_reason_en:en,recall_reason_uk:$("#r_uk").value.trim()||null,recall_date:$("#r_d").value||null}).eq("id",id));viewBatch(id)}catch(err){toast(errMsg(err),true)}};
+ if($("#delBtn"))$("#delBtn").onclick=async()=>{if(!confirm(t("delConfirm",b.lot)))return;try{await q(sb.from("batches").delete().eq("id",id));location.hash="#batches"}catch(err){toast(errMsg(err),true)}};
+
+ /* codes */
+ if($("#genGo"))$("#genGo").onclick=async e=>{const n=parseInt($("#genN").value,10);e.target.disabled=true;
+  try{const made=await q(sb.rpc("generate_packs",{p_batch:id,p_count:n}));toast(t("genDone",made.toLocaleString(loc())));viewBatch(id)}catch(err){toast(errMsg(err),true);e.target.disabled=false}};
+ const importCodes=async text=>{const codes=text.split(/\r?\n/).map(l=>l.split(/[,;\t]/)[0].replace(/"/g,"").trim()).filter(Boolean).filter(c=>!/^code/i.test(c));
+  try{const r=await q(sb.rpc("import_packs",{p_batch:id,p_codes:codes}));toast(t("impDone",r));viewBatch(id)}catch(err){toast(errMsg(err),true)}};
+ if($("#impGo"))$("#impGo").onclick=()=>importCodes($("#impTxt").value);
+ if($("#impFile"))$("#impFile").onchange=async e=>{const f=e.target.files[0];if(f)importCodes(await f.text());e.target.value=""};
+ const allCodes=async(from=0,count=Infinity)=>{const out=[];let off=from;
+  while(out.length<count){const n=Math.min(1000,count-out.length);const d=await q(sb.from("packs").select("code,voided").eq("batch_id",id).order("created_at").order("code").range(off,off+n-1));out.push(...d);if(d.length<n)break;off+=n}
+  return out};
+ const url=c=>`${API.site}/verify?code=${c}`;
+ $("#dlCsv").onclick=async e=>{e.target.disabled=true;try{const codes=await allCodes();const exp=b.expiry_date.slice(5,7)+"/"+b.expiry_date.slice(0,4);
+  download(`yezret-${b.lot}-codes.csv`,"﻿"+["no,code,code_printed,batch,expiry,qr_url"].concat(codes.filter(c=>!c.voided).map((c,i)=>[i+1,c.code,fmtCode(c.code),b.lot,exp,url(c.code)].map(csvCell).join(","))).join("\n"),"text/csv")}catch(err){toast(errMsg(err),true)}e.target.disabled=false};
+ $("#prGo").onclick=async()=>{const from=Math.max(1,parseInt($("#prFrom").value,10)||1),n=Math.min(500,Math.max(1,parseInt($("#prN").value,10)||1));
+  const w=window.open("","_blank");if(!w)return;w.document.write("<p style='font-family:sans-serif'>…</p>");
+  try{const codes=(await allCodes(from-1,n)).filter(c=>!c.voided);const exp=b.expiry_date.slice(5,7)+"/"+b.expiry_date.slice(0,4);
+   const lab=codes.map(c=>{const qr=qrcode(0,"M");qr.addData(url(c.code));qr.make();return `<div class="l">${qr.createSvgTag({cellSize:2,margin:0,scalable:true})}<div><b>${fmtCode(c.code)}</b><span>LOT ${esc(b.lot)}</span><span>EXP ${exp}</span></div></div>`}).join("");
+   w.document.open();w.document.write(`<!doctype html><title>${esc(b.lot)} QR</title><style>@page{size:A4;margin:10mm}body{margin:0;font:9pt/1.25 Arial,sans-serif}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}.l{display:flex;gap:2.5mm;align-items:center;border:0.2mm dashed #bbb;padding:2mm;break-inside:avoid}.l svg{width:18mm;height:18mm;flex:none}.l b{display:block;font:700 8.5pt ui-monospace,Menlo,monospace;white-space:nowrap}.l span{display:block;font-size:7.5pt;color:#333}</style><div class="g">${lab}</div><script>onload=()=>print()<\/script>`);w.document.close()}catch(err){w.close();toast(errMsg(err),true)}};
+ $("#fc").onsubmit=async e=>{e.preventDefault();const c=$("#fcIn").value.toUpperCase().replace(/[^A-Z0-9]/g,"");const out=$("#fcOut");
+  if(c.length!==12){out.innerHTML=`<p class="hint">${esc(t("notFoundCode"))}</p>`;return}
+  try{const p=await q(sb.from("packs").select("*").eq("batch_id",id).eq("code",c).maybeSingle());
+   if(!p){out.innerHTML=`<p class="hint" style="margin-top:12px">${esc(t("notFoundCode"))}</p>`;return}
+   out.innerHTML=`<table class="tbl" style="margin-top:12px"><tr><td class="mono"><b>${fmtCode(p.code)}</b>${p.voided?` <span class="st recalled">${esc(t("voided"))}</span>`:""}</td><td>${esc(t("a_n"))}: <b>${p.check_count}</b></td><td>${esc(t("a_first"))}: ${esc(when(p.first_checked_at))}</td><td>${esc(t("a_last"))}: ${esc(when(p.last_checked_at))}</td><td><a class="linkbtn" href="${esc(url(p.code))}" target="_blank" rel="noopener">QR ↗</a>${can("qp")?` <button class="linkbtn" id="vBtn">${esc(p.voided?t("restore"):t("voidIt"))}</button>`:""}</td></tr></table>`;
+   if($("#vBtn"))$("#vBtn").onclick=async()=>{try{await q(sb.rpc("set_pack_void",{p_code:p.code,p_void:!p.voided}));$("#fc").requestSubmit()}catch(err){toast(errMsg(err),true)}};
+  }catch(err){toast(errMsg(err),true)}};
+}
+
+/* ---------- alerts ---------- */
+async function viewAlerts(){
+ main.innerHTML=`<h1 class="pg">${esc(t("aH"))}</h1><p class="sub">${esc(t("aP"))}</p><div id="al"><p class="empty">…</p></div>`;
+ try{
+  const since=new Date(Date.now()-7*864e5).toISOString();
+  const[hot,nf,c7,n7]=await Promise.all([
+   q(sb.from("packs").select("code,check_count,first_checked_at,last_checked_at,voided,batches(lot,id)").gt("check_count",2).order("check_count",{ascending:false}).limit(100)),
+   q(sb.from("scan_events").select("code,at").eq("found",false).order("at",{ascending:false}).limit(200)),
+   sb.from("scan_events").select("id",{count:"exact",head:true}).gte("at",since),
+   sb.from("scan_events").select("id",{count:"exact",head:true}).gte("at",since).eq("found",false)]);
+  const g=new Map();nf.forEach(s=>{const x=g.get(s.code)||{code:s.code,n:0,last:s.at};x.n++;g.set(s.code,x)});
+  $("#al").innerHTML=`<div class="stats" style="margin-bottom:18px"><div style="background:var(--bg);border:1px solid var(--line)"><b>${(c7.count||0).toLocaleString(loc())}</b><span>${esc(t("a_7"))}</span></div><div style="background:var(--bg);border:1px solid var(--line)"><b style="${n7.count?"color:var(--bad)":""}">${(n7.count||0).toLocaleString(loc())}</b><span>${esc(t("a_nf7"))}</span></div></div>
+  <section class="card"><h2>${esc(t("a_hot"))}</h2><div class="scroll">${hot.length?`<table class="tbl"><thead><tr><th>${esc(t("a_code"))}</th><th>${esc(t("c_lot"))}</th><th class="n">${esc(t("a_n"))}</th><th>${esc(t("a_first"))}</th><th>${esc(t("a_last"))}</th></tr></thead><tbody>${hot.map(p=>`<tr class="go" data-id="${p.batches?.id||""}"><td class="mono"><b>${fmtCode(p.code)}</b>${p.voided?` <span class="st recalled">${esc(t("voided"))}</span>`:""}</td><td class="mono">${esc(p.batches?.lot||"")}</td><td class="n" style="color:var(--bad);font-weight:800">${p.check_count}</td><td>${esc(when(p.first_checked_at))}</td><td>${esc(when(p.last_checked_at))}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">${esc(t("a_none"))}</p>`}</div></section>
+  <section class="card"><h2>${esc(t("a_nf"))}</h2><div class="scroll">${g.size?`<table class="tbl"><thead><tr><th>${esc(t("a_code"))}</th><th class="n">${esc(t("a_times"))}</th><th>${esc(t("a_last"))}</th></tr></thead><tbody>${[...g.values()].sort((a,b)=>b.n-a.n).map(x=>`<tr><td class="mono">${fmtCode(x.code)}</td><td class="n">${x.n}</td><td>${esc(when(x.last))}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">${esc(t("a_none"))}</p>`}</div></section>`;
+  $("#al").onclick=e=>{const tr=e.target.closest("tr[data-id]");if(tr&&tr.dataset.id)location.hash="#batch/"+tr.dataset.id};
+ }catch(e){toast(errMsg(e),true)}
+}
+
+/* ---------- staff ---------- */
+async function viewStaff(){
+ main.innerHTML=`<h1 class="pg">${esc(t("sH"))}</h1><p class="sub">${esc(t("sP"))}</p><section class="card" style="padding:8px 16px"><div class="scroll" id="sl"><p class="empty">…</p></div></section>
+ <section class="card"><h2>${esc(t("s_add"))}</h2><form id="sf" style="margin-top:14px"><div class="cols">
+  <label class="f">${esc(t("s_email"))}<input id="s_e" type="email" required autocomplete="off"></label>
+  <label class="f">${esc(t("s_name"))}<input id="s_n" autocomplete="off"></label>
+  <label class="f">${esc(t("s_role"))}<select id="s_r">${ROLES.map(r=>`<option value="${r}">${esc(t("role_"+r))}</option>`).join("")}</select></label>
+  <label class="f">${esc(t("s_pw"))}<span style="display:flex;gap:8px"><input id="s_p" class="mono" required minlength="10" autocomplete="off"><button class="pill o s" type="button" id="s_g">${esc(t("s_genpw"))}</button></span></label></div>
+  <div class="btns"><button class="pill p" type="submit">${esc(t("s_create"))}</button></div></form><div id="s_out"></div></section>`;
+ const gen=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";const r=crypto.getRandomValues(new Uint32Array(14));$("#s_p").value=[...r].map(x=>a[x%a.length]).join("")};
+ gen();$("#s_g").onclick=gen;
+ const load=async()=>{try{const s=await q(sb.from("staff").select("*").order("created_at"));
+  $("#sl").innerHTML=`<table class="tbl"><thead><tr><th>${esc(t("s_email"))}</th><th>${esc(t("s_name"))}</th><th>${esc(t("s_role"))}</th><th>${esc(t("s_active"))}</th></tr></thead><tbody>${s.map(x=>`<tr data-u="${x.user_id}"><td>${esc(x.email)}</td><td>${esc(x.full_name||"")}</td><td><select data-f="role" style="max-width:220px">${ROLES.map(r=>`<option value="${r}"${r===x.role?" selected":""}>${esc(t("role_"+r))}</option>`).join("")}</select></td><td><input type="checkbox" data-f="active"${x.active?" checked":""} aria-label="${esc(t("s_active"))}"></td></tr>`).join("")}</tbody></table>`}catch(e){toast(errMsg(e),true)}};
+ load();
+ $("#sl").onchange=async e=>{const tr=e.target.closest("tr[data-u]");if(!tr)return;
+  try{await q(sb.rpc("admin_set_staff",{p_user:tr.dataset.u,p_role:tr.querySelector("[data-f=role]").value,p_active:tr.querySelector("[data-f=active]").checked}));toast(t("saved"))}catch(err){toast(errMsg(err),true);load()}};
+ $("#sf").onsubmit=async e=>{e.preventDefault();const email=$("#s_e").value.trim(),pw=$("#s_p").value;
+  try{await q(sb.rpc("admin_create_staff",{p_email:email,p_password:pw,p_role:$("#s_r").value,p_name:$("#s_n").value.trim()}));
+   $("#s_out").innerHTML=`<div class="secret">${esc(t("s_done"))}<br><br>${esc(location.origin+location.pathname)}<br>${esc(t("email"))}: <code>${esc(email)}</code><br>${esc(t("s_pw"))}: <code>${esc(pw)}</code></div>`;
+   e.target.reset();gen();load()}catch(err){toast(errMsg(err),true)}};
+}
+
+start();
+}
+</script>
+</body>
+</html>

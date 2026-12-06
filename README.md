@@ -1,52 +1,92 @@
 # Project Ukraine
 
-Site for retatrutide ahead of state registration in Ukraine: a product page and a
-pack verification page, English and Ukrainian, static files, no build step.
+Site for Yezret (retatrutide) ahead of state registration in Ukraine: a product page,
+a public pack verification page and a staff portal for batch data. English and
+Ukrainian, static files, no build step; the batch database is Supabase.
 
 ```
 index.html        product page
-verify.html       pack verification: type the carton code, scan its QR, or upload a photo
+verify.html       public pack check: type the carton code, scan its QR, or upload a photo
+lab.html          staff portal (/lab): batches, QC results, certificates, serial codes, release, recall
+assets/config.js  Supabase URL and publishable key (public by design)
 assets/site.css   shared tokens, navigation, footer
 assets/common.js  language switch (EN in the HTML, UA passed in by each page)
-assets/hero.png   optional product photo; replaces the drawn pen and carton when present
+supabase/         database schema as migrations
 ```
 
 ```bash
-npx serve .        # or open index.html directly
+npx serve .        # or any static server
 ```
 
-## What is placeholder
+## Pack verification
 
-- **Pen and carton** are an original SVG illustration. Put a photo at
-  `assets/hero.png` (about 2400×1200, white or transparent background) and it
-  is shown instead; the drawing stays as the fallback. The dose swatches recolour
-  the drawing only.
-- **Verification data** is sample data inside `verify.html` (four codes covering
-  genuine, checked before, expired and recalled). In production the lookup must run
-  on a server against the serialisation database, so codes are never shipped to
-  the browser; replace `CODES`/`BATCH` with a `fetch('/api/verify?code=…')`.
-- **QR codes** on the carton should encode `https://<domain>/verify?code=<SERIAL>`;
-  the page reads `?code=` and shows the result straight away.
-- **Trade name** is not used anywhere; the INN "retatrutide" stands in.
-- **Clinical figures** come from published phase 2 trials (Jastreboff 2023, NEJM;
-  Rosenstock 2023, Lancet). They must be checked by the medical/regulatory team
-  and aligned with the approved Ukrainian SmPC before going public.
-- **Contact form** is not connected; it shows a preview message on submit.
+Every carton carries a unique 12-character serial code and a QR that opens
+`https://<domain>/verify?code=<CODE>`. The page calls one database function,
+`verify_pack`, which is the only thing anonymous visitors can reach. It returns:
+
+| Result | When |
+|---|---|
+| Genuine pack | code exists, batch released and in date |
+| Genuine code, checked before | the code was already checked 2+ times (possible copy) |
+| Batch expired | past the last day of the expiry month |
+| Batch recalled | a QP recalled the batch; the reason is shown in EN/UA |
+| Batch not released | the batch is still draft or in QP review |
+| Code not found | unknown or voided code |
+
+Each check stores only the code, the outcome and the time (no IP, no personal data).
+For released batches the result shows the QC table and a link to the certificate PDF.
+
+The four codes under "Demonstration codes" belong to demo batches (`is_demo`); their
+check counters never change, so the preview always shows the same four outcomes.
+
+## Staff portal (`/lab`)
+
+Sign in with e-mail and password. Roles:
+
+- **Laboratory** – creates batches, enters QC results (form or CSV), uploads the
+  certificate of analysis, generates or imports serial codes, downloads the CSV for
+  the carton printer, prints QR label sheets, sends the batch to QP review.
+- **Qualified person** – everything above, plus release, recall and voiding single codes.
+- **Administrator** – everything above, plus staff accounts (create, reset password,
+  change role, deactivate). New accounts must choose their own password at first sign-in.
+
+Rules are enforced in the database, not only in the page:
+
+- row-level security on every table; nothing is readable without a staff role;
+- a batch can be released only by a QP and only when every QC test has a result and passed;
+- a released batch and its QC results can no longer be edited, only recalled;
+- every change is written to `audit_log` (who, when, what), shown as History per batch;
+- certificates are in the public storage bucket `coa` (PDF, max 10 MB), written only by staff.
+
+**Printer CSV** columns: `no, code, code_printed, batch, expiry, qr_url`. Codes come
+from an unambiguous alphabet (no 0/O, 1/I), 32^12 combinations, so they cannot be guessed.
+If the packaging line has its own serialisation system, import its codes instead.
+
+## Database
+
+Supabase project `yezret-verify` (EU, Frankfurt). The schema is in
+`supabase/migrations/`; apply them in order to a new project, then put its URL and
+publishable key in `assets/config.js`.
+
+Recommended settings in the Supabase dashboard:
+
+- Authentication → Sign In / Providers: turn off "Allow new users to sign up"
+  (accounts are created by an administrator in the portal).
+- Authentication → URL configuration: set the Site URL to the live domain.
 
 ## Languages
 
 English copy lives in the HTML. Ukrainian copy is the `UK` object in each page's
-script, keyed by each element's `data-t`. The visitor's
-choice is remembered in `localStorage`; first visit follows the browser language.
+script, keyed by each element's `data-t`; the portal keeps both languages in one
+dictionary. The visitor's choice is remembered in `localStorage`.
 
 ## Hosting
 
-`vercel.json` serves the folder as static files with `noindex` headers, so the
-preview stays out of search engines. Import the repository in Vercel as its own
-project, then add a subdomain under Settings → Domains.
+Vercel, linked to this repository: every push to `main` deploys. `vercel.json`
+serves the folder with `noindex` headers and clean URLs (`/verify`, `/lab`).
 
 ## Before this goes public
 
 Advertising prescription medicines to the general public is restricted in
-Ukraine. Keep the page addressed to healthcare professionals, and have the copy
-reviewed by regulatory before launch.
+Ukraine. Keep the page addressed to healthcare professionals, and have the copy,
+the clinical figures and the QC specifications reviewed by regulatory before launch.
