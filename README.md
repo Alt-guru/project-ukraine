@@ -85,6 +85,12 @@ dictionary. The visitor's choice is remembered in `localStorage`.
 Vercel, linked to this repository: every push to `main` deploys. `vercel.json`
 serves the folder with `noindex` headers and clean URLs (`/verify`, `/lab`).
 
+Domains: **yezret.eu** is the main address. `www.yezret.eu`, `yezret.ae` and
+`www.yezret.ae` redirect to it. The QR on every carton encodes
+`https://yezret.eu/verify?code=<CODE>` (set in `assets/config.js` as `site`), so the
+domain must not change once cartons are printed. Keep yezret.eu renewed for as long
+as any pack is on the market.
+
 ## Before this goes public
 
 Advertising prescription medicines to the general public is restricted in
