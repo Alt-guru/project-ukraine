@@ -74,6 +74,23 @@ Recommended settings in the Supabase dashboard:
   (accounts are created by an administrator in the portal).
 - Authentication → URL configuration: set the Site URL to the live domain.
 
+## Packaging files (`brand/`)
+
+Drawn from the manufacturer's pen drawing (Maggic-series 3 mL auto pen, 2026-01-05).
+
+| File | What |
+|---|---|
+| `pen-drawing.svg/.png` | the pen redrawn 1:1 with all dimensions and the label zone |
+| `pen-label-en/uk.svg/.png` | pen label, 44 × 52 mm (44 along the pen, 52 around Ø18.5), PNG at 600 dpi |
+| `carton-dieline-en.svg/.png` | carton artwork for 2 pens, panels 48.5 / 26 / 48.5 / 26, height 171 |
+| `carton-2pen-construction.svg/.png` | dieline structure, insert, section and key dimensions for the carton printer |
+
+Pen: 161.95 ± 1.00 long with cap, Ø18.86 ± 0.60 max. The label sits 64–108 mm from
+the cap tip, clear of the cap joint and the dose window. The carton holds two pens in a
+folded board insert with two slots and the instruction booklet (≤ 160 × 44 × 4 mm)
+flat behind it; inner cavity 48 × 25.5 × 170 mm. The printer makes the final die from
+these sizes and the board caliper; approve a white sample with real pens first.
+
 ## Languages
 
 English copy lives in the HTML. Ukrainian copy is the `UK` object in each page's
