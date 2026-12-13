@@ -84,6 +84,7 @@ Drawn from the manufacturer's pen drawing (Maggic-series 3 mL auto pen, 2026-01-
 | `pen-label-en/uk.svg/.png` | pen label, 44 × 52 mm (44 along the pen, 52 around Ø18.5), PNG at 600 dpi |
 | `carton-dieline-en.svg/.png` | carton artwork for 2 pens, panels 48.5 / 26 / 48.5 / 26, height 171 |
 | `carton-2pen-construction.svg/.png` | dieline structure, insert, section and key dimensions for the carton printer |
+| `pen-render-capped/uncapped.svg/.png` | true-proportion side renders of the pen; used as references for the site photos and on the verify page |
 
 Pen: 161.95 ± 1.00 long with cap, Ø18.86 ± 0.60 max. The label sits 64–108 mm from
 the cap tip, clear of the cap joint and the dose window. The carton holds two pens in a
