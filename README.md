@@ -98,6 +98,13 @@ English copy lives in the HTML. Ukrainian copy is the `UK` object in each page's
 script, keyed by each element's `data-t`; the portal keeps both languages in one
 dictionary. The visitor's choice is remembered in `localStorage`.
 
+## Pre-launch password
+
+Until launch, `middleware.js` (Vercel Routing Middleware) asks every visitor for a
+username and password, on every page including `/verify` and `/lab`. Only a SHA-256
+hash is stored in the file. To open the site to everyone, delete `middleware.js` and push.
+To change the password, replace `HASH` with the SHA-256 of `user:newpassword`.
+
 ## Hosting
 
 Vercel, linked to this repository: every push to `main` deploys. `vercel.json`
