@@ -97,14 +97,23 @@ section{padding-block:clamp(64px,9vw,120px)}
 /* pen */
 .pen{background:var(--tile);text-align:center}
 .pen .lead,.dose .lead{color:var(--mute);font-size:clamp(18px,2vw,21px);max-width:36em;margin:16px auto 0;line-height:1.45;font-weight:500}
-.exploded{margin:clamp(24px,4vw,48px) auto 0;max-width:1280px;padding-inline:max(12px,2vw)}
-.exploded img{width:100%;height:auto;aspect-ratio:21/9;object-fit:contain;mix-blend-mode:multiply}
-:root[data-theme=dark] .exploded img{mix-blend-mode:normal;border-radius:var(--r)}
-@supports (animation-timeline:view()){
-@media (prefers-reduced-motion:no-preference){
-.exploded img{animation:spread linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-}}
-@keyframes spread{from{transform:scaleX(.82);opacity:.4}to{transform:none;opacity:1}}
+.exploded{position:relative;margin:clamp(24px,4vw,48px) auto 0;max-width:1280px;width:100%;padding-inline:max(12px,2vw)}
+.exploded img,.exploded canvas{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:contain;mix-blend-mode:multiply}
+:root[data-theme=dark] .exploded img,:root[data-theme=dark] .exploded canvas{mix-blend-mode:normal;border-radius:var(--r)}
+/* scroll-driven assembly: the pen comes apart, holds, then goes back together (frames drawn on a canvas) */
+.xp.on{height:280vh}
+.xp.on .xp-stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;background:var(--tile)}
+.exploded [hidden]{display:none}
+.xp-lbl{list-style:none;margin:0;padding:0;position:absolute;inset:0 max(12px,2vw);pointer-events:none;display:none}
+.xp.on .xp-lbl{display:block}
+.xp-lbl li{position:absolute;top:71%;left:var(--x);transform:translate(-50%,6px);opacity:var(--o,0);transition:transform .3s ease;font-size:clamp(11px,1.15vw,14px);font-weight:700;color:var(--ink);white-space:nowrap;text-align:center}
+.xp-lbl li::before{content:"";display:block;width:1px;height:clamp(10px,2vw,22px);background:var(--line);margin:0 auto 6px}
+.xp-lbl li span{display:block;font-weight:500;color:var(--mute);font-size:.9em}
+@media (max-width:640px){.xp.on{height:220vh}.xp-lbl li span{display:none}
+.xp-lbl li{white-space:normal;width:24vw;font-size:11px;line-height:1.2}
+.xp-lbl li:nth-child(odd){top:auto;bottom:68%}
+.xp-lbl li:nth-child(odd)::before{display:none}
+.xp-lbl li:nth-child(odd)::after{content:"";display:block;width:1px;height:10px;background:var(--line);margin:6px auto 0}}
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(24px,4vw,44px);text-align:left}
 .feat article{background:var(--bg);border-radius:var(--r);overflow:hidden}
 .feat img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -294,7 +303,16 @@ form{grid-template-columns:minmax(0,1fr)}
   <h2 class="sec-h" data-t="p_h">One pen. Dialled to the dose.</h2>
   <p class="lead" data-t="p_l">A disposable multi-dose pen with a 3 mL cartridge. The dose is selected on the knob in small steps and shown in the window before every injection.</p>
  </div>
- <div class="exploded"><img src="assets/img/exploded.webp" alt="Exploded view of the pen: cap, cartridge holder, 3 mL cartridge, and the body with dose window and dose knob" data-ta="expalt" loading="lazy"></div>
+ <div class="xp" id="xp"><div class="xp-stick"><div class="exploded">
+  <img id="xpImg" src="assets/img/exploded.webp" alt="Exploded view of the pen: cap, cartridge holder, 3 mL cartridge, and the body with dose window and dose knob" data-ta="expalt" loading="lazy">
+  <canvas id="xpCv" hidden aria-hidden="true"></canvas>
+  <ol class="xp-lbl" aria-hidden="true">
+   <li style="--x:10.7%"><b data-t="xl1">Cap</b></li>
+   <li style="--x:31.8%"><b data-t="xl2">Cartridge holder</b><span data-t="xl2p">window to check the solution</span></li>
+   <li style="--x:52%"><b data-t="xl3">3 mL cartridge</b><span data-t="xl3p">30 mg retatrutide</span></li>
+   <li style="--x:80%"><b data-t="xl4">Body</b><span data-t="xl4p">dose window and dose knob</span></li>
+  </ol>
+ </div></div></div>
  <div class="wrap">
   <div class="feat">
    <article><img src="assets/img/cartridge.webp" alt="" loading="lazy"><div class="t"><b>1</b><h3 data-t="s1">Attach a new needle</h3><p data-t="s1p">Check the solution through the cartridge window, then screw on a new pen needle.</p></div></article>
@@ -449,6 +467,7 @@ k_l:"Дорослі з ожирінням або надмірною масою �
 f1:"середньої маси тіла за 24 тижні з дозою 12 мг<sup>1</sup>",f2:"процентного пункту HbA1c за 24 тижні при цукровому діабеті 2 типу, 2 фаза<sup>2</sup>",f3:"дорослих рандомізовано в дослідженні 2 фази щодо ожиріння<sup>1</sup>",
 p_h:"Одна шприц-ручка. Доза — поворотом ручки.",
 p_l:"Одноразова шприц-ручка для багаторазового дозування з картриджем 3 мл. Дозу встановлюють ручкою невеликими кроками й перевіряють у віконці перед кожною ін’єкцією.",
+xl1:"Ковпачок",xl2:"Тримач картриджа",xl2p:"віконце для перевірки розчину",xl3:"Картридж 3 мл",xl3p:"30 мг ретатрутиду",xl4:"Корпус",xl4p:"віконце дози та ручка дозування",
 expalt:"Шприц-ручка в розібраному вигляді: ковпачок, тримач картриджа, картридж 3 мл і корпус із віконцем дози та ручкою дозування",
 s1:"Приєднайте нову голку",s1p:"Перевірте розчин у віконці картриджа, потім накрутіть нову голку для шприц-ручки.",
 s2:"Встановіть призначену дозу",s2p:"Повертайте ручку, доки у віконці не з’явиться доза, призначена лікарем.",
@@ -528,6 +547,32 @@ Site.on(l=>{
  const m=document.getElementById("fmsg");if(m.classList.contains("on"))m.textContent=L[l][m.dataset.k];
 });
 Site.init({uk:UK,title:{en:"Yezret",uk:"Єзрет"}});
+
+/* Scroll-driven assembly: frames of the pen coming apart are drawn on a canvas as the section scrolls.
+   0-40 % of the scroll: apart; 40-60 %: hold, with part names; 60-100 %: back together.
+   Without JS, with reduced motion, or before the frames load, the still exploded view shows. */
+(function(){
+ const xp=document.getElementById("xp"),cv=document.getElementById("xpCv"),still=document.getElementById("xpImg");
+ if(!xp||!cv||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const N=61,ctx=cv.getContext("2d"),imgs=new Array(N),ok=new Array(N).fill(false);
+ const lbl=[...xp.querySelectorAll(".xp-lbl li")];
+ let started=false,last=-1,raf=0;
+ xp.classList.add("on");
+ const src=i=>"assets/img/pen-seq/"+String(i+1).padStart(3,"0")+".webp";
+ function size(){const w=cv.clientWidth||still.clientWidth;if(!w)return;const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(w*d*946/2206);last=-1;tick()}
+ function load(){if(started)return;started=true;
+  for(let i=0;i<N;i++){const im=new Image();im.decoding="async";im.onload=()=>{ok[i]=true;if(i===0){cv.hidden=false;still.hidden=true;size()}else tick()};im.src=src(i);imgs[i]=im}}
+ new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))load()},{rootMargin:"1500px 0px"}).observe(xp);
+ function progress(){const r=xp.getBoundingClientRect(),t=r.height-innerHeight;return t>0?Math.min(1,Math.max(0,-r.top/t)):0}
+ function tick(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+ function draw(){
+  const p=progress(),t=p<.4?p/.4:p<.6?1:1-(p-.6)/.4,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  let f=Math.round(e*(N-1));while(f>0&&!ok[f])f--;
+  if(ok[f]&&f!==last&&cv.width){ctx.fillStyle="#fefefe";ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(imgs[f],0,0,cv.width,cv.height);last=f}
+  const o=Math.max(0,Math.min(1,(t-.9)/.1));lbl.forEach(l=>{l.style.setProperty("--o",o);l.style.transform="translate(-50%,"+(6-6*o)+"px)"});
+ }
+ addEventListener("scroll",tick,{passive:true});addEventListener("resize",size);
+})();
 }
 </script>
 </body>
