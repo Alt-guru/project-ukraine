@@ -48,8 +48,9 @@ window.Site=(function(){
   var gate=document.getElementById("gate");
   if(gate){
     var ok=false;try{ok=localStorage.getItem("yz-hcp")==="1"}catch(e){}
-    if(!ok){gate.classList.add("on");var first=gate.querySelector("button");if(first)first.focus()}
-    gate.querySelector("[data-hcp=yes]").addEventListener("click",function(){try{localStorage.setItem("yz-hcp","1")}catch(e){}gate.classList.remove("on")});
+    var rest=function(v){[].forEach.call(document.body.children,function(e){if(e!==gate&&e.tagName!=="SCRIPT")e.inert=v})};
+    if(!ok){gate.classList.add("on");rest(true);var first=gate.querySelector("button");if(first)first.focus()}
+    gate.querySelector("[data-hcp=yes]").addEventListener("click",function(){try{localStorage.setItem("yz-hcp","1")}catch(e){}gate.classList.remove("on");rest(false);var m=document.getElementById("main");if(m){m.tabIndex=-1;m.focus({preventScroll:true})}});
     gate.querySelector("[data-hcp=no]").addEventListener("click",function(){gate.querySelector(".note").classList.add("on")});
   }
 })();

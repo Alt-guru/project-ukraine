@@ -156,7 +156,7 @@ table{font-size:13px}
    </div>
   </form>
   <figure class="side" style="margin:0">
-   <img src="assets/img/carton-side-codes.webp" alt="Side panel of the carton with the 2D code, GTIN, lot, expiry and serial number" data-ta="cart" width="384" height="960" style="max-height:420px;width:auto;margin:0 auto;border-radius:14px;box-shadow:0 18px 40px rgba(20,24,33,.12)">
+   <img src="assets/img/carton-side-codes.webp" alt="Side panel of the carton with the 2D code, GTIN, lot, expiry and serial number" data-ta="cart" width="780" height="1860" style="max-height:420px;width:auto;margin:0 auto;border-radius:14px;box-shadow:0 18px 40px rgba(20,24,33,.12)">
    <figcaption data-t="cap">The code is on the side panel of the carton, with the lot, expiry date and serial number.</figcaption>
   </figure>
  </div>
@@ -225,6 +225,9 @@ en:{mg:"mg",loc:"en-GB",
  qc:"Quality control results",qcn:lot=>`Release testing for batch ${lot}. All results within specification.`,
  th:["Test","Method","Specification","Result",""],pass:"Pass",conf:"Conforms",
  coa:"Certificate of analysis",coam:"The certificate for this batch has not been published yet.",
+ s_ok2:"Genuine pack",s_ok2p:d=>`This code was issued by the manufacturer. It was checked once before, on ${d}.`,
+ s_una:"Barcode not in use",s_unap:"This barcode has not been assigned to any batch, so no pack should carry it. Do not use the pack and report it.",
+ e_show:"The result could not be shown. Do not use the pack until it has been confirmed.",
  s_unr:"Batch not released",s_unrp:"This code belongs to a batch that has not been released for sale. Do not use the pack and report it.",
  e_net:"The check service cannot be reached right now. Try again in a moment.",busy:"Checking…",fail:"Did not pass",
  rep:"Report this pack",repm:"Report to the State Service of Ukraine on Medicines and Drugs Control: dls.gov.ua",
@@ -232,8 +235,7 @@ en:{mg:"mg",loc:"en-GB",
  nocam:"The camera is not available here. Type the code, or upload a photo of the QR code.",
  noqr:"No QR code was found in this photo. Try a sharper photo, closer to the code.",
  lbl:{ok:"Genuine",seen:"Checked before",exp:"Expired",rec:"Recalled"},
- recR:"Precautionary recall after a printing error on the carton. Quality testing is not affected.",
- tests:[["Appearance","Visual","Clear, colourless solution"],["Identity","HPLC, retention time","Matches reference standard"],["Identity","Mass spectrometry","Molecular mass matches reference"],["Assay","HPLC","95.0–105.0% of label claim"],["Purity","HPLC","≥ 97.0%"],["Largest single impurity","HPLC","≤ 1.0%"],["pH","Ph. Eur. 2.2.3","7.0–8.0"],["Bacterial endotoxins","Ph. Eur. 2.6.14","≤ 10 EU/mL"],["Sterility","Ph. Eur. 2.6.1","No growth"],["Sub-visible particles ≥ 10 µm","Ph. Eur. 2.9.19","≤ 6000 per container"],["Extractable volume","Ph. Eur. 2.9.17","≥ 0.50 mL"],["Container closure integrity","Dye ingress","No ingress"]]},
+ recR:"Precautionary recall after a printing error on the carton. Quality testing is not affected."},
 uk:{mg:"мг",loc:"uk-UA",
  s_ok:"Оригінальна упаковка",s_okp:"Цей код видано виробником, і його перевіряють уперше.",
  s_seen:"Оригінальний код, уже перевірявся",s_seenp:(n,d)=>`Цей код уперше перевірили ${d}, усього перевірок: ${n}. Якщо ви не перевіряли його раніше, упаковка може бути підробкою: не використовуйте її та повідомте про це.`,
@@ -247,6 +249,9 @@ uk:{mg:"мг",loc:"uk-UA",
  qc:"Результати контролю якості",qcn:lot=>`Випускний контроль серії ${lot}. Усі результати відповідають специфікації.`,
  th:["Показник","Метод","Специфікація","Результат",""],pass:"Відповідає",conf:"Відповідає",
  coa:"Сертифікат аналізу",coam:"Сертифікат для цієї серії ще не опубліковано.",
+ s_ok2:"Оригінальна упаковка",s_ok2p:d=>`Цей код видано виробником. Його вже перевіряли один раз: ${d.replace(/\.$/,"")}.`,
+ s_una:"Штрихкод не використовується",s_unap:"Цей штрихкод не призначено жодній серії, тому його не має бути на жодній упаковці. Не використовуйте упаковку та повідомте про це.",
+ e_show:"Не вдалося показати результат. Не використовуйте упаковку, доки її не підтверджено.",
  s_unr:"Серію не випущено",s_unrp:"Цей код належить серії, яку не випущено для продажу. Не використовуйте упаковку та повідомте про це.",
  e_net:"Сервіс перевірки зараз недоступний. Спробуйте ще раз за мить.",busy:"Перевірка…",fail:"Не відповідає",
  rep:"Повідомити про упаковку",repm:"Повідомте Державну службу України з лікарських засобів та контролю за наркотиками: dls.gov.ua",
@@ -254,8 +259,7 @@ uk:{mg:"мг",loc:"uk-UA",
  nocam:"Камера тут недоступна. Введіть код або завантажте фото QR-коду.",
  noqr:"На цьому фото не знайдено QR-коду. Спробуйте чіткіше фото, ближче до коду.",
  lbl:{ok:"Оригінал",seen:"Уже перевірявся",exp:"Прострочено",rec:"Відкликано"},
- recR:"Відкликання з обережності через помилку друку на коробці. На якість препарату не впливає.",
- tests:[["Зовнішній вигляд","Візуально","Прозорий безбарвний розчин"],["Ідентифікація","ВЕРХ, час утримання","Відповідає стандартному зразку"],["Ідентифікація","Мас-спектрометрія","Молекулярна маса відповідає стандарту"],["Кількісне визначення","ВЕРХ","95,0–105,0% від заявленого"],["Чистота","ВЕРХ","≥ 97,0%"],["Найбільша окрема домішка","ВЕРХ","≤ 1,0%"],["pH","ДФУ / Ph. Eur. 2.2.3","7,0–8,0"],["Бактеріальні ендотоксини","ДФУ / Ph. Eur. 2.6.14","≤ 10 ОД/мл"],["Стерильність","ДФУ / Ph. Eur. 2.6.1","Відсутність росту"],["Невидимі частки ≥ 10 мкм","ДФУ / Ph. Eur. 2.9.19","≤ 6000 на контейнер"],["Об’єм, що витягується","ДФУ / Ph. Eur. 2.9.17","≥ 0,50 мл"],["Герметичність укупорки","Проникнення барвника","Без проникнення"]]}};
+ recR:"Відкликання з обережності через помилку друку на коробці. На якість препарату не впливає."}};
 
 /* Codes are looked up in the batch database (assets/config.js). These four belong to demonstration batches. */
 const SAMPLE_ORDER=[["RT7K4M2Q9XPL","ok"],["RT3H8VWE2KDN","seen"],["RT9C5TQA7MZR","exp"],["RT2P6LXB4GHS","rec"]];
@@ -265,9 +269,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fmt=c=>c.replace(/(.{4})(?=.)/g,"$1-");
 const clean=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const T=()=>D[Site.lang];
-const dt=(s,o)=>new Intl.DateTimeFormat(T().loc,o).format(new Date(s.length===10?s+"T12:00":s));
+const dt=(s,o)=>!s?"—":new Intl.DateTimeFormat(T().loc,o).format(new Date(s.length===10?s+"T12:00":s));
 const day=s=>dt(s,{day:"numeric",month:"long",year:"numeric"});
-const mon=s=>dt(s+"-15",{month:"long",year:"numeric"});
+const mon=s=>!s?"—":dt(s+"-15",{month:"long",year:"numeric"});
 const num=v=>typeof v==="number"&&Site.lang==="uk"?String(v).replace(".",","):String(v);
 let current=null,data=null;
 
@@ -286,29 +290,33 @@ function penSvg(){return `<img src="assets/img/pen-en.webp" alt="" width="900" h
 
 const API=window.YZ_API;
 async function lookup(code){
- const r=await fetch(API.url+"/rest/v1/rpc/verify_pack",{method:"POST",headers:{apikey:API.key,"Content-Type":"application/json"},body:JSON.stringify({p_code:code})});
- if(!r.ok)throw new Error("HTTP "+r.status);
- return r.json();
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+ try{
+  const r=await fetch(API.url+"/rest/v1/rpc/verify_pack",{method:"POST",signal:ac.signal,headers:{apikey:API.key,"Content-Type":"application/json"},body:JSON.stringify({p_code:code})});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return await r.json();
+ }finally{clearTimeout(tm)}
 }
 /* lab results are stored as written in English; show them in Ukrainian style when needed */
 const loc=v=>Site.lang!=="uk"?v:String(v).replace(/(\d)\.(\d)/g,"$1,$2").replace(/EU\/mL/g,"ОД/мл").replace(/\bmL\b/g,"мл").replace(/^Conforms$/i,"Відповідає").replace(/^Complies$/i,"Відповідає");
 function render(d){
  const t=T(),res=$("res"),uk=Site.lang==="uk";
- if(!d||!d.found||d.outcome==="unreleased"){
-  const unr=d&&d.outcome==="unreleased";
-  res.innerHTML=`<div class="card bad"><div class="verdict"><div class="ic">${icon("x")}</div><div><h2>${esc(unr?t.s_unr:t.s_nf)}</h2><p>${esc(unr?t.s_unrp:t.s_nfp)}</p></div></div>
+ if(!d||!d.found||d.outcome==="unreleased"||d.outcome==="unassigned"){
+  const o=d&&d.outcome,[h,m]=o==="unreleased"?[t.s_unr,t.s_unrp]:o==="unassigned"?[t.s_una,t.s_unap]:[t.s_nf,t.s_nfp];
+  res.innerHTML=`<div class="card bad"><div class="verdict"><div class="ic">${icon("x")}</div><div><h2>${esc(h)}</h2><p>${esc(m)}</p></div></div>
   <div class="foot2"><button class="pill p" type="button" data-rep>${esc(t.rep)}</button><span class="msg" id="repm"></span></div></div>`;
   return;
  }
  let k="ok",head=t.s_ok,body=t.s_okp;
  const total=(d.previous_checks||0)+1;
  if(d.outcome==="recalled"){k="bad";head=t.s_rec;body=t.s_recp(day(d.recall_date),(uk&&d.recall_reason_uk)||d.recall_reason_en||"")}
- else if(d.outcome==="expired"){k="bad";head=t.s_exp;body=t.s_expp(mon(d.expiry_date.slice(0,7)))}
+ else if(d.outcome==="expired"){k="bad";head=t.s_exp;body=t.s_expp(mon((d.expiry_date||"").slice(0,7)))}
  else if(d.outcome==="seen"){k="warn";head=t.s_seen;body=t.s_seenp(total,dt(d.first_checked_at,{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}))}
+ else if(total===2){head=t.s_ok2;body=t.s_ok2p(day(d.first_checked_at))}
  const cnt=total===1?`1 (${t.first})`:String(total);
  const qc=d.qc||[],allPass=qc.length&&qc.every(x=>x.pass);
  const rows=qc.map(x=>`<tr><td data-l="${esc(t.th[0])}">${esc(uk&&x.test_uk||x.test_en)}</td><td data-l="${esc(t.th[1])}">${esc(x.method||"")}</td><td data-l="${esc(t.th[2])}">${esc(uk&&x.spec_uk||x.spec_en)}</td><td class="r" data-l="${esc(t.th[3])}">${esc(loc(x.result))}</td><td class="pass" data-l="">${x.pass?"✓ "+esc(t.pass):"✗ "+esc(t.fail)}</td></tr>`).join("");
- const coa=d.coa_path?`<a class="pill p" href="${esc(API.url+"/storage/v1/object/public/coa/"+d.coa_path)}" target="_blank" rel="noopener">${esc(t.coa)}</a>`:`<button class="pill p" type="button" data-coa>${esc(t.coa)}</button>`;
+ const alt=k==="ok"?"p":"o",coa=!d.coa_path?"":`<a class="pill ${alt}" href="${esc(API.url+"/storage/v1/object/public/coa/"+d.coa_path)}" target="_blank" rel="noopener">${esc(t.coa)}</a>`;
  res.innerHTML=`<div class="card ${k}">
   <div class="verdict"><div class="ic">${icon(k==="ok"?"ok":k==="warn"?"warn":"x")}</div><div><h2>${esc(head)}</h2><p>${esc(body)}</p></div></div>
   <div class="prod">${penSvg()}<div><b>${esc(t.prod())}</b><span>${esc(t.pack)}</span></div></div>
@@ -323,7 +331,7 @@ function render(d){
   </dl>
   ${qc.length?`<div class="qc"><h3>${esc(t.qc)}</h3><p class="note">${esc(allPass?t.qcn(d.lot):"")}</p>
    <div class="scroll"><table class="stack"><thead><tr>${t.th.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`:""}
-  <div class="foot2">${coa}${k!=="ok"?`<button class="pill o" type="button" data-rep>${esc(t.rep)}</button>`:""}<span class="msg" id="repm"></span></div>
+  <div class="foot2">${coa}${k!=="ok"?`<button class="pill p" type="button" data-rep>${esc(t.rep)}</button>`:""}<span class="msg" id="repm"></span></div>
   ${d.demo?`<p class="sample">${esc(t.sample)}</p>`:""}</div>`;
 }
 function icon(k){
@@ -347,7 +355,8 @@ async function run(raw,scroll){
  busy=true;btn.disabled=true;btn.textContent=T().busy;
  try{data=await lookup(c);current=c}catch(e){$("err").textContent=T().e_net;return}
  finally{busy=false;btn.disabled=false;btn.textContent=label}
- render(data);$("res").hidden=false;
+ try{render(data)}catch(e){$("res").innerHTML=`<div class="card bad"><div class="verdict"><div class="ic">${icon("x")}</div><div><h2>${esc(fmt(c))}</h2><p>${esc(T().e_show)}</p></div></div></div>`}
+ $("res").hidden=false;{const h=$("res").querySelector("h2");if(h){h.tabIndex=-1;h.style.outline="none";h.focus({preventScroll:true})}}
  if(scroll)$("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 $("form").addEventListener("submit",e=>{e.preventDefault();run($("code").value,true)});
@@ -355,7 +364,7 @@ $("code").addEventListener("input",e=>{const c=clean(e.target.value).slice(0,12)
 
 /* QR decoding: BarcodeDetector where available, otherwise jsQR (loaded on demand) */
 let jsqrP=null;
-const loadJsQR=()=>jsqrP||(jsqrP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";s.onload=()=>ok(window.jsQR);s.onerror=no;document.head.appendChild(s)}));
+const loadJsQR=()=>jsqrP||(jsqrP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="assets/vendor/jsqr-1.4.0.js";s.onload=()=>ok(window.jsQR);s.onerror=no;document.head.appendChild(s)}));
 const detector=("BarcodeDetector" in window)?(()=>{try{return new BarcodeDetector({formats:["qr_code"]})}catch(e){return null}})():null;
 async function decode(src,w,h){
  if(detector){try{const r=await detector.detect(src);if(r[0])return r[0].rawValue}catch(e){}}
@@ -367,7 +376,7 @@ async function openScanner(){
  $("err").textContent="";
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("err").textContent=T().nocam;return}
  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false})}catch(e){$("err").textContent=T().nocam;return}
- const v=$("video");v.srcObject=stream;$("scanner").classList.add("on");$("scanClose").focus();
+ const v=$("video");v.srcObject=stream;$("scanner").classList.add("on");$("scanClose").focus();[].forEach.call(document.body.children,e=>{if(!e.contains($("scanner"))&&e.tagName!=="SCRIPT")e.inert=true});
  try{await v.play()}catch(e){}
  const tick=async()=>{
   if(!stream)return;
@@ -377,7 +386,7 @@ async function openScanner(){
   raf=setTimeout(tick,180);
  };tick();
 }
-function closeScanner(){clearTimeout(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("scanner").classList.remove("on");$("scanBtn").focus()}
+function closeScanner(){clearTimeout(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("scanner").classList.remove("on");[].forEach.call(document.body.children,e=>{e.inert=false});$("scanBtn").focus()}
 $("scanBtn").addEventListener("click",openScanner);
 $("scanClose").addEventListener("click",closeScanner);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&stream)closeScanner()});
@@ -395,7 +404,7 @@ Site.init({uk:UK,title:{en:"Verify a Yezret Pack",uk:"Перевірка упа�
 
 /* a code arriving from a scanned QR: verify.html?code=… or verify.html#RT7K4M2Q9XPL */
 const q=new URLSearchParams(location.search).get("code")||location.hash.slice(1);
-if(q&&clean(q).length===12)run(clean(q),false);
+if(q&&clean(q).length===12){run(clean(q),false);history.replaceState(null,"",location.pathname)} /* a reload must not count as another check */
 }
 </script>
 </body>

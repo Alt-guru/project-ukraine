@@ -5,3 +5,7 @@ yezret-hero-*.png
 yezret-box-*.png
 yezret-consult*.png
 site-photos-preview.jpg
+
+# real serial barcodes: never publish
+private/
+__pycache__/

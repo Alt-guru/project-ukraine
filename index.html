@@ -50,12 +50,12 @@ section{padding-block:clamp(64px,9vw,120px)}
 .track::-webkit-scrollbar{display:none}
 .card{flex:none;width:min(372px,82vw);height:520px;border-radius:var(--r);scroll-snap-align:start;position:relative;overflow:hidden;background:var(--tile);color:#fff;display:flex;flex-direction:column}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card .txt{position:relative;padding:30px 28px;background:linear-gradient(180deg,rgba(5,8,18,.62),rgba(5,8,18,0))}
+.card .txt{position:relative;padding:30px 28px 64px;background:linear-gradient(180deg,rgba(5,8,18,.8) 0%,rgba(5,8,18,.62) 62%,rgba(5,8,18,0))}
 .card h3{font-size:26px;line-height:1.12;letter-spacing:-.025em;max-width:12em}
-.card p{font-size:15px;margin-top:8px;max-width:22em;opacity:.92}
+.card p{font-size:15px;margin-top:8px;max-width:22em}
 .card.light{color:var(--ink)}
-.card.light .txt{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
-.card.light p{color:var(--mute);opacity:1}
+.card.light .txt{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 62%,rgba(255,255,255,0))}
+.card.light p{color:#4a5160}
 .card.stat{background:linear-gradient(160deg,#eef3fd,#d6e3fa);color:#141821}
 .card.stat .txt{background:none}
 .card.stat p{color:#4a5568;opacity:1}
@@ -98,20 +98,23 @@ section{padding-block:clamp(64px,9vw,120px)}
 .pen{background:var(--tile);text-align:center}
 .pen .lead,.dose .lead{color:var(--mute);font-size:clamp(18px,2vw,21px);max-width:36em;margin:16px auto 0;line-height:1.45;font-weight:500}
 .exploded{position:relative;margin:clamp(24px,4vw,48px) auto 0;max-width:1280px;width:100%;padding-inline:max(12px,2vw)}
-.exploded img,.exploded canvas{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:contain;mix-blend-mode:multiply}
+.exploded img,.exploded canvas{display:block;width:100%;height:auto;aspect-ratio:2206/416;object-fit:cover;mix-blend-mode:multiply}
 :root[data-theme=dark] .exploded img,:root[data-theme=dark] .exploded canvas{mix-blend-mode:normal;border-radius:var(--r)}
 /* scroll-driven assembly: the pen comes apart, holds, then goes back together (frames drawn on a canvas) */
-.xp.on{height:280vh}
-.xp.on .xp-stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;background:var(--tile)}
+.xp.on{height:240vh}
+.xp.on .xp-stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,4vh,48px);padding-top:58px;background:var(--tile)}
+.xp.on .exploded{margin-top:0;padding-bottom:84px}
 .exploded [hidden]{display:none}
 .xp-lbl{list-style:none;margin:0;padding:0;position:absolute;inset:0 max(12px,2vw);pointer-events:none;display:none}
 .xp.on .xp-lbl{display:block}
-.xp-lbl li{position:absolute;top:71%;left:var(--x);transform:translate(-50%,6px);opacity:var(--o,0);transition:transform .3s ease;font-size:clamp(11px,1.15vw,14px);font-weight:700;color:var(--ink);white-space:nowrap;text-align:center}
+.xp-lbl li{position:absolute;top:calc(100% - 80px);left:var(--x);transform:translate(-50%,6px);opacity:var(--o,0);transition:transform .3s ease;font-size:clamp(11px,1.15vw,14px);font-weight:700;color:var(--ink);white-space:nowrap;text-align:center}
 .xp-lbl li::before{content:"";display:block;width:1px;height:clamp(10px,2vw,22px);background:var(--line);margin:0 auto 6px}
 .xp-lbl li span{display:block;font-weight:500;color:var(--mute);font-size:.9em}
-@media (max-width:640px){.xp.on{height:220vh}.xp-lbl li span{display:none}
+@media (max-width:640px){.xp.on{height:180vh}.xp-lbl li span{display:none}
 .xp-lbl li{white-space:normal;width:24vw;font-size:11px;line-height:1.2}
-.xp-lbl li:nth-child(odd){top:auto;bottom:68%}
+.xp.on .exploded{padding-block:52px 60px}
+.xp-lbl li{top:calc(100% - 56px)}
+.xp-lbl li:nth-child(odd){top:4px}
 .xp-lbl li:nth-child(odd)::before{display:none}
 .xp-lbl li:nth-child(odd)::after{content:"";display:block;width:1px;height:10px;background:var(--line);margin:6px auto 0}}
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(24px,4vw,44px);text-align:left}
@@ -147,10 +150,10 @@ section{padding-block:clamp(64px,9vw,120px)}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px}
 .tile{border-radius:var(--r);min-height:560px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 28px 0}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,18,.7) 0%,rgba(5,8,18,.15) 45%,rgba(5,8,18,0) 70%);z-index:1}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,18,.86) 0%,rgba(5,8,18,.66) 34%,rgba(5,8,18,0) 72%);z-index:1}
 .tile>*:not(img){position:relative;z-index:2}
 .tile h2{font-size:clamp(30px,3.6vw,42px)}
-.tile p{font-size:clamp(17px,1.7vw,19px);margin-top:10px;max-width:22em;opacity:.92}
+.tile p{font-size:clamp(17px,1.7vw,19px);margin-top:10px;max-width:22em}
 .tile .ctas{margin-top:20px}
 .tile .pill.p{background:#fff;color:var(--navy-solid)}
 .tile .pill.p:hover{background:#e6ebf3}
@@ -258,8 +261,8 @@ form{grid-template-columns:minmax(0,1fr)}
  </div>
  <div class="track" id="track" tabindex="0" aria-label="Highlights" data-ta="hl_ta">
   <article class="card"><img src="assets/img/molecule.webp" alt="" loading="lazy"><div class="txt"><h3 data-t="k1">Three receptors in a single molecule.</h3><p data-t="k1p">GIP, GLP‑1 and glucagon, activated by one peptide.</p></div></article>
-  <article class="card light"><img src="assets/img/week.webp" alt="" loading="lazy"><div class="txt"><h3 data-t="k2">One injection a week.</h3><p data-t="k2p">Same day each week, any time of day, with or without meals.</p></div></article>
-  <article class="card stat"><div class="txt"><h3 data-h="k3">Up to 24.2% mean weight reduction in phase 2.<sup>1</sup></h3><p data-t="k3p">At 48 weeks with the 12 mg maintenance dose.</p></div><span class="big" id="bigq">24.2%</span><div class="bars" aria-hidden="true"><i style="height:9%"></i><i style="height:36%"></i><i style="height:71%"></i><i style="height:94%"></i><i style="height:100%"></i></div></article>
+  <article class="card light"><img src="assets/img/week.webp" alt="" loading="lazy"><div class="txt"><h3 data-t="k2">One injection a week.</h3><p data-t="k2p">Once-weekly subcutaneous injection in the phase 2 trials.</p></div></article>
+  <article class="card stat"><div class="txt"><h3 data-h="k3">Up to 24.2% mean weight reduction in phase 2.<sup>1</sup></h3><p data-t="k3p">At 48 weeks with 12 mg, against 2.1% with placebo.</p></div><span class="big" id="bigq">24.2%</span><div class="bars" aria-hidden="true"><i style="height:9%"></i><i style="height:36%"></i><i style="height:71%"></i><i style="height:94%"></i><i style="height:100%"></i></div></article>
   <article class="card"><img src="assets/img/dial.webp" alt="" loading="lazy"><div class="txt"><h3 data-t="k4">One pen. The dose is set by dial.</h3><p data-t="k4p">The physician sets the dose; the patient dials it and sees it in the window.</p></div></article>
   <article class="card"><img src="assets/img/scan.webp" alt="" loading="lazy"><div class="txt"><h3 data-t="k5">Every pack can be verified.</h3><p data-t="k5p">Scan the code on the carton to see the batch and its quality control results.</p></div></article>
  </div>
@@ -275,7 +278,7 @@ form{grid-template-columns:minmax(0,1fr)}
   <div class="three">
    <div><h3 style="--c:#2f6fd0"><i></i><span data-t="m1">GIP receptor</span></h3><p class="ab" data-t="m1a">Glucose-dependent insulinotropic polypeptide</p><p data-t="m1p">Increases insulin release after meals and improves how adipose tissue stores and handles lipids.</p></div>
    <div><h3 style="--c:#17b897"><i></i><span data-t="m2">GLP‑1 receptor</span></h3><p class="ab" data-t="m2a">Glucagon-like peptide‑1</p><p data-t="m2p">Reduces appetite and food intake, slows gastric emptying and supports glucose-dependent insulin secretion.</p></div>
-   <div><h3 style="--c:#e0103a"><i></i><span data-t="m3">Glucagon receptor</span></h3><p class="ab" data-t="m3a">GCGR</p><p data-t="m3p">Raises energy expenditure and promotes breakdown of fat in the liver, an effect dual agonists do not provide.</p></div>
+   <div><h3 style="--c:#e0103a"><i></i><span data-t="m3">Glucagon receptor</span></h3><p class="ab" data-t="m3a">GCGR</p><p data-t="m3p">Raises energy expenditure and is thought to promote breakdown of fat in the liver.</p></div>
   </div>
  </div>
 </section>
@@ -284,28 +287,29 @@ form{grid-template-columns:minmax(0,1fr)}
  <div class="wrap">
   <h2 class="sec-h" data-t="k_h">Clinically meaningful weight reduction.</h2>
   <div class="num" id="num">−24.2%</div>
-  <p class="numl" data-h="k_n">mean body weight at week 48 with 12 mg, phase 2<sup>1</sup></p>
+  <p class="numl" data-h="k_n">mean change in body weight at week 48 with 12 mg; placebo −2.1% (phase 2)<sup>1</sup></p>
   <div class="chart pre" id="chartbox">
    <h3 data-t="k_c">Mean change in body weight at week 48, by dose</h3>
    <div id="chart" role="img" aria-label="Mean change in body weight at week 48, by dose: placebo −2.1%, 1 mg −8.7%, 4 mg −17.1%, 8 mg −22.8%, 12 mg −24.2%" data-ta="k_ca"></div>
    <p class="small" data-t="k_l">Adults with obesity, or overweight with at least one weight-related condition, without diabetes. Once-weekly subcutaneous injection.</p>
   </div>
   <div class="facts">
-   <div><strong id="f1n">−17.5%</strong><span data-h="f1">mean body weight at 24 weeks with 12 mg<sup>1</sup></span></div>
-   <div><strong id="f2n">−2.0</strong><span data-h="f2">percentage points HbA1c at 24 weeks in type 2 diabetes, phase 2<sup>2</sup></span></div>
+   <div><strong id="f1n">−17.5%</strong><span data-h="f1">mean change in body weight at 24 weeks with 12 mg; placebo −1.6%<sup>1</sup></span></div>
+   <div><strong id="f2n">−2.0</strong><span data-h="f2">percentage points HbA1c at 24 weeks with 12 mg in type 2 diabetes, phase 2<sup>2</sup></span></div>
    <div><strong>338</strong><span data-h="f3">adults randomised in the phase 2 obesity trial<sup>1</sup></span></div>
   </div>
  </div>
 </section>
 
 <section class="pen" id="pen">
+ <div class="xp" id="xp"><div class="xp-stick">
  <div class="wrap">
   <h2 class="sec-h" data-t="p_h">One pen. Dialled to the dose.</h2>
   <p class="lead" data-t="p_l">A disposable multi-dose pen with a 3 mL cartridge. The dose is selected on the knob in small steps and shown in the window before every injection.</p>
  </div>
- <div class="xp" id="xp"><div class="xp-stick"><div class="exploded">
+ <div class="exploded">
   <img id="xpImg" src="assets/img/exploded.webp" alt="Exploded view of the pen: cap, cartridge holder, 3 mL cartridge, and the body with dose window and dose knob" data-ta="expalt" loading="lazy">
-  <canvas id="xpCv" hidden aria-hidden="true"></canvas>
+  <canvas id="xpCv" hidden role="img" aria-label="Exploded view of the pen: cap, cartridge holder, 3 mL cartridge, and the body with dose window and dose knob" data-ta="expalt"></canvas>
   <ol class="xp-lbl" aria-hidden="true">
    <li style="--x:10.7%"><b data-t="xl1">Cap</b></li>
    <li style="--x:31.8%"><b data-t="xl2">Cartridge holder</b><span data-t="xl2p">window to check the solution</span></li>
@@ -326,14 +330,14 @@ form{grid-template-columns:minmax(0,1fr)}
 <section class="dose" id="dosing">
  <div class="wrap">
   <h2 class="sec-h" data-t="d_h">Start low. Step up every four weeks.</h2>
-  <p class="lead" data-t="d_l">In phase 2, treatment started at 2 mg and the dose was raised every four weeks to reduce gastrointestinal effects. Final dosing will follow the approved instructions.</p>
+  <p class="lead" data-t="d_l">In the 12 mg arm of the phase 2 obesity trial, treatment started at 2 mg and the dose was raised every four weeks. Other arms used other schedules. Final dosing will follow the approved instructions.</p>
   <div class="stairs">
    <div class="st" style="height:28%;--c:#cfe0fb;--tc:#1b3a8a"><strong class="mg" data-v="2">2 mg</strong><span data-t="w1">Weeks 1–4</span></div>
    <div class="st" style="height:46%;--c:#8fb5f0;--tc:#1b3a8a"><strong class="mg" data-v="4">4 mg</strong><span data-t="w2">Weeks 5–8</span></div>
    <div class="st" style="height:72%;--c:#2a5bbf;--tc:#fff"><strong class="mg" data-v="8">8 mg</strong><span data-t="w3">Weeks 9–12</span></div>
    <div class="st" style="height:100%;--c:#1b3a8a;--tc:#fff"><strong class="mg" data-v="12">12 mg</strong><span data-t="w4">From week 13</span></div>
   </div>
-  <p class="small" data-t="d_n">Doses from the phase 2 trial, given with one pen by setting the dose on the knob.</p>
+  <p class="small" data-t="d_n">Schedule of the 12 mg arm of the phase 2 trial, which did not use this pen.</p>
  </div>
 </section>
 
@@ -363,7 +367,7 @@ form{grid-template-columns:minmax(0,1fr)}
  <div class="tile"><img src="assets/img/lab.webp" alt="" loading="lazy">
   <h2 data-t="t2h">Every batch, tested.</h2>
   <p data-t="t2p">Identity, assay, purity, sterility and endotoxins are checked before a batch is released.</p>
-  <div class="ctas"><a class="pill p" href="verify.html" data-t="t2a">See a sample certificate</a></div>
+  <div class="ctas"><a class="pill p" href="verify.html?code=RT7K4M2Q9XPL" data-t="t2a">See sample test results</a></div>
  </div>
 </div>
 
@@ -390,7 +394,7 @@ form{grid-template-columns:minmax(0,1fr)}
    <div class="ph"><img src="assets/img/consult.webp" alt="" loading="lazy"></div>
    <div class="in">
     <h2 data-t="ct_h">Questions from healthcare professionals.</h2>
-    <p class="lead" data-t="ct_l">Ask about clinical data, registration status or availability. The medical team replies within two working days.</p>
+    <p class="lead" data-t="ct_l">Ask about clinical data or registration status. This form opens after registration.</p>
     <form id="f" novalidate>
      <label><span data-t="fn">Full name</span><input id="f-name" name="name" autocomplete="name" required></label>
      <label><span data-t="fs">Specialty</span>
@@ -413,7 +417,7 @@ form{grid-template-columns:minmax(0,1fr)}
    <li>Jastreboff AM et al. Triple-hormone-receptor agonist retatrutide for obesity: a phase 2 trial. N Engl J Med 2023;389:514–526.</li>
    <li>Rosenstock J et al. Retatrutide, a GIP, GLP‑1 and glucagon receptor agonist, for people with type 2 diabetes: a randomised, double-blind, placebo and active-controlled, parallel-group, phase 2 trial. Lancet 2023;402:529–544.</li>
   </ol>
-  <p style="margin-top:14px" data-t="fn3">Results are from clinical trials of the molecule and will be aligned with the approved Ukrainian summary of product characteristics. Product images are renderings of the planned pack.</p>
+  <p style="margin-top:14px" data-t="fn3">Both trials studied investigational retatrutide made by Eli Lilly and Company. Yezret and this pen were not studied in them. Product images are renderings of the planned pack.</p>
  </div>
 </div>
 <footer class="foot">
@@ -434,7 +438,7 @@ form{grid-template-columns:minmax(0,1fr)}
   <h2 id="gateT" data-t="g_h">Are you a healthcare professional?</h2>
   <p data-t="g_p">This website contains information about a prescription medicine and is intended for healthcare professionals in Ukraine.</p>
   <div class="ctas"><button class="pill p" type="button" data-hcp="yes" data-t="g_y">Yes, I am a healthcare professional</button><button class="pill o" type="button" data-hcp="no" data-t="g_n">No</button></div>
-  <p class="note" data-t="g_note">This information is not intended for patients. Please talk to your doctor or pharmacist. You can still verify a pack you received.</p>
+  <p class="note" data-t="g_note">This information is not intended for patients. Please talk to your doctor or pharmacist.</p>
  </div>
 </div>
 
@@ -453,18 +457,18 @@ status:"Проходить державну реєстрацію в Україн
 shotalt:"Упаковка та шприц-ручка Єзрет, 30 мг/3 мл",
 hl_h:"Головне.",hl_ta:"Головне",prev:"Назад",next:"Далі",
 k1:"Три рецептори в одній молекулі.",k1p:"ГІП, ГПП‑1 і глюкагон, активовані одним пептидом.",
-k2:"Одна ін’єкція на тиждень.",k2p:"Щотижня в той самий день, у будь-який час, незалежно від їжі.",
-k3:"Середнє зниження маси тіла до 24,2% у дослідженні 2 фази.<sup>1</sup>",k3p:"На 48-му тижні з підтримувальною дозою 12 мг.",
+k2:"Одна ін’єкція на тиждень.",k2p:"Підшкірна ін’єкція раз на тиждень у дослідженнях 2 фази.",
+k3:"Середнє зниження маси тіла до 24,2% у дослідженні 2 фази.<sup>1</sup>",k3p:"На 48-му тижні з дозою 12 мг; у групі плацебо — 2,1%.",
 k4:"Одна шприц-ручка. Дозу встановлюють ручкою.",k4p:"Лікар визначає дозу; пацієнт встановлює її поворотом ручки та бачить у віконці.",
 k5:"Кожну упаковку можна перевірити.",k5p:"Відскануйте код на коробці, щоб побачити серію та результати контролю якості.",
 m_h:"Одна молекула. Три рецептори.",m_l:"Подвійні агоністи інкретинів діють на рецептори ГІП і ГПП‑1. Ретатрутид додає рецептор глюкагону, що підвищує витрати енергії та окиснення жирів у печінці.",
 m1:"Рецептор ГІП",m1a:"Глюкозозалежний інсулінотропний поліпептид",m1p:"Посилює вивільнення інсуліну після їжі та покращує накопичення й обробку ліпідів жировою тканиною.",
 m2:"Рецептор ГПП‑1",m2a:"Глюкагоноподібний пептид‑1",m2p:"Знижує апетит і споживання їжі, сповільнює спорожнення шлунка та підтримує глюкозозалежну секрецію інсуліну.",
-m3:"Рецептор глюкагону",m3a:"GCGR",m3p:"Підвищує витрати енергії та сприяє розщепленню жиру в печінці — ефект, якого не мають подвійні агоністи.",
-k_h:"Клінічно значуще зниження маси тіла.",k_n:"середньої маси тіла на 48-му тижні з дозою 12 мг, 2 фаза<sup>1</sup>",
+m3:"Рецептор глюкагону",m3a:"GCGR",m3p:"Підвищує витрати енергії та, як вважають, сприяє розщепленню жиру в печінці.",
+k_h:"Клінічно значуще зниження маси тіла.",k_n:"середня зміна маси тіла на 48-му тижні з дозою 12 мг; плацебо −2,1% (2 фаза)<sup>1</sup>",
 k_c:"Середня зміна маси тіла на 48-му тижні залежно від дози",k_ca:"Середня зміна маси тіла на 48-му тижні: плацебо −2,1%, 1 мг −8,7%, 4 мг −17,1%, 8 мг −22,8%, 12 мг −24,2%",
 k_l:"Дорослі з ожирінням або надмірною масою тіла та щонайменше одним пов’язаним захворюванням, без цукрового діабету. Підшкірна ін’єкція раз на тиждень.",
-f1:"середньої маси тіла за 24 тижні з дозою 12 мг<sup>1</sup>",f2:"процентного пункту HbA1c за 24 тижні при цукровому діабеті 2 типу, 2 фаза<sup>2</sup>",f3:"дорослих рандомізовано в дослідженні 2 фази щодо ожиріння<sup>1</sup>",
+f1:"середня зміна маси тіла за 24 тижні з дозою 12 мг; плацебо −1,6%<sup>1</sup>",f2:"відсоткового пункту HbA1c за 24 тижні з дозою 12 мг при цукровому діабеті 2 типу, 2 фаза<sup>2</sup>",f3:"дорослих рандомізовано в дослідженні 2 фази щодо ожиріння<sup>1</sup>",
 p_h:"Одна шприц-ручка. Доза — поворотом ручки.",
 p_l:"Одноразова шприц-ручка для багаторазового дозування з картриджем 3 мл. Дозу встановлюють ручкою невеликими кроками й перевіряють у віконці перед кожною ін’єкцією.",
 xl1:"Ковпачок",xl2:"Тримач картриджа",xl2p:"віконце для перевірки розчину",xl3:"Картридж 3 мл",xl3p:"30 мг ретатрутиду",xl4:"Корпус",xl4p:"віконце дози та ручка дозування",
@@ -474,32 +478,32 @@ s2:"Встановіть призначену дозу",s2p:"Повертайт�
 s3:"Введіть і утримуйте",s3p:"Введіть у живіт, стегно або плече, повністю натисніть ручку й утримуйте близько 10 секунд.",
 p_n:"Кроки є ілюстративними до затвердження інструкції із застосування.",
 d_h:"Почніть з малого. Підвищуйте кожні чотири тижні.",
-d_l:"У дослідженні 2 фази лікування починали з 2 мг і підвищували дозу кожні чотири тижні, щоб зменшити шлунково-кишкові ефекти. Остаточне дозування — відповідно до затвердженої інструкції.",
+d_l:"У групі 12 мг дослідження 2 фази при ожирінні лікування починали з 2 мг і підвищували дозу кожні чотири тижні. В інших групах схеми були іншими. Остаточне дозування — відповідно до затвердженої інструкції.",
 w1:"Тижні 1–4",w2:"Тижні 5–8",w3:"Тижні 9–12",w4:"З 13-го тижня",
-d_n:"Дози з дослідження 2 фази; вводяться однією шприц-ручкою шляхом встановлення дози ручкою.",
+d_n:"Схема групи 12 мг дослідження 2 фази; цю шприц-ручку в ньому не використовували.",
 packalt:"Упаковка Єзрет на стільниці, перед нею шприц-ручка",
 pk_h:"В упаковці.",pk_l:"Одна коробка, дві шприц-ручки та вся інформація, потрібна фармацевту й пацієнту.",
 pk1:"2 шприц-ручки для багаторазового дозування, по 3 мл (30 мг ретатрутиду в кожній, 10 мг/мл)",pk2:"Інструкція для медичного застосування (буклет)",
 pk3:"Зберігати в холодильнику при 2–8 °C. Голки в комплект не входять.",pk4:"Серійний номер і 2D-код на кожній коробці для перевірки",
 pk5:"Інформація про препарат — на звороті коробки",
 t1h:"Перевірте свою упаковку.",t1p:"Відскануйте код на коробці або введіть його, щоб побачити серію та результати контролю якості.",t1a:"Перевірити упаковку",
-t2h:"Кожна серія перевірена.",t2p:"Ідентичність, кількісний вміст, чистоту, стерильність і ендотоксини перевіряють до випуску серії.",t2a:"Зразок сертифіката",
+t2h:"Кожна серія перевірена.",t2p:"Ідентичність, кількісний вміст, чистоту, стерильність і ендотоксини перевіряють до випуску серії.",t2a:"Приклад результатів контролю",
 sa_h:"Важлива інформація щодо безпеки.",sa_l:"На підставі опублікованих клінічних досліджень. Повний перелік протипоказань, застережень і взаємодій буде опубліковано разом із затвердженою інструкцією.",
 sa1:"Шлунково-кишкові ефекти",sa1p:"Нудота, діарея, блювання та закреп були найчастішими небажаними явищами. Більшість мали легкий або помірний ступінь і виникали під час підвищення дози; нижча початкова доза їх зменшувала.",
 sa2:"Частота серцевих скорочень",sa2p:"Спостерігалося дозозалежне підвищення частоти серцевих скорочень з піком близько 24-го тижня та подальшим зниженням.",
 sa3:"Лише за рецептом",sa3p:"Лікування має призначати та контролювати лікар. Не застосовувати поза затвердженими показаннями.",
 sa4:"Вагітність і годування груддю",sa4p:"Рекомендації будуть наведені в затвердженій інформації про препарат. Обговоріть із пацієнтками планування сім’ї до початку лікування.",
 rep:"Повідомляйте про підозрювані побічні реакції до Державного експертного центру МОЗ України та власнику реєстраційного посвідчення.",repb:"Повідомити про реакцію",
-ct_h:"Запитання від медичних працівників.",ct_l:"Запитайте про клінічні дані, статус реєстрації чи доступність. Медичний відділ відповідає протягом двох робочих днів.",
+ct_h:"Запитання від медичних працівників.",ct_l:"Запитайте про клінічні дані чи статус реєстрації. Форма запрацює після реєстрації.",
 fn:"Прізвище та ім’я",fs:"Спеціальність",o1:"Ендокринологія",o2:"Сімейна медицина",o3:"Кардіологія",o4:"Фармація",o5:"Інше",
 fe:"Робоча електронна пошта",fm:"Ваше запитання",fh:"Підтверджую, що я медичний працівник, який практикує в Україні.",fb:"Надіслати запитання",
-fn3:"Результати отримано в клінічних дослідженнях молекули; їх буде приведено у відповідність до затвердженої в Україні інструкції. Зображення продукту — візуалізації запланованої упаковки.",
+fn3:"В обох дослідженнях вивчали досліджуваний ретатрутид виробництва Eli Lilly and Company. Єзрет і цю шприц-ручку в них не вивчали. Зображення продукту — візуалізації запланованої упаковки.",
 ft1:"Єзрет (ретатрутид)",ft1p:"Власника реєстраційного посвідчення буде оприлюднено після державної реєстрації в Україні.",
 ft2:"Медична інформація",ft2p:"Контакти будуть доступні після реєстрації. До того часу скористайтеся формою вище.",
 ft3:"Про сайт",ft3p:"Призначено для медичних працівників в Україні. Не замінює консультації лікаря.",
 ft4:"Авторське право © 2026. Усі права захищено.",ft5:"Перевірити упаковку",
 g_h:"Ви медичний працівник?",g_p:"Цей сайт містить інформацію про рецептурний лікарський засіб і призначений для медичних працівників в Україні.",
-g_y:"Так, я медичний працівник",g_n:"Ні",g_note:"Ця інформація не призначена для пацієнтів. Зверніться до лікаря або фармацевта. Ви можете перевірити отриману упаковку."};
+g_y:"Так, я медичний працівник",g_n:"Ні",g_note:"Ця інформація не призначена для пацієнтів. Зверніться до лікаря або фармацевта."};
 const L={
  en:{mg:"mg",pl:"Placebo",bad:"Fill in your name and a valid work email, and confirm that you are a healthcare professional.",ok:"Preview only: this form is not connected yet, so your question was not sent."},
  uk:{mg:"мг",pl:"Плацебо",bad:"Вкажіть ім’я та коректну робочу пошту й підтвердьте, що ви медичний працівник.",ok:"Попередній перегляд: форму ще не під’єднано, тому запитання не надіслано."}};
@@ -558,8 +562,9 @@ Site.init({uk:UK,title:{en:"Yezret",uk:"Єзрет"}});
  const lbl=[...xp.querySelectorAll(".xp-lbl li")];
  let started=false,last=-1,raf=0;
  xp.classList.add("on");
- const src=i=>"assets/img/pen-seq/"+String(i+1).padStart(3,"0")+".webp";
- function size(){const w=cv.clientWidth||still.clientWidth;if(!w)return;const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(w*d*946/2206);last=-1;tick()}
+ const small=(cv.clientWidth||innerWidth)*Math.min(2,devicePixelRatio||1)<=1000;
+ const src=i=>"assets/img/pen-seq/"+(small?"s/":"")+String(i+1).padStart(3,"0")+".webp";
+ function size(){const w=cv.clientWidth||still.clientWidth;if(!w)return;const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(w*d*416/2206);last=-1;tick()}
  function load(){if(started)return;started=true;
   for(let i=0;i<N;i++){const im=new Image();im.decoding="async";im.onload=()=>{ok[i]=true;if(i===0){cv.hidden=false;still.hidden=true;size()}else tick()};im.src=src(i);imgs[i]=im}}
  new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))load()},{rootMargin:"1500px 0px"}).observe(xp);
@@ -568,7 +573,7 @@ Site.init({uk:UK,title:{en:"Yezret",uk:"Єзрет"}});
  function draw(){
   const p=progress(),t=p<.4?p/.4:p<.6?1:1-(p-.6)/.4,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   let f=Math.round(e*(N-1));while(f>0&&!ok[f])f--;
-  if(ok[f]&&f!==last&&cv.width){ctx.fillStyle="#fefefe";ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(imgs[f],0,0,cv.width,cv.height);last=f}
+  if(ok[f]&&f!==last&&cv.width){ctx.fillStyle="#fefefe";ctx.fillRect(0,0,cv.width,cv.height);{const im=imgs[f],h=im.naturalHeight;ctx.drawImage(im,0,h*.28,im.naturalWidth,h*.44,0,0,cv.width,cv.height)};last=f}
   const o=Math.max(0,Math.min(1,(t-.9)/.1));lbl.forEach(l=>{l.style.setProperty("--o",o);l.style.transform="translate(-50%,"+(6-6*o)+"px)"});
  }
  addEventListener("scroll",tick,{passive:true});addEventListener("resize",size);

@@ -31,9 +31,10 @@ Every carton carries a unique 12-character serial code and a QR that opens
 | Batch expired | past the last day of the expiry month |
 | Batch recalled | a QP recalled the batch; the reason is shown in EN/UA |
 | Batch not released | the batch is still draft or in QP review |
+| Barcode not in use | the label is printed but not assigned to a batch: possibly lost or stolen |
 | Code not found | unknown or voided code |
 
-Each check stores only the code, the outcome and the time (no IP, no personal data).
+A reload within 5 minutes counts as the same check. Expiry follows Kyiv time. Each check stores only the code, the outcome and the time (no IP, no personal data).
 For released batches the result shows the QC table and a link to the certificate PDF.
 
 The four codes under "Demonstration codes" belong to demo batches (`is_demo`); their
@@ -62,6 +63,21 @@ Rules are enforced in the database, not only in the page:
 from an unambiguous alphabet (no 0/O, 1/I), 32^12 combinations, so they cannot be guessed.
 If the packaging line has its own serialisation system, import its codes instead.
 
+## Barcodes: print first, assign after QC
+
+1. **Barcodes → New roll** makes up to 20,000 unique codes that belong to no batch. Print them
+   (50 × 22 mm labels: QR for phones, Code 128 for scanners, blank LOT/EXP) or download the CSV.
+2. Enter the batch and its QC results. When every test has a result and passed, the batch page
+   lets the laboratory **assign** a range, by numbers or by scanning the first and last label.
+   The database refuses it otherwise, and refuses labels already used by another batch.
+3. The QP releases the batch. Only then do its labels show as genuine.
+
+Damaged labels are voided by range. A QP can take labels off a batch until release. Checks of
+unassigned labels appear under Alerts. Files with real codes belong in `private/`
+(ignored by git): **never commit them**; anyone who has a code can print a "genuine" label.
+
+Code 128 is fixed to set B: automatic mode mis-encodes codes that start with `99`.
+
 ## Database
 
 Supabase project `yezret-verify` (EU, Frankfurt). The schema is in
@@ -85,6 +101,9 @@ Drawn from the manufacturer's pen drawing (Maggic-series 3 mL auto pen, 2026-01-
 | `carton-dieline-en.svg/.png` | carton artwork for 2 pens, panels 48.5 / 26 / 48.5 / 26, height 171 |
 | `carton-2pen-construction.svg/.png` | dieline structure, insert, section and key dimensions for the carton printer |
 | `pen-assembly.mp4` | 5 s video of the pen coming apart (2206 × 946, no sound); its frames drive the scroll animation in `assets/img/pen-seq/` |
+| `print/carton-en/uk-artwork.pdf` | for the carton printer: CMYK, 100 % K text, 3 mm bleed, die and creases as spot colours `Dieline` and `Crease` (overprint) |
+| `print/carton-en/uk-proof.pdf` | the same with the label, EAN, seal and glue areas marked, for approval |
+| `print/pen-label-en/uk.pdf`, `print/tamper-seal.pdf` | for the label printer: CMYK, 2 mm bleed, spot die line |
 | `pen-render-capped/uncapped.svg/.png` | true-proportion side renders of the pen; used as references for the site photos and on the verify page |
 
 Pen: 161.95 ± 1.00 long with cap, Ø18.86 ± 0.60 max. The label sits 64–108 mm from
@@ -92,6 +111,14 @@ the cap tip, clear of the cap joint and the dose window. The carton holds two pe
 folded board insert with two slots and the instruction booklet (≤ 160 × 44 × 4 mm)
 flat behind it; inner cavity 48 × 25.5 × 170 mm. The printer makes the final die from
 these sizes and the board caliper; approve a white sample with real pens first.
+
+Still missing before the carton can go to press: GTIN from GS1 (set `GTIN` in
+`tools/print/carton.py`; the EAN-13 is then drawn), marketing authorisation holder,
+manufacturer, registration number, full excipient list, in-use storage time, Braille.
+
+Rebuild with `python3 tools/print/mkprint.py carton en artwork` (or `proof`, `label uk`,
+`seal`, `serials <roll.csv> <out.pdf>`). Needs reportlab, pypdf, fonttools, qrcode,
+python-barcode, Pillow and Ghostscript's ICC profiles.
 
 ## Languages
 

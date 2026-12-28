@@ -52,6 +52,7 @@ input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--o
 .st.recalled{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 .demo{font-size:11px;font-weight:800;color:var(--blue-ink);border:1px solid currentColor;border-radius:6px;padding:1px 6px;margin-left:6px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.fi{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0;border:0}label.pill{position:relative}label.pill:focus-within{outline:3px solid var(--blue);outline-offset:3px}
 .pill:disabled{opacity:.45;cursor:not-allowed}
 .pill.d{background:var(--bad);color:#fff}
 .pill.g{background:var(--ok);color:#fff}
@@ -96,8 +97,10 @@ input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--o
 <main class="wrap" id="main"><p class="empty">…</p></main>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="assets/vendor/supabase-2.120.0.js"></script>
+<script src="assets/vendor/qrcode-generator-1.4.4.js"></script>
+<script src="assets/vendor/jsbarcode-code128-3.11.6.js"></script>
+<script src="assets/labels.js"></script>
 <script src="assets/config.js"></script>
 <script>
 {
@@ -111,7 +114,17 @@ const L={en:{
  noAccess:"This account has no access to the batch portal. Ask an administrator.",
  chpw:"Change password",signout:"Sign out",newPwH:"Choose a new password",newPwP:"Your account was set up with a temporary password. Choose your own before you continue.",
  newPw:"New password",newPw2:"Repeat the new password",pwShort:"Use at least 10 characters.",pwDiff:"The two passwords are not the same.",save:"Save",cancel:"Cancel",pwOk:"Password changed.",
- tBatches:"Batches",tAlerts:"Alerts",tStaff:"Staff",
+ tBatches:"Batches",tRolls:"Barcodes",tAlerts:"Alerts",tStaff:"Staff",
+ rH:"Barcodes",rP:"Print labels in advance, then assign them to a batch once its quality control has passed. Until then, anyone who checks one is told not to use the pack.",
+ rNew:"New roll",rCount:"Number of barcodes",rNote:"Note (optional)",rMake:"Create roll",rDone:(r,n)=>`Roll ${r} created with ${n} barcodes.`,rNone:"No rolls yet. Create the first one above.",
+ r_roll:"Roll",r_made:"Created",r_size:"Barcodes",r_free:"Free",r_ass:"Assigned",r_void:"Void",r_next:"Next free",r_note:"Note",rBack:"← All rolls",
+ rRanges:"Assigned ranges",rRangesNone:"Nothing from this roll is assigned yet.",r_from:"From no.",r_to:"To no.",r_n:"Barcodes",
+ rPrint:"Print labels",rPrintP:"50 × 22 mm label: QR for phones, Code 128 for scanners, blank LOT and EXP fields. Up to 1,000 at a time.",fRoll:"Label printer (one per page)",fA4:"A4 sheet (33 per page)",rGo:"Print",rCsv:"Download CSV of this roll",
+ rVoidH:"Void damaged labels",rVoidP:"Only barcodes that are not on a batch yet. A voided barcode can never be assigned.",rVoidGo:"Void range",rVoidQ:(a,b)=>`Void barcodes ${a} to ${b}? This cannot be undone here.`,rVoided:n=>`${n} barcodes voided.`,
+ asH:"Assign barcodes from a roll",asNeedQc:"Available once every quality control test has a result and has passed.",asRel:"This batch is released: only a qualified person can add barcodes.",asNoRoll:"No roll has free barcodes. Create one under Barcodes.",
+ asScan:"Scan or type the first and last label",asFirst:"First label",asLast:"Last label",asGo:"Assign",asQ:(n,r,a,b,l)=>`Assign ${n} barcodes (roll ${r}, no. ${a} to ${b}) to batch ${l}?`,
+ asDone:r=>`${r.assigned} barcodes assigned${r.void_skipped?`, ${r.void_skipped} void ones skipped`:""}.`,asNotRoll:"This label is not from a roll.",asOther:"The two labels are from different rolls.",asTaken:l=>`This label is already on batch ${l}.`,asOff:"Take off",asOffQ:(a,b)=>`Take barcodes ${a} to ${b} off this batch?`,asOffDone:n=>`${n} barcodes taken off.`,
+ directH:"Other ways: generate or import codes directly for this batch",a_un:"Checks of barcodes not assigned to any batch",a_unP:"Someone checked a label that is not on a batch: it may be lost or stolen.",retry:"Try again",
  role_lab:"Laboratory",role_qp:"Qualified person",role_admin:"Administrator",
  s_draft:"Draft",s_quarantine:"QP review",s_released:"Released",s_recalled:"Recalled",demo:"DEMO",
  bH:"Batches",bP:"Every batch, its quality control results and the serial codes printed on its cartons.",
@@ -134,12 +147,12 @@ const L={en:{
  recH:"Recall",recEn:"Reason (English)",recUk:"Reason (Ukrainian)",recDate:"Recall date",recGo:"Confirm recall",recNeed:"Give the reason in English.",
  recConfirm:lot=>`Recall batch ${lot}? Everyone who checks a code from it will be told not to use the pack.`,
  releasedBy:(n,d)=>`Released by ${n} on ${d}.`,recalledOn:(d,r)=>`Recalled on ${d}: ${r}`,
- codesH:"Serial codes",codesP:"Each carton carries one unique code and its QR. Generate codes here, or import those made by the packaging line, then send the CSV to the printer.",
+ codesH:"Serial codes",codesP:"Each carton carries one unique barcode. Assign printed labels from a roll after quality control.",
  st_codes:"Codes",st_checked:"Codes checked",st_checks:"Checks in total",st_flag:"Checked 3+ times",
  genN:"How many codes",gen:"Generate",genDone:n=>`${n} codes generated.`,
  impH:"Import codes from the packaging line",impP:"One code per line, or a CSV with the code in the first column.",impGo:"Import codes",
- impDone:r=>`${r.added} added · ${r.invalid} not valid · ${r.already_in_batch} already in this batch · ${r.in_other_batch} belong to another batch`,
- dlCsv:"Download CSV for printing",printQr:"Print QR labels",from:"From code no.",count:"Count",
+ impDone:r=>`${r.added} added · ${r.invalid} not valid · ${r.already_in_batch} already in this batch · ${r.in_other_batch} belong elsewhere${r.repeated?` · ${r.repeated} repeated in the list`:""}`,
+ dlCsv:"Download CSV for printing",printQr:"Print labels with LOT and EXP",from:"From code no.",count:"Count",
  findCode:"Find a code",find:"Find",notFoundCode:"This code is not in this batch.",
  voidIt:"Void code",restore:"Restore code",voided:"VOID",
  logH:"History",noLog:"Nothing recorded yet.",delBatch:"Delete draft",delConfirm:lot=>`Delete draft batch ${lot}?`,
@@ -156,7 +169,17 @@ const L={en:{
  noAccess:"Цей обліковий запис не має доступу до порталу. Зверніться до адміністратора.",
  chpw:"Змінити пароль",signout:"Вийти",newPwH:"Оберіть новий пароль",newPwP:"Обліковий запис створено з тимчасовим паролем. Оберіть власний, щоб продовжити.",
  newPw:"Новий пароль",newPw2:"Повторіть новий пароль",pwShort:"Щонайменше 10 символів.",pwDiff:"Паролі не збігаються.",save:"Зберегти",cancel:"Скасувати",pwOk:"Пароль змінено.",
- tBatches:"Серії",tAlerts:"Сигнали",tStaff:"Персонал",
+ tBatches:"Серії",tRolls:"Штрихкоди",tAlerts:"Сигнали",tStaff:"Персонал",
+ rH:"Штрихкоди",rP:"Друкуйте етикетки заздалегідь, а серії призначайте їх після успішного контролю якості. До того кожен, хто перевірить код, побачить попередження не використовувати упаковку.",
+ rNew:"Новий рулон",rCount:"Кількість штрихкодів",rNote:"Примітка (необов’язково)",rMake:"Створити рулон",rDone:(r,n)=>`Рулон ${r} створено, штрихкодів: ${n}.`,rNone:"Рулонів ще немає. Створіть перший вище.",
+ r_roll:"Рулон",r_made:"Створено",r_size:"Штрихкоди",r_free:"Вільні",r_ass:"Призначені",r_void:"Анульовані",r_next:"Наступний вільний",r_note:"Примітка",rBack:"← Усі рулони",
+ rRanges:"Призначені діапазони",rRangesNone:"З цього рулону ще нічого не призначено.",r_from:"Від №",r_to:"До №",r_n:"Штрихкоди",
+ rPrint:"Друк етикеток",rPrintP:"Етикетка 50 × 22 мм: QR для телефону, Code 128 для сканера, порожні поля LOT та EXP. До 1000 за раз.",fRoll:"Принтер етикеток (одна на сторінку)",fA4:"Аркуш A4 (33 на сторінку)",rGo:"Друкувати",rCsv:"Завантажити CSV рулону",
+ rVoidH:"Анулювати пошкоджені етикетки",rVoidP:"Лише коди, які ще не призначено серії. Анульований код уже не можна призначити.",rVoidGo:"Анулювати діапазон",rVoidQ:(a,b)=>`Анулювати штрихкоди з ${a} по ${b}? Тут це не можна скасувати.`,rVoided:n=>`Анульовано штрихкодів: ${n}.`,
+ asH:"Призначити штрихкоди з рулону",asNeedQc:"Доступно, коли всі тести контролю якості мають результат і пройдені.",asRel:"Серію випущено: додавати штрихкоди може лише уповноважена особа.",asNoRoll:"Немає рулону з вільними штрихкодами. Створіть його в розділі «Штрихкоди».",
+ asScan:"Відскануйте або введіть першу й останню етикетку",asFirst:"Перша етикетка",asLast:"Остання етикетка",asGo:"Призначити",asQ:(n,r,a,b,l)=>`Призначити серії ${l} штрихкоди: ${n} шт. (рулон ${r}, № ${a}–${b})?`,
+ asDone:r=>`Призначено штрихкодів: ${r.assigned}${r.void_skipped?`, пропущено анульованих: ${r.void_skipped}`:""}.`,asNotRoll:"Ця етикетка не з рулону.",asOther:"Етикетки з різних рулонів.",asTaken:l=>`Цю етикетку вже призначено серії ${l}.`,asOff:"Зняти",asOffQ:(a,b)=>`Зняти штрихкоди ${a}–${b} із цієї серії?`,asOffDone:n=>`Знято штрихкодів: ${n}.`,
+ directH:"Інші способи: згенерувати або імпортувати коди саме для цієї серії",a_un:"Перевірки кодів, не призначених жодній серії",a_unP:"Хтось перевірив етикетку, якої немає в жодній серії: її могли загубити або викрасти.",retry:"Спробувати ще раз",
  role_lab:"Лабораторія",role_qp:"Уповноважена особа",role_admin:"Адміністратор",
  s_draft:"Чернетка",s_quarantine:"На перевірці УО",s_released:"Випущено",s_recalled:"Відкликано",demo:"ДЕМО",
  bH:"Серії",bP:"Усі серії, їхні результати контролю якості та серійні коди, надруковані на коробках.",
@@ -179,12 +202,12 @@ const L={en:{
  recH:"Відкликання",recEn:"Причина (англійською)",recUk:"Причина (українською)",recDate:"Дата відкликання",recGo:"Підтвердити відкликання",recNeed:"Вкажіть причину англійською.",
  recConfirm:lot=>`Відкликати серію ${lot}? Кожен, хто перевірить код із неї, побачить попередження не використовувати упаковку.`,
  releasedBy:(n,d)=>`Випустив(-ла): ${n}, ${d}.`,recalledOn:(d,r)=>`Відкликано ${d}: ${r}`,
- codesH:"Серійні коди",codesP:"Кожна коробка має унікальний код і QR-код. Згенеруйте коди тут або імпортуйте створені пакувальною лінією, потім надішліть CSV у друк.",
+ codesH:"Серійні коди",codesP:"Кожна коробка має унікальний штрихкод. Призначте надруковані етикетки з рулону після контролю якості.",
  st_codes:"Коди",st_checked:"Перевірені коди",st_checks:"Усього перевірок",st_flag:"Перевірено 3+ рази",
  genN:"Кількість кодів",gen:"Згенерувати",genDone:n=>`Згенеровано кодів: ${n}.`,
  impH:"Імпорт кодів із пакувальної лінії",impP:"Один код на рядок або CSV з кодом у першій колонці.",impGo:"Імпортувати коди",
- impDone:r=>`Додано ${r.added} · недійсних ${r.invalid} · уже в цій серії ${r.already_in_batch} · належать іншій серії ${r.in_other_batch}`,
- dlCsv:"Завантажити CSV для друку",printQr:"Друк QR-етикеток",from:"Від коду №",count:"Кількість",
+ impDone:r=>`Додано ${r.added} · недійсних ${r.invalid} · уже в цій серії ${r.already_in_batch} · належать іншій серії або рулону ${r.in_other_batch}${r.repeated?` · повторів у списку ${r.repeated}`:""}`,
+ dlCsv:"Завантажити CSV для друку",printQr:"Друк етикеток із LOT та EXP",from:"Від коду №",count:"Кількість",
  findCode:"Знайти код",find:"Знайти",notFoundCode:"Цього коду немає в серії.",
  voidIt:"Анулювати код",restore:"Відновити код",voided:"АНУЛЬОВАНО",
  logH:"Історія",noLog:"Записів ще немає.",delBatch:"Видалити чернетку",delConfirm:lot=>`Видалити чернетку серії ${lot}?`,
@@ -229,7 +252,7 @@ function parseCSV(text){
 function logos(){document.querySelectorAll("img[data-logo]").forEach(i=>{i.src=lang==="uk"?"brand/logo-ua.svg":"brand/logo.svg";i.alt=lang==="uk"?"Єзрет":"Yezret"})}
 function bindLang(){document.querySelectorAll("[data-lang]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.lang===lang));b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("rt-lang",lang)}catch(e){}document.documentElement.lang=lang;shell();route()}})}
 
-const STD=[["Appearance","Зовнішній вигляд","Visual","Clear, colourless solution","Прозорий безбарвний розчин"],["Identity","Ідентифікація","HPLC, retention time","Matches reference standard","Відповідає стандартному зразку"],["Identity","Ідентифікація","Mass spectrometry","Molecular mass matches reference","Молекулярна маса відповідає стандарту"],["Assay","Кількісне визначення","HPLC","95.0–105.0% of label claim","95,0–105,0% від заявленого"],["Purity","Чистота","HPLC","≥ 97.0%","≥ 97,0%"],["Largest single impurity","Найбільша окрема домішка","HPLC","≤ 1.0%","≤ 1,0%"],["pH","pH","Ph. Eur. 2.2.3","7.0–8.0","7,0–8,0"],["Bacterial endotoxins","Бактеріальні ендотоксини","Ph. Eur. 2.6.14","≤ 10 EU/mL","≤ 10 ОД/мл"],["Sterility","Стерильність","Ph. Eur. 2.6.1","No growth","Відсутність росту"],["Sub-visible particles ≥ 10 µm","Невидимі частки ≥ 10 мкм","Ph. Eur. 2.9.19","≤ 6000 per container","≤ 6000 на контейнер"],["Extractable volume","Об’єм, що витягується","Ph. Eur. 2.9.17","≥ 0.50 mL","≥ 0,50 мл"],["Container closure integrity","Герметичність укупорки","Dye ingress","No ingress","Без проникнення"]];
+const STD=[["Appearance","Зовнішній вигляд","Visual","Clear, colourless solution","Прозорий безбарвний розчин"],["Identity","Ідентифікація","HPLC, retention time","Matches reference standard","Відповідає стандартному зразку"],["Identity","Ідентифікація","Mass spectrometry","Molecular mass matches reference","Молекулярна маса відповідає стандарту"],["Assay","Кількісне визначення","HPLC","95.0–105.0% of label claim","95,0–105,0% від заявленого"],["Purity","Чистота","HPLC","≥ 97.0%","≥ 97,0%"],["Largest single impurity","Найбільша окрема домішка","HPLC","≤ 1.0%","≤ 1,0%"],["pH","pH","Ph. Eur. 2.2.3","7.0–8.0","7,0–8,0"],["Bacterial endotoxins","Бактеріальні ендотоксини","Ph. Eur. 2.6.14","≤ 10 EU/mL","≤ 10 ОД/мл"],["Sterility","Стерильність","Ph. Eur. 2.6.1","No growth","Відсутність росту"],["Sub-visible particles ≥ 10 µm","Невидимі частки ≥ 10 мкм","Ph. Eur. 2.9.19","≤ 6000 per container","≤ 6000 на контейнер"],["Extractable volume","Об’єм, що витягується","Ph. Eur. 2.9.17","≥ 3.0 mL","≥ 3,0 мл"],["Container closure integrity","Герметичність укупорки","Dye ingress","No ingress","Без проникнення"]];
 const QC_COLS=["test_en","test_uk","method","spec_en","spec_uk","result","pass"];
 
 /* ---------- sign-in ---------- */
@@ -267,14 +290,15 @@ function shell(){
  document.querySelectorAll("[data-k]").forEach(e=>e.textContent=t(e.dataset.k));
  $("#who").innerHTML=`<b>${esc(me.full_name||me.email)}</b> · ${esc(t("role_"+me.role))}`;
  const h=location.hash.split("/")[0]||"#batches";
- const tabs=[["#batches","tBatches"],["#alerts","tAlerts"]].concat(can("admin")?[["#staff","tStaff"]]:[]);
- $("#tabs").innerHTML=tabs.map(([href,k])=>`<a href="${href}"${(h===href||(href==="#batches"&&(h==="#batch"||h==="#new")))?' aria-current="page"':""}>${esc(t(k))}</a>`).join("");
+ const tabs=[["#batches","tBatches"],["#rolls","tRolls"],["#alerts","tAlerts"]].concat(can("admin")?[["#staff","tStaff"]]:[]);
+ $("#tabs").innerHTML=tabs.map(([href,k])=>`<a href="${href}"${(h===href||(href==="#batches"&&(h==="#batch"||h==="#new"))||(href==="#rolls"&&h==="#roll"))?' aria-current="page"':""}>${esc(t(k))}</a>`).join("");
  bindLang();
 }
 async function start(){
  const{data:{session}}=await sb.auth.getSession();
  if(!session)return showLogin();
- try{me=await q(sb.from("staff").select("*").eq("user_id",session.user.id).maybeSingle())}catch(e){me=null}
+ try{me=await q(sb.from("staff").select("*").eq("user_id",session.user.id).maybeSingle())}
+ catch(e){$("#top").hidden=true;main.innerHTML=`<div class="login"><div class="card"><p>${esc(t("netErr"))}</p><div class="btns"><button class="pill p" id="again">${esc(t("retry"))}</button></div></div></div>`;$("#again").onclick=start;return}
  if(!me||!me.active){await sb.auth.signOut();return showLogin(t("noAccess"))}
  shell();route();
 }
@@ -286,6 +310,8 @@ function route(){
  window.scrollTo(0,0);
  if(h==="batch"&&id)return viewBatch(id);
  if(h==="new")return viewNew();
+ if(h==="rolls")return viewRolls();
+ if(h==="roll"&&id)return viewRoll(id);
  if(h==="alerts")return viewAlerts();
  if(h==="staff"&&can("admin"))return viewStaff();
  if(h==="password")return showPw(false);
@@ -298,7 +324,7 @@ $("#pwBtn").onclick=()=>{location.hash="#password"};
 /* ---------- batch list ---------- */
 async function viewList(){
  main.innerHTML=`<h1 class="pg">${esc(t("bH"))}</h1><p class="sub">${esc(t("bP"))}</p>
- <div class="bar"><input class="grow" id="bs" type="search" placeholder="${esc(t("search"))}" style="max-width:320px"><span class="grow"></span><a class="pill p" href="#new">${esc(t("newBatch"))}</a></div>
+ <div class="bar"><input class="grow" id="bs" type="search" aria-label="${esc(t("search"))}" placeholder="${esc(t("search"))}" style="max-width:320px"><span class="grow"></span><a class="pill p" href="#new">${esc(t("newBatch"))}</a></div>
  <div class="card" style="padding:8px 16px"><div class="scroll" id="bl"><p class="empty">…</p></div></div>`;
  let rows=[];
  try{rows=await q(sb.from("batch_overview").select("id,lot,status,mfg_date,expiry_date,packs,checks,flagged,tests,tests_passed,is_demo").order("created_at",{ascending:false}))}catch(e){return toast(errMsg(e),true)}
@@ -370,7 +396,7 @@ async function viewBatch(id){
    ${(b.status==="quarantine"||b.status==="released")&&!can("qp")?`<span class="hint" style="margin:0">${esc(t("onlyQp"))}</span>`:""}
   </div>
   <div id="recForm" hidden style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px"><h2>${esc(t("recH"))}</h2>
-   <div class="cols" style="margin-top:12px"><label class="f">${esc(t("recEn"))}<input id="r_en"></label><label class="f">${esc(t("recUk"))}<input id="r_uk"></label><label class="f">${esc(t("recDate"))}<input id="r_d" type="date" value="${new Date().toISOString().slice(0,10)}"></label></div>
+   <div class="cols" style="margin-top:12px"><label class="f">${esc(t("recEn"))}<input id="r_en"></label><label class="f">${esc(t("recUk"))}<input id="r_uk"></label><label class="f">${esc(t("recDate"))}<input id="r_d" type="date" value="${new Date().toLocaleDateString("sv-SE")}"></label></div>
    <div class="btns"><button class="pill d" id="recGo">${esc(t("recGo"))}</button></div></div>
  </section>
 
@@ -379,24 +405,26 @@ async function viewBatch(id){
 
  <section class="card"><h2>${esc(t("qcH"))}</h2><p class="hint">${esc(t("qcP"))}</p>
   <div class="scroll"><table class="tbl edit" id="qt"><thead><tr><th>${esc(t("q_test"))}</th><th>${esc(t("q_testuk"))}</th><th>${esc(t("q_method"))}</th><th>${esc(t("q_spec"))}</th><th>${esc(t("q_specuk"))}</th><th>${esc(t("q_res"))}</th><th>${esc(t("q_pass"))}</th><th></th></tr></thead><tbody></tbody></table></div>
-  ${locked?"":`<div class="btns"><button class="pill p" id="qSave">${esc(t("saveQc"))}</button><button class="pill o s" id="qAdd">${esc(t("addTest"))}</button><button class="pill o s" id="qStd">${esc(t("stdTests"))}</button><label class="pill o s" style="cursor:pointer">${esc(t("impCsv"))}<input type="file" id="qCsv" accept=".csv,text/csv" hidden></label><button class="pill o s" id="qTpl">${esc(t("tplCsv"))}</button></div>`}
+  ${locked?"":`<div class="btns"><button class="pill p" id="qSave">${esc(t("saveQc"))}</button><button class="pill o s" id="qAdd">${esc(t("addTest"))}</button><button class="pill o s" id="qStd">${esc(t("stdTests"))}</button><label class="pill o s" style="cursor:pointer">${esc(t("impCsv"))}<input type="file" id="qCsv" accept=".csv,text/csv" class="fi"></label><button class="pill o s" id="qTpl">${esc(t("tplCsv"))}</button></div>`}
  </section>
 
  <section class="card"><h2>${esc(t("coaH"))}</h2><p class="hint">${esc(t("coaP"))}</p>
   <div class="btns" style="margin:0">${coaUrl?`<a class="pill o" href="${esc(coaUrl)}" target="_blank" rel="noopener">${esc(t("coaOpen"))}</a>`:`<span class="hint" style="margin:0">${esc(t("coaNone"))}</span>`}
-  ${locked?"":`<label class="pill p" style="cursor:pointer">${esc(t("coaUp"))}<input type="file" id="coaFile" accept="application/pdf" hidden></label>`}</div></section>
+  ${locked?"":`<label class="pill p" style="cursor:pointer">${esc(t("coaUp"))}<input type="file" id="coaFile" accept="application/pdf" class="fi"></label>`}</div></section>
 
  <section class="card"><h2>${esc(t("codesH"))}</h2><p class="hint">${esc(t("codesP"))}</p>
   <div class="stats"><div><b>${b.packs.toLocaleString(loc())}</b><span>${esc(t("st_codes"))}</span></div><div><b>${checkedN.toLocaleString(loc())}</b><span>${esc(t("st_checked"))}</span></div><div><b>${b.checks.toLocaleString(loc())}</b><span>${esc(t("st_checks"))}</span></div><div><b style="${flagged?"color:var(--bad)":""}">${flagged}</b><span>${esc(t("st_flag"))}</span></div></div>
-  ${b.status==="recalled"?"":`<div class="cols" style="margin-top:16px;align-items:end"><label class="f">${esc(t("genN"))}<input id="genN" type="number" min="1" max="50000" value="1000"></label><div><button class="pill p" id="genGo">${esc(t("gen"))}</button></div></div>
-  <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">${esc(t("impH"))}</summary><p class="hint" style="margin-top:8px">${esc(t("impP"))}</p>
-   <textarea id="impTxt" placeholder="RT7K4M2Q9XPL"></textarea><div class="btns"><button class="pill p s" id="impGo">${esc(t("impGo"))}</button><label class="pill o s" style="cursor:pointer">CSV / TXT<input type="file" id="impFile" accept=".csv,.txt,text/csv,text/plain" hidden></label></div></details>`}
+  ${b.status==="recalled"||b.is_demo?"":`<div id="asBox" style="margin-top:20px;border-top:1px solid var(--line);padding-top:18px"></div>`}
+  ${b.status==="recalled"||b.is_demo?"":`<details style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">${esc(t("directH"))}</summary>
+   <div class="cols" style="margin-top:14px;align-items:end"><label class="f">${esc(t("genN"))}<input id="genN" type="number" min="1" max="50000" value="1000"></label><div><button class="pill o" id="genGo">${esc(t("gen"))}</button></div></div>
+   <p class="hint" style="margin:18px 0 8px">${esc(t("impH"))}. ${esc(t("impP"))}</p>
+   <textarea id="impTxt" placeholder="RT7K4M2Q9XPL"></textarea><div class="btns"><button class="pill o s" id="impGo">${esc(t("impGo"))}</button><label class="pill o s" style="cursor:pointer">CSV / TXT<input type="file" id="impFile" accept=".csv,.txt,text/csv,text/plain" class="fi"></label></div></details>`}
   <div class="btns" style="border-top:1px solid var(--line);padding-top:16px;margin-top:18px">
    <button class="pill o" id="dlCsv" ${b.packs?"":"disabled"}>${esc(t("dlCsv"))}</button>
    <label class="f" style="width:120px">${esc(t("from"))}<input id="prFrom" type="number" min="1" value="1"></label>
-   <label class="f" style="width:110px">${esc(t("count"))}<input id="prN" type="number" min="1" max="500" value="${Math.min(100,b.packs||100)}"></label>
+   <label class="f" style="width:110px">${esc(t("count"))}<input id="prN" type="number" min="1" max="1000" value="${Math.min(100,b.packs||100)}"></label>
    <button class="pill o" id="prGo" ${b.packs?"":"disabled"} style="align-self:end">${esc(t("printQr"))}</button></div>
-  <form class="btns" id="fc" style="border-top:1px solid var(--line);padding-top:16px;margin-top:18px"><input id="fcIn" class="mono" placeholder="${esc(t("findCode"))}" style="max-width:240px"><button class="pill o s" type="submit">${esc(t("find"))}</button></form>
+  <form class="btns" id="fc" style="border-top:1px solid var(--line);padding-top:16px;margin-top:18px"><input id="fcIn" class="mono" aria-label="${esc(t("findCode"))}" placeholder="${esc(t("findCode"))}" style="max-width:240px"><button class="pill o s" type="submit">${esc(t("find"))}</button></form>
   <div id="fcOut"></div>
  </section>
 
@@ -405,7 +433,7 @@ async function viewBatch(id){
  /* QC editor */
  let rows=qc.map(x=>({...x}));const orig=new Map(qc.map(x=>[x.id,JSON.stringify(QC_COLS.map(k=>x[k]))]));
  const tb=$("#qt tbody");
- const drawQc=()=>{tb.innerHTML=rows.map((r,i)=>`<tr data-i="${i}">${["test_en","test_uk","method","spec_en","spec_uk","result"].map(k=>`<td><input data-k="${k}" value="${esc(r[k]||"")}" ${dis} style="${k==="result"?"min-width:120px;font-weight:700":k.startsWith("spec")?"min-width:220px":k==="method"?"min-width:150px":"min-width:190px"}"></td>`).join("")}<td style="text-align:center"><input type="checkbox" data-k="pass" ${r.pass?"checked":""} ${dis} aria-label="${esc(t("q_pass"))}"></td><td>${locked?"":`<button class="linkbtn" data-del="${i}" type="button">${esc(t("remove"))}</button>`}</td></tr>`).join("")};
+ const drawQc=()=>{tb.innerHTML=rows.map((r,i)=>`<tr data-i="${i}">${["test_en","test_uk","method","spec_en","spec_uk","result"].map(k=>`<td><input data-k="${k}" aria-label="${esc(t({test_en:"q_test",test_uk:"q_testuk",method:"q_method",spec_en:"q_spec",spec_uk:"q_specuk",result:"q_res"}[k]))} ${i+1}" value="${esc(r[k]||"")}" ${dis} style="${k==="result"?"min-width:120px;font-weight:700":k.startsWith("spec")?"min-width:220px":k==="method"?"min-width:150px":"min-width:190px"}"></td>`).join("")}<td style="text-align:center"><input type="checkbox" data-k="pass" ${r.pass?"checked":""} ${dis} aria-label="${esc(t("q_pass"))}"></td><td>${locked?"":`<button class="linkbtn" data-del="${i}" type="button">${esc(t("remove"))}</button>`}</td></tr>`).join("")};
  drawQc();
  tb.addEventListener("input",e=>{const tr=e.target.closest("tr");if(!tr)return;const k=e.target.dataset.k;rows[tr.dataset.i][k]=k==="pass"?e.target.checked:e.target.value});
  tb.addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){rows.splice(+d.dataset.del,1);drawQc()}});
@@ -458,16 +486,15 @@ async function viewBatch(id){
  if($("#impGo"))$("#impGo").onclick=()=>importCodes($("#impTxt").value);
  if($("#impFile"))$("#impFile").onchange=async e=>{const f=e.target.files[0];if(f)importCodes(await f.text());e.target.value=""};
  const allCodes=async(from=0,count=Infinity)=>{const out=[];let off=from;
-  while(out.length<count){const n=Math.min(1000,count-out.length);const d=await q(sb.from("packs").select("code,voided").eq("batch_id",id).order("created_at").order("code").range(off,off+n-1));out.push(...d);if(d.length<n)break;off+=n}
+  while(out.length<count){const n=Math.min(1000,count-out.length);const d=await q(sb.from("packs").select("code,voided,roll_seq,barcode_rolls(roll_no)").eq("batch_id",id).order("roll_id").order("roll_seq").order("code").range(off,off+n-1));out.push(...d);if(d.length<n)break;off+=n}
   return out};
  const url=c=>`${API.site}/verify?code=${c}`;
  $("#dlCsv").onclick=async e=>{e.target.disabled=true;try{const codes=await allCodes();const exp=b.expiry_date.slice(5,7)+"/"+b.expiry_date.slice(0,4);
   download(`yezret-${b.lot}-codes.csv`,"﻿"+["no,code,code_printed,batch,expiry,qr_url"].concat(codes.filter(c=>!c.voided).map((c,i)=>[i+1,c.code,fmtCode(c.code),b.lot,exp,url(c.code)].map(csvCell).join(","))).join("\n"),"text/csv")}catch(err){toast(errMsg(err),true)}e.target.disabled=false};
- $("#prGo").onclick=async()=>{const from=Math.max(1,parseInt($("#prFrom").value,10)||1),n=Math.min(500,Math.max(1,parseInt($("#prN").value,10)||1));
-  const w=window.open("","_blank");if(!w)return;w.document.write("<p style='font-family:sans-serif'>…</p>");
-  try{const codes=(await allCodes(from-1,n)).filter(c=>!c.voided);const exp=b.expiry_date.slice(5,7)+"/"+b.expiry_date.slice(0,4);
-   const lab=codes.map(c=>{const qr=qrcode(0,"M");qr.addData(url(c.code));qr.make();return `<div class="l">${qr.createSvgTag({cellSize:2,margin:0,scalable:true})}<div><b>${fmtCode(c.code)}</b><span>LOT ${esc(b.lot)}</span><span>EXP ${exp}</span></div></div>`}).join("");
-   w.document.open();w.document.write(`<!doctype html><title>${esc(b.lot)} QR</title><style>@page{size:A4;margin:10mm}body{margin:0;font:9pt/1.25 Arial,sans-serif}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}.l{display:flex;gap:2.5mm;align-items:center;border:0.2mm dashed #bbb;padding:2mm;break-inside:avoid}.l svg{width:18mm;height:18mm;flex:none}.l b{display:block;font:700 8.5pt ui-monospace,Menlo,monospace;white-space:nowrap}.l span{display:block;font-size:7.5pt;color:#333}</style><div class="g">${lab}</div><script>onload=()=>print()<\/script>`);w.document.close()}catch(err){w.close();toast(errMsg(err),true)}};
+ $("#prGo").onclick=async()=>{const from=Math.max(1,parseInt($("#prFrom").value,10)||1),n=Math.min(1000,Math.max(1,parseInt($("#prN").value,10)||1));
+  try{const codes=(await allCodes(from-1,n)).filter(c=>!c.voided),exp=b.expiry_date.slice(5,7)+"/"+b.expiry_date.slice(0,4);
+   if(!YzLabel.print(codes.map(c=>({code:c.code,url:url(c.code),roll:c.barcode_rolls&&c.barcode_rolls.roll_no,seq:c.roll_seq,lot:b.lot,exp})),"roll",b.lot))toast(t("netErr"),true)}catch(err){toast(errMsg(err),true)}};
+ if($("#asBox"))assignBox($("#asBox"),b,qc.length>0&&passed===qc.length);
  $("#fc").onsubmit=async e=>{e.preventDefault();const c=$("#fcIn").value.toUpperCase().replace(/[^A-Z0-9]/g,"");const out=$("#fcOut");
   if(c.length!==12){out.innerHTML=`<p class="hint">${esc(t("notFoundCode"))}</p>`;return}
   try{const p=await q(sb.from("packs").select("*").eq("batch_id",id).eq("code",c).maybeSingle());
@@ -477,18 +504,90 @@ async function viewBatch(id){
   }catch(err){toast(errMsg(err),true)}};
 }
 
+/* ---------- barcode rolls ---------- */
+const rollNo=n=>"R"+String(n).padStart(4,"0"),num=x=>Number(x||0).toLocaleString(loc()),packUrl=c=>`${API.site}/verify?code=${c}`;
+const cleanCode=v=>{v=String(v||"").trim();const m=v.match(/[?&]code=([A-Za-z0-9-]+)/);return(m?m[1]:v).toUpperCase().replace(/[^A-Z0-9]/g,"")};
+
+/* on the batch page: hand printed labels to this batch, only after its QC has passed */
+async function assignBox(box,b,qcOk){
+ const head=`<h3 style="font-size:17px;margin:0 0 6px">${esc(t("asH"))}</h3>`;let ranges=[],rolls=[];
+ try{[ranges,rolls]=await Promise.all([q(sb.from("roll_ranges").select("*").eq("batch_id",b.id).order("roll_no").order("seq_from")),q(sb.from("roll_overview").select("*").gt("free",0).order("roll_no"))])}catch(e){return toast(errMsg(e),true)}
+ const list=ranges.length?`<table class="tbl" style="margin-bottom:14px"><thead><tr><th>${esc(t("r_roll"))}</th><th class="n">${esc(t("r_from"))}</th><th class="n">${esc(t("r_to"))}</th><th class="n">${esc(t("r_n"))}</th><th></th></tr></thead><tbody>${ranges.map((r,i)=>`<tr><td class="mono"><a href="#roll/${r.roll_id}">${rollNo(r.roll_no)}</a></td><td class="n">${num(r.seq_from)}</td><td class="n">${num(r.seq_to)}</td><td class="n">${num(r.n)}</td><td>${can("qp")&&b.status!=="released"?`<button type="button" class="linkbtn" data-off="${i}">${esc(t("asOff"))}</button>`:""}</td></tr>`).join("")}</tbody></table>`:"";
+ const why=!qcOk?t("asNeedQc"):b.status==="released"&&!can("qp")?t("asRel"):!rolls.length?t("asNoRoll"):"";
+ box.innerHTML=head+list+(why?`<p class="hint" style="margin:0" id="asWhy">${esc(why)}</p>`:`<form id="asForm"><div class="cols" style="align-items:end">
+   <label class="f">${esc(t("r_roll"))}<select id="asRoll">${rolls.map(r=>`<option value="${r.id}">${rollNo(r.roll_no)} · ${esc(t("r_free").toLowerCase())}: ${num(r.free)}${r.note?" · "+esc(r.note):""}</option>`).join("")}</select></label>
+   <label class="f">${esc(t("r_from"))}<input id="asFrom" type="number" min="1" required></label><label class="f">${esc(t("r_to"))}<input id="asTo" type="number" min="1" required></label></div>
+   <p class="hint" style="margin:14px 0 8px">${esc(t("asScan"))}</p>
+   <div class="cols"><label class="f">${esc(t("asFirst"))}<input id="asA" class="mono" autocomplete="off"></label><label class="f">${esc(t("asLast"))}<input id="asB" class="mono" autocomplete="off"></label></div>
+   <div class="btns"><button class="pill p" type="submit">${esc(t("asGo"))}</button></div></form>`);
+ box.querySelectorAll("[data-off]").forEach(x=>x.onclick=async()=>{const r=ranges[+x.dataset.off];if(!confirm(t("asOffQ",r.seq_from,r.seq_to)))return;
+  try{toast(t("asOffDone",await q(sb.rpc("unassign_barcodes",{p_batch:b.id,p_roll:r.roll_id,p_from:r.seq_from,p_to:r.seq_to}))));viewBatch(b.id)}catch(e){toast(errMsg(e),true)}});
+ if(why)return;
+ const roll=()=>rolls.find(r=>r.id===$("#asRoll").value),fill=()=>{$("#asFrom").value=roll().next_free;$("#asTo").value="";$("#asTo").max=$("#asFrom").max=roll().size};
+ fill();$("#asRoll").onchange=fill;
+ const scans={};
+ const scan=async(el,key,target)=>{const c=cleanCode(el.value);if(c.length!==12)return;
+  try{const p=await q(sb.from("packs").select("roll_id,roll_seq,batches(lot)").eq("code",c).maybeSingle());
+   if(!el.isConnected)return;
+   if(!p||!p.roll_id){el.select();return toast(t("asNotRoll"),true)}
+   if(p.batches){el.select();return toast(t("asTaken",p.batches.lot),true)}
+   const other=scans[key==="a"?"b":"a"];if(other&&other!==p.roll_id){el.select();return toast(t("asOther"),true)}
+   scans[key]=p.roll_id;if($("#asRoll").value!==p.roll_id){$("#asRoll").value=p.roll_id;fill()}
+   $(target).value=p.roll_seq;el.value=fmtCode(c);if(key==="a")$("#asB").focus()}catch(e){toast(errMsg(e),true)}};
+ [["#asA","a","#asFrom"],["#asB","b","#asTo"]].forEach(([s,k,tg])=>{$(s).onchange=e=>scan(e.target,k,tg);$(s).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();scan(e.target,k,tg)}}});
+ $("#asForm").onsubmit=async e=>{e.preventDefault();const r=roll(),a=+$("#asFrom").value,z=+$("#asTo").value;
+  if(!confirm(t("asQ",num(z-a+1),rollNo(r.roll_no),num(a),num(z),b.lot)))return;const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;
+  try{toast(t("asDone",await q(sb.rpc("assign_barcodes",{p_batch:b.id,p_roll:r.id,p_from:a,p_to:z}))));viewBatch(b.id)}catch(err){toast(errMsg(err),true);btn.disabled=false}};
+}
+async function viewRolls(){
+ main.innerHTML=`<h1 class="pg">${esc(t("rH"))}</h1><p class="sub" style="max-width:46em">${esc(t("rP"))}</p>
+ <section class="card"><h2>${esc(t("rNew"))}</h2><form id="rf" style="margin-top:14px"><div class="cols" style="align-items:end"><label class="f">${esc(t("rCount"))}<input id="rN" type="number" min="1" max="20000" value="1000" required></label><label class="f">${esc(t("rNote"))}<input id="rT" maxlength="80"></label><div><button class="pill p" type="submit">${esc(t("rMake"))}</button></div></div></form></section>
+ <div class="card" style="padding:8px 16px"><div class="scroll" id="rl"><p class="empty">…</p></div></div>`;
+ $("#rf").onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector("button");btn.disabled=true;
+  try{const r=await q(sb.rpc("create_barcode_roll",{p_count:+$("#rN").value,p_note:$("#rT").value.trim()||null}));toast(t("rDone",rollNo(r.roll_no),num(r.size)));location.hash="#roll/"+r.id}catch(err){toast(errMsg(err),true);btn.disabled=false}};
+ try{const r=await q(sb.from("roll_overview").select("*").order("roll_no",{ascending:false}));
+  $("#rl").innerHTML=r.length?`<table class="tbl"><thead><tr><th>${esc(t("r_roll"))}</th><th>${esc(t("r_made"))}</th><th>${esc(t("r_note"))}</th><th class="n">${esc(t("r_size"))}</th><th class="n">${esc(t("r_free"))}</th><th class="n">${esc(t("r_ass"))}</th><th class="n">${esc(t("r_void"))}</th></tr></thead><tbody>${r.map(x=>`<tr class="go" data-id="${x.id}" tabindex="0"><td class="mono"><b>${rollNo(x.roll_no)}</b></td><td>${esc(day(x.created_at))}</td><td>${esc(x.note||"")}</td><td class="n">${num(x.size)}</td><td class="n">${num(x.free)}</td><td class="n">${num(x.assigned)}</td><td class="n">${num(x.voided)}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">${esc(t("rNone"))}</p>`}catch(e){toast(errMsg(e),true)}
+ const go=e=>{const tr=e.target.closest("tr[data-id]");if(tr&&(e.type==="click"||e.key==="Enter"))location.hash="#roll/"+tr.dataset.id};$("#rl").onclick=go;$("#rl").onkeydown=go;
+}
+async function viewRoll(id){
+ main.innerHTML=`<p class="empty">…</p>`;let r,ranges;
+ try{[r,ranges]=await Promise.all([q(sb.from("roll_overview").select("*").eq("id",id).single()),q(sb.from("roll_ranges").select("*").eq("roll_id",id).order("seq_from"))])}
+ catch(e){main.innerHTML=`<a class="back" href="#rolls">${esc(t("rBack"))}</a><p class="empty">${esc(errMsg(e))}</p>`;return}
+ const stat=(k,v)=>`<div><b>${num(v)}</b><span>${esc(t(k))}</span></div>`;
+ main.innerHTML=`<a class="back" href="#rolls">${esc(t("rBack"))}</a><div class="ttl"><h1 class="mono">${rollNo(r.roll_no)}</h1>${r.note?`<span class="hint" style="margin:0">${esc(r.note)}</span>`:""}</div>
+ <section class="card"><div class="stats">${stat("r_size",r.size)}${stat("r_free",r.free)}${stat("r_ass",r.assigned)}${stat("r_void",r.voided)}</div>
+  <h2 style="margin-top:20px">${esc(t("rRanges"))}</h2>${ranges.length?`<div class="scroll"><table class="tbl"><thead><tr><th>${esc(t("c_lot"))}</th><th>${esc(t("c_status"))}</th><th class="n">${esc(t("r_from"))}</th><th class="n">${esc(t("r_to"))}</th><th class="n">${esc(t("r_n"))}</th></tr></thead><tbody>${ranges.map(x=>`<tr><td class="mono"><a href="#batch/${x.batch_id}">${esc(x.lot)}</a></td><td>${status(x.status)}</td><td class="n">${num(x.seq_from)}</td><td class="n">${num(x.seq_to)}</td><td class="n">${num(x.n)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="hint" style="margin:0">${esc(t("rRangesNone"))}</p>`}</section>
+ <section class="card"><h2>${esc(t("rPrint"))}</h2><p class="hint">${esc(t("rPrintP"))}</p><div id="rPrev" style="border:1px solid var(--line);border-radius:6px;background:#fff;width:fit-content;margin-bottom:16px"></div>
+  <form id="rp"><div class="cols" style="align-items:end"><label class="f">${esc(t("r_from"))}<input id="rpA" type="number" min="1" max="${r.size}" value="${r.next_free||1}" required></label><label class="f">${esc(t("r_to"))}<input id="rpB" type="number" min="1" max="${r.size}" value="${Math.min(r.size,(r.next_free||1)+999)}" required></label>
+  <label class="f">&nbsp;<select id="rpF" aria-label="${esc(t("rPrint"))}"><option value="roll">${esc(t("fRoll"))}</option><option value="a4">${esc(t("fA4"))}</option></select></label></div>
+  <div class="btns"><button class="pill p" type="submit">${esc(t("rGo"))}</button><button class="pill o" type="button" id="rCsv">${esc(t("rCsv"))}</button></div></form></section>
+ <section class="card"><h2>${esc(t("rVoidH"))}</h2><p class="hint">${esc(t("rVoidP"))}</p><form id="rv" class="cols" style="align-items:end"><label class="f">${esc(t("r_from"))}<input id="rvA" type="number" min="1" max="${r.size}" required></label><label class="f">${esc(t("r_to"))}<input id="rvB" type="number" min="1" max="${r.size}" required></label><div><button class="pill o" type="submit">${esc(t("rVoidGo"))}</button></div></form></section>`;
+ const codes=async(a,z)=>{const out=[];for(let i=a;i<=z;i+=1000)out.push(...await q(sb.from("packs").select("code,roll_seq,voided,batches(lot,expiry_date)").eq("roll_id",id).gte("roll_seq",i).lte("roll_seq",Math.min(z,i+999)).order("roll_seq")));return out};
+ const ex=b=>b?b.expiry_date.slice(5,7)+"/"+b.expiry_date.slice(0,4):"";
+ const lab=c=>({code:c.code,url:packUrl(c.code),roll:r.roll_no,seq:c.roll_seq,lot:c.batches&&c.batches.lot,exp:ex(c.batches)});
+ codes(1,1).then(c=>{if(c[0]&&$("#rPrev"))$("#rPrev").innerHTML=YzLabel.svg(lab(c[0]))}).catch(()=>{});
+ $("#rp").onsubmit=async e=>{e.preventDefault();const a=+$("#rpA").value,z=Math.min(+$("#rpB").value,a+999);if(z<a)return;
+  try{const c=(await codes(a,z)).filter(x=>!x.voided);if(!YzLabel.print(c.map(lab),$("#rpF").value,rollNo(r.roll_no)+" "+a+"-"+z))toast(t("netErr"),true)}catch(err){toast(errMsg(err),true)}};
+ $("#rCsv").onclick=async e=>{e.target.disabled=true;try{const c=await codes(1,r.size);
+  download(`yezret-${rollNo(r.roll_no)}.csv`,"\uFEFF"+["no,code,code_printed,qr_url,status,batch,expiry"].concat(c.map(x=>[x.roll_seq,x.code,fmtCode(x.code),packUrl(x.code),x.voided?"void":x.batches?"assigned":"free",x.batches?x.batches.lot:"",ex(x.batches)].map(csvCell).join(","))).join("\n"),"text/csv")}catch(err){toast(errMsg(err),true)}e.target.disabled=false};
+ $("#rv").onsubmit=async e=>{e.preventDefault();const a=+$("#rvA").value,z=+$("#rvB").value;if(!confirm(t("rVoidQ",num(a),num(z))))return;
+  try{toast(t("rVoided",num(await q(sb.rpc("void_barcodes",{p_roll:id,p_from:a,p_to:z})))));viewRoll(id)}catch(err){toast(errMsg(err),true)}};
+}
+
 /* ---------- alerts ---------- */
 async function viewAlerts(){
  main.innerHTML=`<h1 class="pg">${esc(t("aH"))}</h1><p class="sub">${esc(t("aP"))}</p><div id="al"><p class="empty">…</p></div>`;
  try{
   const since=new Date(Date.now()-7*864e5).toISOString();
-  const[hot,nf,c7,n7]=await Promise.all([
+  const[un,hot,nf,c7,n7]=await Promise.all([
+   q(sb.from("scan_events").select("code,at").eq("outcome","unassigned").order("at",{ascending:false}).limit(50)),
    q(sb.from("packs").select("code,check_count,first_checked_at,last_checked_at,voided,batches(lot,id)").gt("check_count",2).order("check_count",{ascending:false}).limit(100)),
    q(sb.from("scan_events").select("code,at").eq("found",false).order("at",{ascending:false}).limit(200)),
    sb.from("scan_events").select("id",{count:"exact",head:true}).gte("at",since),
    sb.from("scan_events").select("id",{count:"exact",head:true}).gte("at",since).eq("found",false)]);
   const g=new Map();nf.forEach(s=>{const x=g.get(s.code)||{code:s.code,n:0,last:s.at};x.n++;g.set(s.code,x)});
   $("#al").innerHTML=`<div class="stats" style="margin-bottom:18px"><div style="background:var(--bg);border:1px solid var(--line)"><b>${(c7.count||0).toLocaleString(loc())}</b><span>${esc(t("a_7"))}</span></div><div style="background:var(--bg);border:1px solid var(--line)"><b style="${n7.count?"color:var(--bad)":""}">${(n7.count||0).toLocaleString(loc())}</b><span>${esc(t("a_nf7"))}</span></div></div>
+  ${un.length?`<section class="card"><h2 style="color:var(--bad)">${esc(t("a_un"))}</h2><p class="hint">${esc(t("a_unP"))}</p><div class="scroll"><table class="tbl"><tbody>${un.map(x=>`<tr><td class="mono"><b>${fmtCode(x.code)}</b></td><td>${esc(when(x.at))}</td></tr>`).join("")}</tbody></table></div></section>`:""}
   <section class="card"><h2>${esc(t("a_hot"))}</h2><div class="scroll">${hot.length?`<table class="tbl"><thead><tr><th>${esc(t("a_code"))}</th><th>${esc(t("c_lot"))}</th><th class="n">${esc(t("a_n"))}</th><th>${esc(t("a_first"))}</th><th>${esc(t("a_last"))}</th></tr></thead><tbody>${hot.map(p=>`<tr class="go" data-id="${p.batches?.id||""}"><td class="mono"><b>${fmtCode(p.code)}</b>${p.voided?` <span class="st recalled">${esc(t("voided"))}</span>`:""}</td><td class="mono">${esc(p.batches?.lot||"")}</td><td class="n" style="color:var(--bad);font-weight:800">${p.check_count}</td><td>${esc(when(p.first_checked_at))}</td><td>${esc(when(p.last_checked_at))}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">${esc(t("a_none"))}</p>`}</div></section>
   <section class="card"><h2>${esc(t("a_nf"))}</h2><div class="scroll">${g.size?`<table class="tbl"><thead><tr><th>${esc(t("a_code"))}</th><th class="n">${esc(t("a_times"))}</th><th>${esc(t("a_last"))}</th></tr></thead><tbody>${[...g.values()].sort((a,b)=>b.n-a.n).map(x=>`<tr><td class="mono">${fmtCode(x.code)}</td><td class="n">${x.n}</td><td>${esc(when(x.last))}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">${esc(t("a_none"))}</p>`}</div></section>`;
   $("#al").onclick=e=>{const tr=e.target.closest("tr[data-id]");if(tr&&tr.dataset.id)location.hash="#batch/"+tr.dataset.id};

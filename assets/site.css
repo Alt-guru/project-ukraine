@@ -1,5 +1,5 @@
 /* Shared by index.html and verify.html: Yezret tokens, navigation, buttons, HCP notice, footer. */
-:root{color-scheme:light dark;
+:root{color-scheme:light; /* the photography is shot on white: light only */
 --bg:light-dark(#ffffff,#05070d);
 --ink:light-dark(#141821,#f2f4f8);
 --mute:light-dark(#5f6368,#a3a9b5);
@@ -38,7 +38,6 @@ button,input,select,textarea{font:inherit;letter-spacing:inherit}
 .brand{display:flex;align-items:center;text-decoration:none;height:44px}
 .brand img{height:30px;width:auto}
 :root[data-theme=dark] .brand img{filter:brightness(1.9) saturate(.8)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{filter:brightness(1.9) saturate(.8)}}
 .links{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:600}
 .links a{text-decoration:none;color:color-mix(in srgb,var(--ink) 78%,transparent);padding:8px 0}
 .links a:hover,.links a[aria-current]{color:var(--ink)}
