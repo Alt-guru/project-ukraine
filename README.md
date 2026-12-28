@@ -112,6 +112,8 @@ folded board insert with two slots and the instruction booklet (≤ 160 × 44 ×
 flat behind it; inner cavity 48 × 25.5 × 170 mm. The printer makes the final die from
 these sizes and the board caliper; approve a white sample with real pens first.
 
+**Print master: the English carton and pen label** (decided 2026-12-28). The Ukrainian versions are kept as an alternative.
+
 Still missing before the carton can go to press: GTIN from GS1 (set `GTIN` in
 `tools/print/carton.py`; the EAN-13 is then drawn), marketing authorisation holder,
 manufacturer, registration number, full excipient list, in-use storage time, Braille.
