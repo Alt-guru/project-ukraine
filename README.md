@@ -148,6 +148,8 @@ Until launch, `middleware.js` (Vercel Routing Middleware) asks every visitor for
 username and password, on every page including `/verify` and `/lab`. Only a SHA-256
 hash is stored in the file. To open the site to everyone, delete `middleware.js` and push.
 To change the password, replace `HASH` with the SHA-256 of `user:newpassword`.
+A private link `https://yezret.eu/?key=<key>` opens the site without the password for 30 days on that device;
+only the SHA-256 of the key is stored (`LINK_HASH`). Replace it to cancel the link.
 
 ## Hosting
 
