@@ -263,7 +263,7 @@ form{grid-template-columns:minmax(0,1fr)}
   <article class="card"><img src="assets/img/molecule.webp" alt="" loading="lazy"><div class="txt"><h3 data-t="k1">Three receptors in a single molecule.</h3><p data-t="k1p">GIP, GLP‑1 and glucagon, activated by one peptide.</p></div></article>
   <article class="card light"><img src="assets/img/week.webp" alt="" loading="lazy"><div class="txt"><h3 data-t="k2">One injection a week.</h3><p data-t="k2p">Once-weekly subcutaneous injection in the phase 2 trials.</p></div></article>
   <article class="card stat"><div class="txt"><h3 data-h="k3">Up to 24.2% mean weight reduction in phase 2.<sup>1</sup></h3><p data-t="k3p">At 48 weeks with 12 mg, against 2.1% with placebo.</p></div><span class="big" id="bigq">24.2%</span><div class="bars" aria-hidden="true"><i style="height:9%"></i><i style="height:36%"></i><i style="height:71%"></i><i style="height:94%"></i><i style="height:100%"></i></div></article>
-  <article class="card"><img src="assets/img/dial.webp" alt="" loading="lazy"><div class="txt"><h3 data-t="k4">One pen. The dose is set by dial.</h3><p data-t="k4p">The physician sets the dose; the patient dials it and sees it in the window.</p></div></article>
+  <article class="card"><img src="assets/img/dial.webp" alt="" loading="lazy" style="object-position:33% 50%"><div class="txt"><h3 data-t="k4">One pen. The dose is set by dial.</h3><p data-t="k4p">The physician sets the dose; the patient dials it and sees it in the window.</p></div></article>
   <article class="card"><img src="assets/img/scan.webp" alt="" loading="lazy"><div class="txt"><h3 data-t="k5">Every pack can be verified.</h3><p data-t="k5p">Scan the code on the carton to see the batch and its quality control results.</p></div></article>
  </div>
 </section>
@@ -311,10 +311,10 @@ form{grid-template-columns:minmax(0,1fr)}
   <img id="xpImg" src="assets/img/exploded.webp" alt="Exploded view of the pen: cap, cartridge holder, 3 mL cartridge, and the body with dose window and dose knob" data-ta="expalt" loading="lazy">
   <canvas id="xpCv" hidden role="img" aria-label="Exploded view of the pen: cap, cartridge holder, 3 mL cartridge, and the body with dose window and dose knob" data-ta="expalt"></canvas>
   <ol class="xp-lbl" aria-hidden="true">
-   <li style="--x:10.7%"><b data-t="xl1">Cap</b></li>
-   <li style="--x:31.8%"><b data-t="xl2">Cartridge holder</b><span data-t="xl2p">window to check the solution</span></li>
-   <li style="--x:52%"><b data-t="xl3">3 mL cartridge</b><span data-t="xl3p">30 mg retatrutide</span></li>
-   <li style="--x:80%"><b data-t="xl4">Body</b><span data-t="xl4p">dose window and dose knob</span></li>
+   <li style="--x:11.1%"><b data-t="xl1">Cap</b></li>
+   <li style="--x:33.2%"><b data-t="xl2">Cartridge holder</b><span data-t="xl2p">window to check the solution</span></li>
+   <li style="--x:55.1%"><b data-t="xl3">3 mL cartridge</b><span data-t="xl3p">30 mg retatrutide</span></li>
+   <li style="--x:82.5%"><b data-t="xl4">Body</b><span data-t="xl4p">dose window and dose knob</span></li>
   </ol>
  </div></div></div>
  <div class="wrap">
@@ -563,7 +563,7 @@ Site.init({uk:UK,title:{en:"Yezret",uk:"Єзрет"}});
  let started=false,last=-1,raf=0;
  xp.classList.add("on");
  const small=(cv.clientWidth||innerWidth)*Math.min(2,devicePixelRatio||1)<=1000;
- const src=i=>"assets/img/pen-seq/"+(small?"s/":"")+String(i+1).padStart(3,"0")+".webp";
+ const src=i=>"assets/img/pen-anim/"+(small?"s/":"")+String(i+1).padStart(3,"0")+".webp";
  function size(){const w=cv.clientWidth||still.clientWidth;if(!w)return;const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(w*d*416/2206);last=-1;tick()}
  function load(){if(started)return;started=true;
   for(let i=0;i<N;i++){const im=new Image();im.decoding="async";im.onload=()=>{ok[i]=true;if(i===0){cv.hidden=false;still.hidden=true;size()}else tick()};im.src=src(i);imgs[i]=im}}
@@ -573,7 +573,7 @@ Site.init({uk:UK,title:{en:"Yezret",uk:"Єзрет"}});
  function draw(){
   const p=progress(),t=p<.4?p/.4:p<.6?1:1-(p-.6)/.4,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   let f=Math.round(e*(N-1));while(f>0&&!ok[f])f--;
-  if(ok[f]&&f!==last&&cv.width){ctx.fillStyle="#fefefe";ctx.fillRect(0,0,cv.width,cv.height);{const im=imgs[f],h=im.naturalHeight;ctx.drawImage(im,0,h*.28,im.naturalWidth,h*.44,0,0,cv.width,cv.height)};last=f}
+  if(ok[f]&&f!==last&&cv.width){ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(imgs[f],0,0,cv.width,cv.height);last=f}
   const o=Math.max(0,Math.min(1,(t-.9)/.1));lbl.forEach(l=>{l.style.setProperty("--o",o);l.style.transform="translate(-50%,"+(6-6*o)+"px)"});
  }
  addEventListener("scroll",tick,{passive:true});addEventListener("resize",size);

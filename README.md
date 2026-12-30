@@ -92,7 +92,13 @@ Recommended settings in the Supabase dashboard:
 
 ## Packaging files (`brand/`)
 
-Drawn from the manufacturer's pen drawing (Maggic-series 3 mL auto pen, 2026-01-05).
+Drawn from the manufacturer's pen drawing (Maggic-series 3 mL auto pen, 2026-01-05). The look of the pen
+(light blue cap, body and ribbed knob, grey button and ring, white dose scale, pointer groove) follows
+photos of the real pen (2026-12-30).
+
+`tools/pen3d/` holds a to-scale 3D model of the pen (Blender's `bpy` module, `pip install bpy`). `shots.py` renders
+the studio pictures and the frames of the scroll animation, `export.py` turns them into `assets/img/` and `brand/`.
+If the pen or its label changes, change it there and render again (see `tools/pen3d/README.md`).
 
 | File | What |
 |---|---|
@@ -100,12 +106,12 @@ Drawn from the manufacturer's pen drawing (Maggic-series 3 mL auto pen, 2026-01-
 | `pen-label-en/uk.svg/.png` | pen label, 44 × 52 mm (44 along the pen, 52 around Ø18.5), PNG at 600 dpi |
 | `carton-dieline-en.svg/.png` | carton artwork for 2 pens, panels 48.5 / 26 / 48.5 / 26, height 171 |
 | `carton-2pen-construction.svg/.png` | dieline structure, insert, section and key dimensions for the carton printer |
-| `pen-assembly.mp4` | 5 s video of the pen coming apart (2206 × 946, no sound); its frames drive the scroll animation in `assets/img/pen-seq/` |
+| `pen-assembly.mp4` | video of the pen coming apart (2206 × 416, no sound), made of the same frames as the scroll animation in `assets/img/pen-anim/` |
 | `print/carton-en/uk-artwork.pdf` | for the carton printer: CMYK, 100 % K text, 3 mm bleed, die and creases as spot colours `Dieline` and `Crease` (overprint) |
 | `print/carton-en/uk-proof.pdf` | the same with the label, EAN, seal and glue areas marked, for approval |
 | `print/braille-en-spec.pdf` | 1:1 sheet for the maker of the Braille embossing tool |
 | `print/pen-label-en/uk.pdf`, `print/tamper-seal.pdf` | for the label printer: CMYK, 2 mm bleed, spot die line |
-| `pen-render-capped/uncapped.svg/.png` | true-proportion side renders of the pen; used as references for the site photos and on the verify page |
+| `pen-render-capped/uncapped.png` | side renders of the 3D pen (16 px/mm, transparent); references for the site photos, also on the verify page |
 
 Pen: 161.95 ± 1.00 long with cap, Ø18.86 ± 0.60 max. The label sits 64–108 mm from
 the cap tip, clear of the cap joint and the dose window. The carton holds two pens in a

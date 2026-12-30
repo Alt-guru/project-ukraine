@@ -82,7 +82,7 @@ def front(x0,L):
     # accurate render, knob on the right in the image -> rotate -90 so the knob is at the top
     o.append(f'<image href="data:image/png;base64,{PEN[lang]}" x="0" y="0" width="{pw:.2f}" height="{ph:.2f}" transform="translate({cx-ph/2:.2f},{top+pw:.2f}) rotate(-90)"/>')
     o.append(f'<rect x="{cx-ph/2-0.5:.2f}" y="{top+pw-6:.2f}" width="{ph+1:.2f}" height="6.5" fill="url(#fade)"/>')
-    wy=top+pw*0.53           # dose window centre
+    wy=top+pw*0.555          # dose window centre
     sy=top+pw+2.5            # strip below the pen
     o.append(f'<rect x="{x0+4}" y="{sy:.2f}" width="{W-8}" height="9.6" rx="1.6" fill="{MINT}"/>')
     o.append(wrap(L['dial'],700,2.5,x0+6.5,sy+4.0,W-13,3.2,'#ffffff')[0])
