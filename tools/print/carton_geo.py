@@ -9,7 +9,7 @@ def die():
     for y in (top,bot): L(sa,y,bk,y)
     L(fr,top-D,sb,top-D);L(fr,bot+D,sb,bot+D)
     return ''.join(o)
-def notes(t):
+def notes(t,braille=False):
     o=[]
     def box(x,y,w,h,lines,rot=False):
         o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="note" stroke-width="0.2" stroke-dasharray="0.8 0.6"/>')
@@ -20,4 +20,5 @@ def notes(t):
     box(88.5,97,22,38,['EAN-13 area, 22 x 38','needs a GTIN from GS1'],True)
     box(128.75,39,16,10,['seal']);box(54.25,13,16,10,['seal']);box(128.75,200,16,10,['seal']);box(54.25,226,16,10,['seal'])
     o.append(f'<g transform="translate(6.5,124) rotate(-90)">'+t('glue flap: no ink, no varnish',600,2.2,0,0,'note',anchor='middle')[0]+'</g>')
+    if braille: o.append(f'<g transform="translate(6.5,174) rotate(-90)">'+t('Braille, embossed: yezret 30 mg/3 ml',600,2.2,0,0,'note',anchor='middle')[0]+'</g>')
     return ''.join(o)

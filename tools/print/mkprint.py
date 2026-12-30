@@ -6,7 +6,7 @@ from carton import t
 OUT=ROOT+'brand/print/';os.makedirs(OUT,exist_ok=True)
 what=sys.argv[1]
 def carton(lang,proof):
-    K.lang=lang;K.PRINT=not proof;L=K.T[lang]
+    K.lang=lang;K.PRINT=not proof;K.BRAILLE_FILL=None;L=K.T[lang]
     K.SAMPLE_LABEL=S.label('RT7K4M2Q9XPL','SAMPLE') if proof else ''
     d=Doc(OUT+f'carton-{lang}-{"proof" if proof else "artwork"}.pdf',f'Yezret carton, 2 pens, {lang.upper()}',161,249,bleed=3,margin=7)
     top=39;xs=[12,38,86.5,112.5];o=[]
@@ -19,13 +19,31 @@ def carton(lang,proof):
     o.append(f'<g transform="translate(0,{top})">{K.side_brand(xs[0],L)}{K.front(xs[1],L)}{K.side_codes(xs[2],L)}{b}</g>')
     o.append(K.flap_art(xs[1],top-26,L,9.8,22.9)+K.flap_art(xs[1],top+171,L,1.6,14.8))
     d.add(''.join(o))
-    d.overprint();d.add(G.die())
-    if proof: d.add(G.notes(t))
+    d.overprint()
+    if lang=='en': d.add(f'<g transform="translate({xs[0]+13.9},{top+163}) rotate(-90)">{K.braille_row("braille")}</g>')
+    d.add(G.die())
+    if proof: d.add(G.notes(t,lang=='en'))
     d.save()
 def label(lang):
     import label as P
     d=Doc(OUT+f'pen-label-{lang}.pdf',f'Yezret pen label {lang.upper()}, 44 x 52 mm',44,52,bleed=2,margin=5)
     d.add(P.fragment(lang,bleed=2));d.overprint();d.add(f'<rect x="0" y="0" width="44" height="52" rx="1.5" fill="none" stroke="die" stroke-width="0.25"/>');d.save()
+def braille():             # one sheet for the maker of the embossing tool, 1:1
+    B=K.B;cs=B.cells(B.TEXT);W,x0,y0=150,16,52;o=[]
+    say=lambda s,x,y,sz=2.8,wt=500,c=K.INK,**k:o.append(t(s,wt,sz,x,y,c,**k)[0])
+    say('Yezret carton EN: Braille for embossing',10,14,5,700);say('Scale 1:1. Seen from the printed side; dots are raised towards the reader.',10,20)
+    say('Text: '+B.TEXT,10,29,3.6,700);say('English, uncontracted (grade 1), no capitals. A number sign (#) stands before each number; the slash takes two cells.',10,34,2.4)
+    for i,(ch,ds) in enumerate(cs):
+        cx=x0+i*B.CELL+B.DOT/2
+        say({' ':'space'}.get(ch,ch or '(/)'),cx,y0+11,1.7 if ch==' ' else 3.2,600,anchor='middle')
+        say('-'.join(ds) or '-',cx,y0+14.5,1.35,500,K.MUTE,anchor='middle')
+    for i,(a,b) in enumerate((('Spacing standard','Marburg Medium'),('Dot to dot in a cell, centres','2.5 mm'),('Cell to cell, centres','6.0 mm (12.0 mm across a space)'),
+        ('Dot diameter at the base','1.6 mm (range 1.3 to 1.6)'),('Dot height, target','0.20 mm; agree the tolerance with the printer (ISO 17351)'),('Cells and total length',f'{len(cs)} cells, {B.width():.1f} mm'),
+        ('Position','left side panel, reads along the panel like the print next to it'),('In the artwork PDF','spot colour "Braille", set to overprint: a tool layer, do not print as ink'))):
+        say(a,10,79+i*5.2,2.6,700);say(b,62,79+i*5.2,2.6)
+    say('Have a Braille reader check an embossed sample before the full run.',10,124,2.6,700,K.RED)
+    d=Doc(OUT+'braille-en-spec.pdf','Yezret carton EN, Braille specification',W,130,margin=0)
+    d.add(''.join(o));d.overprint();d.add(B.dots(x0,y0));d.save()
 def seal():
     d=Doc(OUT+'tamper-seal.pdf','Yezret tamper seal, 16 x 20 mm',16,20,bleed=2,margin=5)
     m,_=K.mark([K.BLUE,K.MINT,K.RED],size=5.4,sw=0.17,gap=0.085,h=0.72)
@@ -45,4 +63,5 @@ def serials(src,out):      # src: the CSV of a roll from the portal (yezret-R000
 if what=='carton': carton(sys.argv[2],sys.argv[3]=='proof')
 elif what=='label': label(sys.argv[2])
 elif what=='seal': seal()
+elif what=='braille': braille()
 elif what=='serials': serials(sys.argv[2],sys.argv[3])

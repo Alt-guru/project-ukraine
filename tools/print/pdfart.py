@@ -9,7 +9,7 @@ from pdfclean import clean
 MM=72/25.4
 CMYK={'#2f6fd0':(.80,.50,0,0),'#1b3a8a':(1,.80,.10,.10),'#17b897':(.75,0,.50,0),'#e0103a':(0,1,.75,0),'#1d1d1f':(0,0,0,1),'#000000':(0,0,0,1),'#000':(0,0,0,1),
  '#5f6368':(0,0,0,.72),'#6e6e73':(0,0,0,.65),'#d2d2d7':(0,0,0,.18),'#b9bcc2':(0,0,0,.28),'#9a9aa0':(0,0,0,.42),'#ffffff':(0,0,0,0),'#fff':(0,0,0,0)}
-SPOT={'die':CMYKColorSep(0,1,0,0,spotName='Dieline'),'crease':CMYKColorSep(1,0,0,0,spotName='Crease'),'note':CMYKColorSep(0,.6,1,0,spotName='Notes')}
+SPOT={'die':CMYKColorSep(0,1,0,0,spotName='Dieline'),'crease':CMYKColorSep(1,0,0,0,spotName='Crease'),'braille':CMYKColorSep(.55,.1,0,.25,spotName='Braille'),'note':CMYKColorSep(0,.6,1,0,spotName='Notes')}
 def col(c):
     if c in SPOT: return SPOT[c]
     if c.lower() not in CMYK: raise KeyError('no CMYK value for '+c)

@@ -103,6 +103,7 @@ Drawn from the manufacturer's pen drawing (Maggic-series 3 mL auto pen, 2026-01-
 | `pen-assembly.mp4` | 5 s video of the pen coming apart (2206 × 946, no sound); its frames drive the scroll animation in `assets/img/pen-seq/` |
 | `print/carton-en/uk-artwork.pdf` | for the carton printer: CMYK, 100 % K text, 3 mm bleed, die and creases as spot colours `Dieline` and `Crease` (overprint) |
 | `print/carton-en/uk-proof.pdf` | the same with the label, EAN, seal and glue areas marked, for approval |
+| `print/braille-en-spec.pdf` | 1:1 sheet for the maker of the Braille embossing tool |
 | `print/pen-label-en/uk.pdf`, `print/tamper-seal.pdf` | for the label printer: CMYK, 2 mm bleed, spot die line |
 | `pen-render-capped/uncapped.svg/.png` | true-proportion side renders of the pen; used as references for the site photos and on the verify page |
 
@@ -116,10 +117,14 @@ these sizes and the board caliper; approve a white sample with real pens first.
 
 Still missing before the carton can go to press: GTIN from GS1 (set `GTIN` in
 `tools/print/carton.py`; the EAN-13 is then drawn), marketing authorisation holder,
-manufacturer, registration number, full excipient list, in-use storage time, Braille.
+manufacturer, registration number, full excipient list, in-use storage time.
+
+Braille on the English carton reads `yezret 30 mg/3 ml` (uncontracted English, Marburg Medium), as
+spot colour `Braille` on the left side panel. The text lives in `tools/print/braille.py`. Ukraine
+asks for Ukrainian Braille on the outer pack, so a pack sold there needs that line added.
 
 Rebuild with `python3 tools/print/mkprint.py carton en artwork` (or `proof`, `label uk`,
-`seal`, `serials <roll.csv> <out.pdf>`). Needs reportlab, pypdf, fonttools, qrcode,
+`seal`, `braille`, `serials <roll.csv> <out.pdf>`). Needs reportlab, pypdf, fonttools, qrcode,
 python-barcode, Pillow and Ghostscript's ICC profiles.
 
 ## Languages

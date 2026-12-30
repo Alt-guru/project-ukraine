@@ -1,4 +1,5 @@
 import sys,base64,io
+import braille as B
 from paths import HERE,ROOT
 from triq2 import mark
 from board import word
@@ -92,9 +93,17 @@ def front(x0,L):
     blk,ye=wrap(L['pack'],500,2.5,x0+4,yb+11.6,W-8,3.1,INK);o.append(blk)
     print('front ends at',round(ye,1),'of',H)
     return ''.join(o)
+BRAILLE_FILL='#b9bcc2'     # grey dots in the brand drawing; None in press files, where they are a spot colour
+def braille_row(fill=None): return B.dots(0.8,3.0,fill=fill or BRAILLE_FILL)
 def side_brand(x0,L):
     # content runs bottom-to-top
     o=[f'<g transform="translate({x0+D/2+0.9},{H-8}) rotate(-90)">']
+    if lang=='en':       # one row of print, the row below it is kept for the Braille
+        o.append(logo(0,-11.2,9.5,L['brand'],lang))
+        o.append(t(L['inn'],700,3.5,48,-5.6,INK)[0]+t(L['sol'],500,2.5,48,-1.2,MUTE)[0])
+        o.append(tag(104,-11.2,54,7.6,L['dose'],4.6)+t(L['multi'],500,2.5,104,-0.3,MUTE)[0])
+        o.append(braille_row() if BRAILLE_FILL else '')
+        o.append('</g>'+stripe(x0,0,D));return ''.join(o)
     o.append(logo(0,-11,9.5,L['brand'],lang))
     o.append(t(L['inn'],700,3.5,0,4.8,INK)[0])
     o.append(t(L['sol'],500,2.5,0,9.2,MUTE)[0])
