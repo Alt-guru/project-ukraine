@@ -119,6 +119,9 @@ Still missing before the carton can go to press: GTIN from GS1 (set `GTIN` in
 `tools/print/carton.py`; the EAN-13 is then drawn), marketing authorisation holder,
 manufacturer, registration number, full excipient list, in-use storage time.
 
+Text size follows the EU readability guideline (7 points or an x-height of 1.4 mm, lines 3 mm apart):
+carton back 7.1 pt with 3.0 mm lines, English pen label 7.5 pt. The Ukrainian pen label is still at 5.6 pt.
+
 Braille on the English carton reads `yezret 30 mg/3 ml` (uncontracted English, Marburg Medium), as
 spot colour `Braille` on the left side panel. The text lives in `tools/print/braille.py`. Ukraine
 asks for Ukrainian Braille on the outer pack, so a pack sold there needs that line added.

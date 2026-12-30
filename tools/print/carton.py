@@ -124,7 +124,7 @@ BACK={
        'Lek przechowywać w miejscu niewidocznym i niedostępnym dla dzieci.','Przed użyciem należy zapoznać się z treścią ulotki. Igły nie są dołączone.']}
 NAMES={'EN':'yezret · retatrutide','UA':'єзрет · ретатрутид','PL':'yezret · retatrutyd'}
 def back(x0,L):
-    o=[stripe(x0,0,W)];y=BACK_TOP;fs=2.5;lh=2.95
+    o=[stripe(x0,0,W)];y=BACK_TOP;fs=2.5;lh=3.0      # EU readability guideline: 7 points, lines 3 mm apart
     for code in ('EN','UA','PL'):
         o.append(f'<rect x="{x0+4}" y="{y-2.7:.2f}" width="7.4" height="3.7" rx="1.85" fill="{NAVY}"/>'+t(code,700,2.2,x0+7.7,y,'#fff',anchor='middle')[0])
         o.append(t(NAMES[code],700,2.5,x0+13,y,INK)[0]);y+=lh+0.5
