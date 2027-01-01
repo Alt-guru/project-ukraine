@@ -1,4 +1,4 @@
-"""Construction drawing for the 2-pen Yezret carton and its insert. 440 x 310 mm sheet, 1:1 except the 2:1 section."""
+"""Construction drawing for the Yezret carton (1 pen) and its insert. 440 x 310 mm sheet, 1:1 except the 2:1 section."""
 from paths import HERE,ROOT
 INK, MUTE, BLUE, NAVY, MINT, RED = '#1d1d1f', '#6e6e73', '#2f6fd0', '#1b3a8a', '#17b897', '#e0103a'
 CUT, CREASE, GLUE = INK, BLUE, '#f6c343'
@@ -9,7 +9,7 @@ G, D, W, H = 12, 26, 48.5, 171
 TUCK, TONGUE, DUST = D, 13, 20
 # insert: folded board tube, 170 long; base 48 | leg 9.7 | platform 48 | leg 9.7 | glue tab 10
 IL, IB, ILEG, IGT = 170, 48, 9.73, 10
-SLOT_W, SLOT_L, RIB = 19.9, 164, 3.2
+SLOT_W, SLOT_L = 19.9, 164
 
 o = []
 def txt(s, x, y, size=3.0, fill=INK, anchor='start', weight=500, rot=0):
@@ -26,7 +26,7 @@ def vdim(x, y1, y2, label, size=2.6):
 
 SW, SH = 440, 310
 o.append(f'<rect width="{SW}" height="{SH}" fill="#fff"/><rect x="5" y="5" width="{SW - 10}" height="{SH - 10}" fill="none" stroke="{INK}" stroke-width="0.35"/>')
-o.append(txt('Yezret carton for 2 pens + instruction booklet · construction', 12, 15, 5.2, INK, weight=800))
+o.append(txt('Yezret carton for 1 pen + instruction booklet · construction', 12, 15, 5.2, INK, weight=800))
 o.append(txt('Straight tuck end carton with a folded insert. 1:1 unless marked. Cut lines black, creases blue dashed, glue yellow. Dimensions in mm, crease to crease.', 12, 21, 2.7, MUTE))
 
 # ---------- carton dieline ----------
@@ -68,21 +68,21 @@ iw = ix[-1] - IX
 o.append(f'<path d="M{IX},{IY + 4} L{ix[1]},{IY} V{IY + IL} L{IX},{IY + IL - 4}z" fill="{GLUE}" fill-opacity="0.45"/>')
 o.append(cut(f'M{IX},{IY + 4} L{ix[1]},{IY} H{ix[5]} V{IY + IL} H{ix[1]} L{IX},{IY + IL - 4}z'))
 for x in ix[1:5]: o.append(crease(x, IY, x, IY + IL))
-px0 = ix[3]; m = (IB - 2 * SLOT_W - RIB) / 2; sy0 = IY + (IL - SLOT_L) / 2
-for k in range(2):
-    sx = px0 + m + k * (SLOT_W + RIB)
+px0 = ix[3]; m = (IB - SLOT_W) / 2; sy0 = IY + (IL - SLOT_L) / 2
+for k in range(1):
+    sx = px0 + m
     o.append(cut(f'M{sx + 3},{sy0} H{sx + SLOT_W - 3} Q{sx + SLOT_W},{sy0} {sx + SLOT_W},{sy0 + 3} V{sy0 + SLOT_L - 3} Q{sx + SLOT_W},{sy0 + SLOT_L} {sx + SLOT_W - 3},{sy0 + SLOT_L} H{sx + 3} Q{sx},{sy0 + SLOT_L} {sx},{sy0 + SLOT_L - 3} V{sy0 + 3} Q{sx},{sy0} {sx + 3},{sy0}z'))
-    o.append(txt(f'pen slot {k + 1}', sx + SLOT_W / 2, IY + IL / 2, 2.4, MUTE, 'middle', rot=-90))
-for x1, x2, name in ((ix[0], ix[1], 'glue tab'), (ix[1], ix[2], 'BASE (pens rest here)'), (ix[2], ix[3], 'leg'), (ix[4], ix[5], 'leg')):
+    o.append(txt('pen slot', sx + SLOT_W / 2, IY + IL / 2, 2.4, MUTE, 'middle', rot=-90))
+for x1, x2, name in ((ix[0], ix[1], 'glue tab'), (ix[1], ix[2], 'BASE (pen rests here)'), (ix[2], ix[3], 'leg'), (ix[4], ix[5], 'leg')):
     o.append(txt(name, (x1 + x2) / 2, IY + IL / 2, 2.4 if x2 - x1 < 20 else 2.8, MUTE, 'middle', 600, -90))
-o.append(txt('PLATFORM', px0 + IB / 2, IY + 6, 2.8, MUTE, 'middle', 700))
+o.append(txt('PLATFORM', px0 + m / 2 + 1, IY + IL / 2, 2.8, MUTE, 'middle', 700, -90))
 iy2 = IY + IL + 6
 o.append(hdim(ix[0], ix[1], iy2, '10')); o.append(hdim(ix[1], ix[2], iy2, '48')); o.append(hdim(ix[2], ix[3], iy2, '9.7'))
 o.append(hdim(ix[3], ix[4], iy2, '48')); o.append(hdim(ix[4], ix[5], iy2, '9.7')); o.append(hdim(ix[0], ix[5], iy2 + 6, f'flat {iw:.1f}'))
 o.append(vdim(ix[5] + 6, IY, IY + IL, f'{IL}')); o.append(vdim(ix[5] + 12, sy0, sy0 + SLOT_L, f'slot {SLOT_L} × {SLOT_W}'))
-o.append(txt(f'slot margins {m:.1f} · rib {RIB} · ends {(IL - SLOT_L) / 2:.0f}', px0 + IB / 2, iy2 + 12, 2.4, MUTE, 'middle'))
+o.append(txt(f'slot margins {m:.2f} · ends {(IL - SLOT_L) / 2:.0f}', px0 + IB / 2, iy2 + 12, 2.4, MUTE, 'middle'))
 o.append(txt('Folds into a tube: legs up, platform on top, glue tab glued inside the far leg.', IX, iy2 + 15, 2.6, INK))
-o.append(txt('Pens drop through the slots onto the base; the slot edges hold them at mid-height.', IX, iy2 + 19.5, 2.6, INK))
+o.append(txt('The pen drops through the slot onto the base; the slot edges hold it at mid-height.', IX, iy2 + 19.5, 2.6, INK))
 
 # ---------- section 2:1 ----------
 SX, SY, S = 214, 244, 2.0
@@ -99,10 +99,10 @@ base_y = inner_d - book - 0.55
 o.append(R(0, base_y, inner_w, 0.55, '#c9b48a', sw=0.15))                                            # insert base
 plat_y = base_y - ILEG
 o.append(R(0, plat_y, 0.55, ILEG, '#c9b48a', sw=0.15)); o.append(R(inner_w - 0.55, plat_y, 0.55, ILEG, '#c9b48a', sw=0.15))
-for x0p, x1p in ((0, m), (m + SLOT_W, m + SLOT_W + RIB), (m + 2 * SLOT_W + RIB, inner_w)):
+for x0p, x1p in ((0, m), (m + SLOT_W, inner_w)):
     o.append(R(x0p, plat_y - 0.55, x1p - x0p, 0.55, '#c9b48a', sw=0.15))
-for k in range(2):
-    cx = m + SLOT_W / 2 + k * (SLOT_W + RIB); cy = base_y - PEN_D / 2
+for k in range(1):
+    cx = m + SLOT_W / 2; cy = base_y - PEN_D / 2
     o.append(f'<circle cx="{SX + cx * S:.2f}" cy="{SY + cy * S:.2f}" r="{PEN_D / 2 * S:.2f}" fill="{BLUE}" fill-opacity="0.85" stroke="{INK}" stroke-width="0.25"/>')
     o.append(txt(f'pen Ø{PEN_D}', SX + cx * S, SY + cy * S + 1, 2.4, '#fff', 'middle', 700))
 o.append(txt('FRONT', SX + inner_w * S / 2, SY - 2.5, 2.4, MUTE, 'middle', 700))
@@ -115,17 +115,17 @@ o.append(txt('4  Key dimensions', TX, 30, 3.4, NAVY, weight=700))
 rows = [('Pen, max. (with cap)', f'{PEN_L} × Ø{PEN_D}'), ('Inner cavity', '48 × 25.5 × 170'), ('Panels (crease)', 'front/back 48.5 · side 26'),
         ('Panel height', '171'), ('Tuck flap + tongue', '26 + 13'), ('Glue flap', '12'), ('Carton outside, approx.', '49.5 × 27 × 172'),
         ('Flat carton', f'{G + 2 * D + 2 * W:.0f} × {H + 2 * (TUCK + TONGUE)}'), ('Insert flat', f'{iw:.1f} × {IL}'), ('Pen slot', f'{SLOT_L} × {SLOT_W}, r 3'),
-        ('Play per pen', 'length 1.0 · width 0.45/side'), ('Booklet, folded', '≤ 160 × 44, ≤ 4 thick'),
+        ('Play of the pen', 'length 1.0 · width 0.45/side'), ('Booklet, folded', '≤ 160 × 44, ≤ 4 thick'),
         ('Carton board', 'GC1 350 g/m² (≈ 0.45–0.5)'), ('Insert board', 'GC2 400 g/m² (≈ 0.55), unprinted'),
-        ('Order inside, front→back', 'pens · insert · booklet')]
+        ('Order inside, front→back', 'pen · insert · booklet')]
 for i, (k, v) in enumerate(rows):
     y = TY + 6 + i * 7.2
     o.append(txt(k, TX, y, 2.6, MUTE)); o.append(txt(v, TX, y + 3.3, 2.9, INK, weight=600))
     o.append(f'<line x1="{TX}" y1="{y + 5}" x2="{SW - 12}" y2="{y + 5}" stroke="#d2d2d7" stroke-width="0.15"/>')
 ny = TY + 6 + len(rows) * 7.2 + 4
-for i, n in enumerate(['The carton printer makes the final cutting die', 'from these sizes in their CAD, adjusting for', 'the exact board caliper. Approve a white', 'sample with two real pens before printing.']):
+for i, n in enumerate(['The carton printer makes the final cutting die', 'from these sizes in their CAD, adjusting for', 'the exact board caliper. Approve a white', 'sample with a real pen before printing.']):
     o.append(txt(n, TX, ny + i * 4.2, 2.6, INK))
 
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW} {SH}" width="{SW}mm" height="{SH}mm">{"".join(o)}</svg>\n'
-open(ROOT+'brand/carton-2pen-construction.svg', 'w').write(svg)
+open(ROOT+'brand/carton-construction.svg', 'w').write(svg)
 print('ok', 'flat', G + 2 * D + 2 * W, H + 2 * (TUCK + TONGUE), 'insert', iw)

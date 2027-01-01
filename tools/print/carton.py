@@ -10,8 +10,7 @@ NUN=F+'nunito-{s}-800-normal.woff'
 BLUE,MINT,RED,NAVY,INK,MUTE,PALE='#2f6fd0','#17b897','#e0103a','#1b3a8a','#1d1d1f','#5f6368','#e8effb'
 BACK_TOP=13.0   # the top 11 mm stays free for the tamper seal
 SAMPLE_LABEL=''
-PRINT=False   # print mode: no sample QR, no placeholder barcode (variable data and GTIN come later)
-H,W,D,G,FL=171,48.5,26,12,26   # 2-pen carton: height, front width, side depth, glue flap, tuck flap (inner cavity 48 x 25.5 x 170)
+H,W,D,G,FL=171,48.5,26,12,26   # carton: height, front width, side depth, glue flap, tuck flap (inner cavity 48 x 25.5 x 170)
 from fontTools.ttLib import TTFont as _TT
 _CM={k:set(_TT(HERE+'fonts/'+MAN.format(s=k,w=500)).getBestCmap()) for k in ('latin','latin-ext','cyrillic')}
 def subset(ch):
@@ -46,17 +45,17 @@ def wrap(s,wt,size,x,y,maxw,lh,fill=INK):
     if line: out.append(t(line,wt,size,x,yy,fill)[0]);yy+=lh
     return ''.join(out),yy
 T={'uk':dict(brand='єзрет',inn='ретатрутид',sol='розчин для ін’єкцій у шприц-ручці',dose='30 мг/3 мл',conc='(10 мг/мл)',route='для підшкірного введення',
-  dial='Дозу визначає лікар. Встановіть її ручкою.',weekly='Раз на тиждень',pack='Кожна шприц-ручка містить 3 мл розчину (30\u00a0мг ретатрутиду).',two='2 шприц-ручки',rx='За рецептом',
+  dial='Дозу визначає лікар. Встановіть її ручкою.',weekly='Раз на тиждень',pack='Шприц-ручка містить 3 мл розчину (30\u00a0мг ретатрутиду).',two='1 шприц-ручка',rx='За рецептом',
   comp='Склад: 1 мл розчину містить 10\u00a0мг ретатрутиду. Допоміжні речовини: див. інструкцію для медичного застосування.',
   store='Зберігати в холодильнику при температурі 2–8\u00a0°C. Не заморожувати. Зберігати шприц-ручку в оригінальній упаковці для захисту від світла.',
   child='Зберігати в недоступному для дітей місці.',read='Перед застосуванням прочитайте інструкцію для медичного застосування.',needles='Голки для шприц-ручки в комплект не входять.',
-  mah='Власник реєстраційного посвідчення:',mfr='Виробник:',reg='Р. п. №',lot='Серія:',exp='Придатний до:',sn='SN:',gtin='GTIN:',multi='2 шприц-ручки для багаторазового дозування'),
+  mah='Власник реєстраційного посвідчення:',mfr='Виробник:',reg='Р. п. №',lot='Серія:',exp='Придатний до:',sn='SN:',gtin='GTIN:',multi='1 шприц-ручка для багаторазового дозування'),
  'en':dict(brand='yezret',inn='retatrutide',sol='solution for injection in pre-filled pen',dose='30 mg/3 mL',conc='(10 mg/mL)',route='for subcutaneous use',
-  dial='Your doctor sets the dose. Dial it with the knob.',weekly='Once weekly',pack='Each pen contains 3 mL of solution (30\u00a0mg retatrutide).',two='2 pre-filled pens',rx='Rx only',
+  dial='Your doctor sets the dose. Dial it with the knob.',weekly='Once weekly',pack='The pen contains 3 mL of solution (30\u00a0mg retatrutide).',two='1 pre-filled pen',rx='Rx only',
   comp='Composition: 1 mL of solution contains 10\u00a0mg retatrutide. Excipients: see the package leaflet.',
-  store='Store in a refrigerator at 2–8\u00a0°C. Do not freeze. Keep the pens in the outer carton to protect from light.',
+  store='Store in a refrigerator at 2–8\u00a0°C. Do not freeze. Keep the pen in the outer carton to protect from light.',
   child='Keep out of the sight and reach of children.',read='Read the package leaflet before use.',needles='Pen needles are not included.',
-  mah='Marketing authorisation holder:',mfr='Manufacturer:',reg='MA No.',lot='Lot:',exp='Exp:',sn='SN:',gtin='GTIN:',multi='2 multi-dose pre-filled pens')}
+  mah='Marketing authorisation holder:',mfr='Manufacturer:',reg='MA No.',lot='Lot:',exp='Exp:',sn='SN:',gtin='GTIN:',multi='1 multi-dose pre-filled pen')}
 PEN={l:base64.b64encode(open(f,'rb').read()).decode() for l,f in (('uk',HERE+'img/pen-top-uk.png'),('en',HERE+'img/pen-top-en.png'))}
 def logo(x,y,size,brand,lang):
     g,_=mark([BLUE,MINT,RED],size=size,sw=0.17,gap=0.085,h=0.72)
@@ -114,13 +113,13 @@ def side_brand(x0,L):
     return ''.join(o)
 BACK={
  'EN':['Composition: 1 mL contains 10\u00a0mg retatrutide. Excipients: see leaflet.',
-       'Store in a refrigerator (2–8\u00a0°C). Do not freeze. Keep the pens in the outer carton to protect from light.',
+       'Store in a refrigerator (2–8\u00a0°C). Do not freeze. Keep the pen in the outer carton to protect from light.',
        'Keep out of the sight and reach of children.','Read the package leaflet before use. Pen needles are not included.'],
  'UA':['Склад: 1 мл розчину містить 10\u00a0мг ретатрутиду. Допоміжні речовини: див. інструкцію.',
        'Зберігати в холодильнику (2–8\u00a0°C). Не заморожувати. Зберігати в оригінальній упаковці для захисту від світла.',
        'Зберігати в недоступному для дітей місці.','Перед застосуванням прочитайте інструкцію. Голки в комплект не входять.'],
  'PL':['Skład: 1 ml roztworu zawiera 10\u00a0mg retatrutydu. Substancje pomocnicze: patrz ulotka.',
-       'Przechowywać w lodówce (2–8\u00a0°C). Nie zamrażać. Przechowywać wstrzykiwacze w opakowaniu zewnętrznym w celu ochrony przed światłem.',
+       'Przechowywać w lodówce (2–8\u00a0°C). Nie zamrażać. Przechowywać wstrzykiwacz w opakowaniu zewnętrznym w celu ochrony przed światłem.',
        'Lek przechowywać w miejscu niewidocznym i niedostępnym dla dzieci.','Przed użyciem należy zapoznać się z treścią ulotki. Igły nie są dołączone.']}
 NAMES={'EN':'yezret · retatrutide','UA':'єзрет · ретатрутид','PL':'yezret · retatrutyd'}
 def back(x0,L):
@@ -136,22 +135,21 @@ def back(x0,L):
         for _ in range(2 if lab[:2]!='MA ' and not lab.startswith('MA No') else 0): y+=lh
         y+=1.0
     return ''.join(o),y
-STICKER=(2,4.5,22,50)     # x,y,w,h in the codes panel: the serial label (50 x 22, turned 90 degrees)
-EAN=(2,58,22,38)          # retail barcode area, turned 90 degrees; filled once GS1 gives a GTIN
-GTIN=None                 # 13 digits
-def ean13(g,x,y):         # 80 % EAN-13 (0.264 mm module), drawn turned 90 degrees with its digits
-    import barcode
-    assert len(g)==13 and barcode.get('ean13',g[:12]).get_fullcode()==g,'GTIN check digit is wrong'
-    bits=barcode.get('ean13',g).build()[0].replace('G','1');m=0.264;h=18.3;o=[]
-    for i,b in enumerate(bits):
-        if b=='1': o.append(f'M{x+3:.3f} {y+(38-95*m)/2+i*m:.3f}h{h}v{m}h-{h}z')
-    return f'<path d="{"".join(o)}" fill="{INK}"/>'+f'<g transform="translate({x+2.6},{y+19}) rotate(-90)">'+t(g[0]+' '+g[1:7]+' '+g[7:],600,2.4,0,0,INK,anchor='middle')[0]+'</g>'
+# The carton is printed elsewhere, without codes: it only carries two dashed frames that show where our labels go.
+# Each frame is 1 mm smaller than its label on every side, so the label covers it.
+STICKER=(2,4.5,22,50)     # x,y,w,h in the codes panel: the verify label (50 x 22, turned 90 degrees)
+EAN=(2,58,22,38)          # the EAN-13 label (38 x 22, turned 90 degrees)
+def place(x0,box,lines):
+    x,y,w,h=box;n=len(lines)
+    return (f'<rect x="{x0+x+1}" y="{y+1}" width="{w-2}" height="{h-2}" fill="none" stroke="#9a9aa0" stroke-width="0.3" stroke-dasharray="1.6 1.1"/>'
+        f'<g transform="translate({x0+x+w/2},{y+h/2}) rotate(-90)">'+''.join(t(s,600 if i==0 else 500,2.6 if i==0 else 2.3,0,(i-(n-1)/2)*3.6+0.9,'#9a9aa0',anchor='middle')[0] for i,s in enumerate(lines))+'</g>')
 def side_codes(x0,L):
     o=[stripe(x0,0,D)]
     sx,sy,sw,sh=STICKER
-    if not PRINT and SAMPLE_LABEL:
+    if SAMPLE_LABEL:      # the finished pack, for pictures
         o.append(f'<g transform="translate({x0+sx},{sy+sh}) rotate(-90)">{SAMPLE_LABEL}</g>')
-    if GTIN: o.append(ean13(GTIN,x0+EAN[0],EAN[1]))
+    else:
+        o.append(place(x0,STICKER,('Place verify label here','50 x 22 mm'))+place(x0,EAN,('Place EAN label here','38 x 22 mm')))
     o.append(f'<g transform="translate({x0+D/2+2.6},{H-7}) rotate(-90)">'+logo(0,-6,9,L['brand'],lang)+t(L['dose'],700,4.2,38,1.2,BLUE)[0]+'</g>')
     return ''.join(o)
 def flap(x0,y0,L,bottom=False):

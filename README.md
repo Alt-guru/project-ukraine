@@ -104,26 +104,29 @@ If the pen or its label changes, change it there and render again (see `tools/pe
 |---|---|
 | `pen-drawing.svg/.png` | the pen redrawn 1:1 with all dimensions and the label zone |
 | `pen-label-en/uk.svg/.png` | pen label, 44 × 52 mm (44 along the pen, 52 around Ø18.5), PNG at 600 dpi |
-| `carton-dieline-en.svg/.png` | carton artwork for 2 pens, panels 48.5 / 26 / 48.5 / 26, height 171 |
-| `carton-2pen-construction.svg/.png` | dieline structure, insert, section and key dimensions for the carton printer |
+| `carton-dieline-en.svg/.png` | carton artwork for 1 pen, panels 48.5 / 26 / 48.5 / 26, height 171 |
+| `carton-construction.svg/.png` | dieline structure, insert, section and key dimensions for the carton printer |
 | `pen-assembly.mp4` | video of the pen coming apart (2206 × 416, no sound), made of the same frames as the scroll animation in `assets/img/pen-anim/` |
 | `print/carton-en/uk-artwork.pdf` | for the carton printer: CMYK, 100 % K text, 3 mm bleed, die and creases as spot colours `Dieline` and `Crease` (overprint) |
-| `print/carton-en/uk-proof.pdf` | the same with the label, EAN, seal and glue areas marked, for approval |
+| `print/carton-en/uk-proof.pdf` | the same with the seal, glue and Braille areas marked, for approval |
+| `print/ean-label-SAMPLE.pdf`, `print/verify-label-SAMPLE.pdf` | the two labels for the codes panel (38 × 22 and 50 × 22 mm) with sample codes |
 | `print/braille-en-spec.pdf` | 1:1 sheet for the maker of the Braille embossing tool |
 | `print/pen-label-en/uk.pdf`, `print/tamper-seal.pdf` | for the label printer: CMYK, 2 mm bleed, spot die line |
 | `pen-render-capped/uncapped.png` | side renders of the 3D pen (16 px/mm, transparent); references for the site photos, also on the verify page |
 
 Pen: 161.95 ± 1.00 long with cap, Ø18.86 ± 0.60 max. The label sits 64–108 mm from
-the cap tip, clear of the cap joint and the dose window. The carton holds two pens in a
-folded board insert with two slots and the instruction booklet (≤ 160 × 44 × 4 mm)
+the cap tip, clear of the cap joint and the dose window. The carton holds one pen in the middle of a
+folded board insert and the instruction booklet (≤ 160 × 44 × 4 mm)
 flat behind it; inner cavity 48 × 25.5 × 170 mm. The printer makes the final die from
-these sizes and the board caliper; approve a white sample with real pens first.
+these sizes and the board caliper; approve a white sample with a real pen first.
+The carton is printed without codes: the codes panel has two dashed frames, 1 mm inside the
+label edges, which show where the verify label and the EAN label go and disappear under them.
 
 **Print master: the English carton and pen label** (decided 2026-12-28). The Ukrainian versions are kept as an alternative.
 
-Still missing before the carton can go to press: GTIN from GS1 (set `GTIN` in
-`tools/print/carton.py`; the EAN-13 is then drawn), marketing authorisation holder,
-manufacturer, registration number, full excipient list, in-use storage time.
+Still missing before the carton can go to press: marketing authorisation holder, manufacturer,
+registration number, full excipient list, in-use storage time. The EAN label needs a GTIN from GS1:
+`mkprint.py ean <13 digits>` then makes `print/ean-label.pdf`.
 
 Text size follows the EU readability guideline (7 points or an x-height of 1.4 mm, lines 3 mm apart):
 carton back 7.1 pt with 3.0 mm lines, English pen label 7.5 pt. The Ukrainian pen label is still at 5.6 pt.
@@ -133,7 +136,7 @@ spot colour `Braille` on the left side panel. The text lives in `tools/print/bra
 asks for Ukrainian Braille on the outer pack, so a pack sold there needs that line added.
 
 Rebuild with `python3 tools/print/mkprint.py carton en artwork` (or `proof`, `label uk`,
-`seal`, `braille`, `serials <roll.csv> <out.pdf>`). Needs reportlab, pypdf, fonttools, qrcode,
+`seal`, `braille`, `ean [gtin]`, `verify-sample`, `serials <roll.csv> <out.pdf>`). Needs reportlab, pypdf, fonttools, qrcode,
 python-barcode, Pillow and Ghostscript's ICC profiles.
 
 ## Languages

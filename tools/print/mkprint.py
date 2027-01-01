@@ -6,9 +6,9 @@ from carton import t
 OUT=ROOT+'brand/print/';os.makedirs(OUT,exist_ok=True)
 what=sys.argv[1]
 def carton(lang,proof):
-    K.lang=lang;K.PRINT=not proof;K.BRAILLE_FILL=None;L=K.T[lang]
-    K.SAMPLE_LABEL=S.label('RT7K4M2Q9XPL','SAMPLE') if proof else ''
-    d=Doc(OUT+f'carton-{lang}-{"proof" if proof else "artwork"}.pdf',f'Yezret carton, 2 pens, {lang.upper()}',161,249,bleed=3,margin=7)
+    K.lang=lang;K.BRAILLE_FILL=None;L=K.T[lang]
+    K.SAMPLE_LABEL=''
+    d=Doc(OUT+f'carton-{lang}-{"proof" if proof else "artwork"}.pdf',f'Yezret carton, 1 pen, {lang.upper()}',161,249,bleed=3,margin=7)
     top=39;xs=[12,38,86.5,112.5];o=[]
     # stripe bleed: 3 mm over the cut edges, 1 mm over creases so no white shows after folding
     for i,(x,w) in enumerate(((12,26),(38,48.5),(86.5,26),(112.5,48.5))):
@@ -60,8 +60,16 @@ def serials(src,out):      # src: the CSV of a roll from the portal (yezret-R000
         if i: d.next()
         d.add(S.label(r['code'],f"{roll} · {int(r['no']):05d}",r.get('batch') or '',r.get('expiry') or ''))
     d.save()
+def sticker(name,title,w,h,art):        # one label with its die, 1:1
+    d=Doc(OUT+name,title,w,h,bleed=0,margin=5);d.add(art);d.overprint()
+    d.add(f'<rect x="0" y="0" width="{w}" height="{h}" rx="1.5" fill="none" stroke="die" stroke-width="0.25"/>');d.save()
+def ean(gtin):                          # no GTIN yet: a sample with a number from the GS1 in-house range
+    sample=not gtin
+    sticker('ean-label-SAMPLE.pdf' if sample else 'ean-label.pdf','Yezret EAN-13 label, 38 x 22 mm'+(', SAMPLE' if sample else ''),38,22,S.ean(gtin or '2000000000008',sample))
 if what=='carton': carton(sys.argv[2],sys.argv[3]=='proof')
 elif what=='label': label(sys.argv[2])
 elif what=='seal': seal()
+elif what=='ean': ean(sys.argv[2] if len(sys.argv)>2 else None)
+elif what=='verify-sample': sticker('verify-label-SAMPLE.pdf','Yezret verify label, 50 x 22 mm, SAMPLE',50,22,S.label('RT7K4M2Q9XPL','SAMPLE'))
 elif what=='braille': braille()
 elif what=='serials': serials(sys.argv[2],sys.argv[3])

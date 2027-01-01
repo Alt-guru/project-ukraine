@@ -24,3 +24,14 @@ def label(code,no='',lot='',exp='',ink='#000000'):
     for l,v,x,w in (('LOT',lot,16.6,10),('EXP',exp,34,8.2)):
         o.append(t(l,600,2.3,x,11.6,ink)[0]); o.append(t(v,700,2.5,x+5.6,11.6,ink)[0] if v else f'<rect x="{x+5.6}" y="11.9" width="{w}" height="0.12" fill="{ink}"/>')
     return ''.join(o)
+def ean(g,sample=False,ink='#000000'):   # EAN-13 label 38 x 22 mm at 80 %: 0.264 mm module, 29.8 mm with quiet zones
+    full=barcode.get('ean13',g[:12]).get_fullcode()
+    if len(g)!=13 or full!=g: raise ValueError('GTIN must be 13 digits with the right check digit')
+    bits=barcode.get('ean13',g).build()[0].replace('G','1');m=0.264
+    x=(38-113*m)/2+11*m;guard=set(range(3))|set(range(45,50))|set(range(92,95))
+    d=''.join(f'M{x+i*m:.3f} 1.2h{m}v{18.6 if i in guard else 17.2}h{-m}z' for i,b in enumerate(bits) if b=='1')
+    o=[f'<path d="{d}" fill="{ink}"/>',t(g[0],600,2.7,x-1.9,20.9,ink,anchor='middle')[0]]
+    for k in range(6):
+        o.append(t(g[1+k],600,2.7,x+(3+7*k+3.5)*m,20.9,ink,anchor='middle')[0]+t(g[7+k],600,2.7,x+(50+7*k+3.5)*m,20.9,ink,anchor='middle')[0])
+    if sample: o.append(f'<g transform="translate(36.6,10) rotate(-90)">'+t('SAMPLE',700,2,0,0,'#e0103a',anchor='middle')[0]+'</g>')
+    return ''.join(o)
